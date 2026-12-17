@@ -108,6 +108,17 @@ async def _check_hindsight_reachability(
     }
 
 
+@app.get("/")
+async def root() -> dict[str, Any]:
+    """Root status endpoint with links to health and OpenAPI docs."""
+    return {
+        "service": "recallops-backend",
+        "status": "running",
+        "health": "/health",
+        "docs": "/docs",
+    }
+
+
 @app.get("/health")
 async def health(request: Request) -> dict[str, Any]:
     """Health check reporting FastAPI status and Hindsight reachability."""
