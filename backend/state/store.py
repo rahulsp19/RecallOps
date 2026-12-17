@@ -368,7 +368,7 @@ class RecallOpsStore:
                     target_abs_path = str(cfg_path)
                     rel_display = cfg_path.name
 
-        # 2. If not drifted locally, check remote connected target & probe metrics in SQLite
+        # 2. If not drifted locally, check remote connected target telemetry or open 504/pool incident
         if original_text is None:
             with get_conn() as conn:
                 t_row = conn.execute(
@@ -378,6 +378,16 @@ class RecallOpsStore:
                 inc_row = conn.execute(
                     "SELECT * FROM incidents WHERE id = ? LIMIT 1", (incident_id,)
                 ).fetchone()
+                err_sig = str(inc_row["error_signature"]).lower() if inc_row else ""
+                inc_status = str(inc_row["status"]) if inc_row else "investigating"
+                is_pool_504_inc = (
+                    "504" in err_sig
+                    or "exhaust" in err_sig
+                    or "pool" in err_sig
+                    or "timeout" in err_sig
+                )
+                is_open_inc = inc_status in ("open", "investigating")
+
                 if t_row:
                     p_row = conn.execute(
                         "SELECT * FROM probe_samples WHERE target_id = ? ORDER BY id DESC LIMIT 1",
@@ -386,14 +396,7 @@ class RecallOpsStore:
                     redis_max = int(p_row["redis_max"]) if p_row and p_row["redis_max"] is not None else 50
                     hpa_win = int(p_row["hpa_window"]) if p_row and p_row["hpa_window"] is not None else 30
                     deploy_ref = (p_row["deploy_ref"] if p_row and p_row["deploy_ref"] else "deploy-441")
-                    is_broken_inc = bool(
-                        inc_row and (
-                            "504" in str(inc_row["error_signature"])
-                            or "exhaust" in str(inc_row["error_signature"]).lower()
-                            or str(inc_row["status"]) in ("open", "investigating")
-                        )
-                    )
-                    if redis_max <= 50 or hpa_win < 120 or is_broken_inc:
+                    if redis_max <= 50 or hpa_win < 120 or is_pool_504_inc or is_open_inc:
                         eff_max = redis_max if redis_max <= 50 else 50
                         eff_win = hpa_win if hpa_win < 120 else 30
                         original_text = (
@@ -416,6 +419,28 @@ class RecallOpsStore:
                         )
                         target_abs_path = f"remote:{t_row['live_url']}"
                         rel_display = "config/redis-pool.yaml"
+                elif is_open_inc and is_pool_504_inc:
+                    deploy_ref = str(inc_row["deploy_ref"] or "deploy-441") if inc_row else "deploy-441"
+                    original_text = (
+                        "apiVersion: v1\n"
+                        "kind: ConfigMap\n"
+                        "metadata:\n"
+                        f"  name: {service.lower()}-redis-pool\n"
+                        f"  service: {service}\n"
+                        f"  deploy-ref: {deploy_ref}\n"
+                        "data:\n"
+                        "  redis:\n"
+                        "    max_connections: 50\n"
+                        "    retry_backoff_ms: 0\n"
+                        "    backoff_jitter_max_ms: 0\n"
+                        "    socket_timeout_ms: 2000\n"
+                        "  hpa:\n"
+                        "    stabilization_window_seconds: 30\n"
+                        "    min_replicas: 4\n"
+                        "    max_replicas: 12\n"
+                    )
+                    target_abs_path = str(cfg_path) if cfg_path else ""
+                    rel_display = cfg_path.name if cfg_path else "config/redis-pool.yaml"
 
         if not original_text:
             return None
@@ -1015,7 +1040,7 @@ class RecallOpsStore:
         patch = (
             self.generate_real_patch(incident_id=incident.id, service=incident.service)
             if stage == "INC_20"
-            else None
+            else self.get_patch_for_incident(incident.id)
         )
 
         warning = BandMessageWarning(

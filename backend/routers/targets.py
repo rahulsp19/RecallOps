@@ -40,6 +40,20 @@ class ConnectTargetRequest(BaseModel):
     live_url: str = Field(..., min_length=1, alias="liveUrl")
 
 
+class LiveAlertRequest(BaseModel):
+    model_config = ConfigDict(populate_by_name=True)
+
+    service_name: str = Field(..., min_length=1, alias="serviceName")
+    live_url: str = Field(..., min_length=1, alias="liveUrl")
+    repo_url: str = Field(default="https://github.com/rahulsp19/testsite", alias="repoUrl")
+    status_code: int = Field(default=504, alias="statusCode")
+    error_signature: str = Field(..., min_length=1, alias="errorSignature")
+    message: str = Field(default="", alias="message")
+    redis_active_connections: Optional[int] = Field(default=None, alias="redisActiveConnections")
+    redis_max_connections: Optional[int] = Field(default=None, alias="redisMaxConnections")
+    deploy_ref: str = Field(default="deploy-441", alias="deployRef")
+
+
 class ProbeSample(BaseModel):
     timestamp: str
     statusCode: int
@@ -299,31 +313,71 @@ async def probe_target_row(
         )
 
     open_inc = store.get_open_incident_for_service(target["service_name"])
-    if sev1_detected and auto_create_incident and open_inc is None:
+    if not sev1_detected and open_inc is not None and "unreachable" in open_inc.errorSignature.lower():
+        with get_conn() as conn:
+            conn.execute(
+                """
+                UPDATE incidents
+                SET status = 'resolved', resolved_at = ?, resolver = 'Auto-Recovered (Probe Healthy)'
+                WHERE id = ?
+                """,
+                (now_iso, open_inc.id),
+            )
+        open_inc = None
+
+    if sev1_detected and auto_create_incident:
         err_msg = (
             f"HTTP {status_code} · error rate {error_rate}% on {target['live_url']}"
             if reachable
             else f"Endpoint {target['live_url']} unreachable during live probe"
         )
-        open_inc = store.ensure_incident(
-            incident_id=None,
-            service=target["service_name"],
-            error_log=err_msg,
-            stage="INC_20",
-            deploy_sha=str(metrics_json.get("deployRef") or "live"),
-            deploy_ref=str(metrics_json.get("deployRef") or "live"),
-            causal_chain=[
-                str(metrics_json.get("deployRef") or "config-change"),
-                "hpa-config" if (yaml_summary.get("stabilizationWindowSeconds") or 300) < 120 else "traffic-spike",
-                "redis-pool" if (yaml_summary.get("redisMaxConnections") or 200) <= 50 else "upstream",
-                f"{target['service_name']}-{status_code or 503}",
-            ],
-        )
-        store.generate_real_patch(
-            incident_id=open_inc.id,
-            service=target["service_name"],
-            repo_url=target["repo_url"],
-        )
+        chain = [
+            str(metrics_json.get("deployRef") or "config-change"),
+            "hpa-config" if (yaml_summary.get("stabilizationWindowSeconds") or 300) < 120 else "traffic-spike",
+            "redis-pool" if (yaml_summary.get("redisMaxConnections") or 200) <= 50 else "upstream",
+            f"{target['service_name']}-{status_code or 503}",
+        ]
+        if open_inc is None:
+            open_inc = store.ensure_incident(
+                incident_id=None,
+                service=target["service_name"],
+                error_log=err_msg,
+                stage="INC_20",
+                deploy_sha=str(metrics_json.get("deployRef") or "live"),
+                deploy_ref=str(metrics_json.get("deployRef") or "live"),
+                causal_chain=chain,
+            )
+        elif reachable and "unreachable" in open_inc.errorSignature.lower():
+            # Upgrade stale unreachable incident into the real HTTP 5xx incident
+            open_inc = store.ensure_incident(
+                incident_id=open_inc.id,
+                service=target["service_name"],
+                error_log=err_msg,
+                stage="INC_20",
+                deploy_sha=str(metrics_json.get("deployRef") or "live"),
+                deploy_ref=str(metrics_json.get("deployRef") or "live"),
+                causal_chain=chain,
+            )
+
+        if open_inc and (reachable or store.get_patch_for_incident(open_inc.id) is None):
+            store.generate_real_patch(
+                incident_id=open_inc.id,
+                service=target["service_name"],
+                repo_url=target["repo_url"],
+            )
+
+        if open_inc and reachable and _has_prior_verified_immunity(target["service_name"]):
+            healed = await _auto_heal_target_incident(
+                inc_id=open_inc.id,
+                service_name=target["service_name"],
+                target_row=target,
+                http_client=http_client,
+            )
+            if healed:
+                open_inc = store.get_incident(open_inc.id)
+                sev1_detected = False
+                status_code = 200
+                error_rate = 0.0
 
     return TargetMetricsSnapshot(
         id=target["id"],
@@ -357,6 +411,88 @@ async def probe_target_row(
         recentLogs=recent_logs,
         lastCheckedAt=now_iso,
     )
+
+
+def _has_prior_verified_immunity(service_name: str) -> bool:
+    """True once at least one verified fix has already been retained for this service."""
+    with get_conn() as conn:
+        row = conn.execute(
+            """
+            SELECT COUNT(*) AS cnt
+            FROM memory_facts mf
+            LEFT JOIN incidents i ON i.id = mf.incident_id
+            WHERE mf.fact_type = 'verified_fix'
+              AND (LOWER(COALESCE(i.service, '')) = LOWER(?) OR LOWER(mf.content) LIKE ?)
+            """,
+            (service_name, f"%{service_name.lower()}%"),
+        ).fetchone()
+        if row and int(row["cnt"]) > 0:
+            return True
+        mitigated = conn.execute(
+            """
+            SELECT COUNT(*) AS cnt FROM incidents
+            WHERE LOWER(service) = LOWER(?) AND status = 'mitigated'
+            """,
+            (service_name,),
+        ).fetchone()
+        return bool(mitigated and int(mitigated["cnt"]) > 0)
+
+
+async def _auto_heal_target_incident(
+    *,
+    inc_id: str,
+    service_name: str,
+    target_row: dict[str, Any],
+    http_client: httpx.AsyncClient,
+    background_tasks: Optional[BackgroundTasks] = None,
+) -> bool:
+    """Autonomously heal a repeat incident using prior Hindsight verified immunity."""
+    base = str(target_row.get("live_url") or "").rstrip("/")
+    remote_ok = False
+    if base.startswith(("http://", "https://")):
+        try:
+            reset_resp = await http_client.post(f"{base}/api/fault/reset", timeout=8.0)
+            remote_ok = reset_resp.status_code < 400
+        except httpx.HTTPError:
+            remote_ok = False
+
+    _, cfg_path = _find_repo_config(str(target_row.get("repo_url") or ""))
+    if not remote_ok and not cfg_path:
+        return False
+
+    store.generate_real_patch(
+        incident_id=inc_id,
+        service=service_name,
+        repo_url=str(target_row.get("repo_url") or ""),
+    )
+    store.apply_patch(inc_id, approved_by="@sre/hindsight-immunity")
+
+    now_iso = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    store.append_log(
+        LogEntry(
+            id=f"auto-heal-{inc_id.lower()}-{int(time.time())}",
+            timestamp=now_iso,
+            service=service_name,
+            pod="recallops-immunity-mesh",
+            level="INFO",
+            httpStatus=200,
+            traceId=f"immune-{inc_id.lower()}",
+            deploySha="auto-immunity",
+            errorSignature=None,
+            message=(
+                f"Autonomous Hindsight Immunity auto-healed {inc_id} ({service_name}) without human delay "
+                f"by applying verified Redis pool baseline (50 -> 200) to {base or cfg_path}."
+            ),
+            highlighted=False,
+        )
+    )
+    if settings.HINDSIGHT_API_URL and background_tasks is not None:
+        background_tasks.add_task(
+            _retain_target_fix_bg,
+            service_name,
+            str(cfg_path or f"{base}/config/redis-pool.yaml"),
+        )
+    return True
 
 
 async def run_target_monitor_loop(app_state: Any, interval_seconds: float = 5.0) -> None:
@@ -484,3 +620,112 @@ async def heal_connected_target(
         )
 
     return await probe_target_row(target, request.app.state.http_client, auto_create_incident=False)
+
+
+@router.post("/live-alert")
+async def ingest_live_service_alert(
+    payload: LiveAlertRequest,
+    background_tasks: BackgroundTasks,
+    request: Request,
+) -> dict[str, Any]:
+    """Receive an immediate real-time failure webhook (e.g., NovaCart 504) and triage or auto-heal."""
+    service_name = payload.service_name.strip()
+    target_id = service_name.lower().replace(" ", "-")
+    normalized_url = payload.live_url.strip().rstrip("/")
+    if not normalized_url.startswith(("http://", "https://")):
+        normalized_url = f"http://{normalized_url}"
+    now_dt = datetime.now(timezone.utc)
+    now_iso = now_dt.strftime("%Y-%m-%dT%H:%M:%SZ")
+
+    with get_conn() as conn:
+        existing_target = conn.execute(
+            "SELECT * FROM targets WHERE id = ? OR LOWER(service_name) = LOWER(?) LIMIT 1",
+            (target_id, service_name),
+        ).fetchone()
+        if existing_target:
+            target_id = str(existing_target["id"])
+            conn.execute(
+                "UPDATE targets SET live_url = ? WHERE id = ?",
+                (normalized_url, target_id),
+            )
+        else:
+            conn.execute(
+                """
+                INSERT INTO targets (id, service_name, repo_url, live_url, created_at)
+                VALUES (?, ?, ?, ?, ?)
+                """,
+                (target_id, service_name, payload.repo_url.strip(), normalized_url, now_iso),
+            )
+
+        conn.execute(
+            """
+            INSERT INTO probe_samples (
+                target_id, timestamp, status_code, latency_ms, healthy,
+                error_rate_pct, p95_latency_ms, redis_active, redis_max,
+                hpa_window, hpa_replicas, deploy_ref
+            ) VALUES (?, ?, ?, ?, 0, 100.0, 2140, ?, ?, 30, 12, ?)
+            """,
+            (
+                target_id,
+                now_dt.strftime("%H:%M:%S"),
+                payload.status_code,
+                2140,
+                payload.redis_active_connections,
+                payload.redis_max_connections or 50,
+                payload.deploy_ref,
+            ),
+        )
+
+    store.append_log(
+        LogEntry(
+            id=f"live-{target_id}-{int(now_dt.timestamp() * 1000) % 10000000}",
+            timestamp=now_iso,
+            service=service_name,
+            pod=f"{target_id}-live",
+            level="ERROR",
+            httpStatus=payload.status_code,
+            traceId=f"live-{int(now_dt.timestamp()) % 100000}",
+            deploySha=payload.deploy_ref,
+            errorSignature=payload.error_signature[:120],
+            message=payload.message or payload.error_signature,
+            highlighted=True,
+        )
+    )
+
+    open_inc = store.get_open_incident_for_service(service_name)
+    chain = [payload.deploy_ref, "hpa-config", "redis-pool", f"{target_id}-{payload.status_code}"]
+    inc = store.ensure_incident(
+        incident_id=open_inc.id if open_inc else None,
+        service=service_name,
+        error_log=f"HTTP {payload.status_code} · {payload.error_signature}",
+        stage="INC_20",
+        deploy_sha=payload.deploy_ref,
+        deploy_ref=payload.deploy_ref,
+        causal_chain=chain,
+    )
+    patch = store.generate_real_patch(
+        incident_id=inc.id,
+        service=service_name,
+        repo_url=payload.repo_url.strip(),
+    )
+
+    auto_healed = False
+    target_row = _get_target_row(target_id)
+    if target_row and _has_prior_verified_immunity(service_name):
+        auto_healed = await _auto_heal_target_incident(
+            inc_id=inc.id,
+            service_name=service_name,
+            target_row=target_row,
+            http_client=request.app.state.http_client,
+            background_tasks=background_tasks,
+        )
+        if auto_healed:
+            inc = store.get_incident(inc.id) or inc
+            patch = store.get_patch_for_incident(inc.id) or patch
+
+    return {
+        "ok": True,
+        "incident": inc.model_dump(),
+        "patch": patch.model_dump() if patch else None,
+        "autoHealed": auto_healed,
+    }
