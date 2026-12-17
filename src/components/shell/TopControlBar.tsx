@@ -1,25 +1,16 @@
 import { useEffect, useRef } from 'react';
-import {
-  ChevronRight,
-  PanelLeftOpen,
-  Search,
-  Zap,
-} from 'lucide-react';
-import { useLocation, useNavigate } from 'react-router-dom';
+import { ChevronRight, Search } from 'lucide-react';
+import { useLocation } from 'react-router-dom';
 import { NAV_SECTIONS } from '../../config/navigation';
 import { useDemoState } from '../../context/DemoStateContext';
 
 export function TopControlBar() {
   const location = useLocation();
-  const navigate = useNavigate();
   const searchRef = useRef<HTMLInputElement>(null);
   const {
-    sidebarCollapsed,
-    toggleSidebar,
     searchQuery,
     setSearchQuery,
     setCommandPaletteOpen,
-    simulateSev1,
     serviceHealth,
   } = useDemoState();
 
@@ -29,10 +20,6 @@ export function TopControlBar() {
         location.pathname === s.path ||
         location.pathname.startsWith(`${s.path}/`),
     ) ?? NAV_SECTIONS[0];
-
-  const activeSubItem = activeSection.groups
-    .flatMap((g) => g.items)
-    .find((item) => item.path === location.pathname);
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -55,47 +42,33 @@ export function TopControlBar() {
 
   return (
     <header className="flex h-[50px] shrink-0 items-center justify-between gap-2.5 border-b border-white/[0.065] bg-[#181A24] px-4">
-      {/* Left: Reopen Secondary Sidebar + Better Stack Breadcrumb */}
-      <div className="flex min-w-0 flex-1 items-center gap-2">
-        {sidebarCollapsed && (
-          <button
-            type="button"
-            onClick={toggleSidebar}
-            title="Expand module sidebar"
-            aria-label="Expand module sidebar"
-            className="flex h-7 w-7 shrink-0 cursor-pointer items-center justify-center rounded-[6px] border border-white/[0.08] bg-[#202230] text-[#9CA3B8] transition-colors hover:border-white/[0.16] hover:text-[#F3F5F8]"
-          >
-            <PanelLeftOpen className="h-3.5 w-3.5" />
-          </button>
-        )}
-
-        <div className="flex min-w-0 items-center gap-1.5 text-[13px]">
-          <span className="truncate font-medium text-[#9CA3B8]">
-            {activeSection.label}
-          </span>
-          <ChevronRight className="h-3.5 w-3.5 shrink-0 text-[#7C849B]" />
-          <span className="truncate font-mono text-[12px] font-medium text-[#F3F5F8]">
-            {activeSubItem?.label ?? activeSection.subtitle}
-          </span>
+      {/* Left: Simple Page Title + Status */}
+      <div className="flex min-w-0 flex-1 items-center gap-1.5 text-[13px]">
+        <span className="truncate font-semibold text-[#F3F5F8]">
+          {activeSection.label}
+        </span>
+        <ChevronRight className="h-3.5 w-3.5 shrink-0 text-[#7C849B]" />
+        <span className="truncate text-[12.5px] text-[#9CA3B8]">
+          {activeSection.subtitle}
+        </span>
+        <span
+          className={`ml-1.5 hidden items-center gap-1 rounded-full border px-2 py-0.5 text-[10.5px] font-medium sm:inline-flex ${
+            isHealthy
+              ? 'border-[rgba(16,185,129,0.3)] bg-[rgba(16,185,129,0.10)] text-[#10B981]'
+              : 'border-[rgba(239,68,68,0.3)] bg-[rgba(239,68,68,0.12)] text-[#EF4444]'
+          }`}
+        >
           <span
-            className={`ml-1 hidden items-center gap-1 rounded-full border px-2 py-0.5 text-[10.5px] font-medium min-[1360px]:inline-flex ${
-              isHealthy
-                ? 'border-[rgba(16,185,129,0.3)] bg-[rgba(16,185,129,0.10)] text-[#10B981]'
-                : 'border-[rgba(239,68,68,0.3)] bg-[rgba(239,68,68,0.12)] text-[#EF4444]'
-            }`}
-          >
-            <span
-              className="h-1.5 w-1.5 rounded-full"
-              style={{ backgroundColor: isHealthy ? '#10B981' : '#EF4444' }}
-            />
-            {serviceHealth}
-          </span>
-        </div>
+            className="h-1.5 w-1.5 rounded-full"
+            style={{ backgroundColor: isHealthy ? '#10B981' : '#EF4444' }}
+          />
+          {serviceHealth}
+        </span>
       </div>
 
-      {/* Right: Search + 3-Stage Learning Curve Switcher + Better Stack Indigo CTA */}
+      {/* Right: Search + ⌘K */}
       <div className="flex shrink-0 items-center gap-2">
-        <div className="relative flex w-[140px] items-center min-[1380px]:w-[205px]">
+        <div className="relative flex w-[200px] items-center sm:w-[240px]">
           <Search
             className="pointer-events-none absolute left-2.5 h-3.5 w-3.5 text-[#7C849B]"
             strokeWidth={1.75}
@@ -118,18 +91,6 @@ export function TopControlBar() {
             ⌘K
           </button>
         </div>
-
-        <button
-          type="button"
-          onClick={() => {
-            simulateSev1();
-            navigate('/war-room');
-          }}
-          className="inline-flex h-7 shrink-0 cursor-pointer items-center gap-1.5 rounded-[6px] border border-white/[0.1] bg-[#5E6CE0] px-2.5 text-[12px] font-medium whitespace-nowrap text-[#F3F5F8] transition-colors hover:bg-[#6D7BEE] active:scale-[0.98]"
-        >
-          <Zap className="h-3.5 w-3.5 shrink-0" strokeWidth={2} />
-          <span>Simulate SEV-1</span>
-        </button>
       </div>
     </header>
   );

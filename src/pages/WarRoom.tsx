@@ -8,14 +8,12 @@ import {
   fetchIncidentTriage,
   fetchIncidents,
   reflectMemory,
-  triggerIncident,
 } from '../services/api';
 import type { Incident, StageTriageBundle } from '../types/recallops';
 
 export function WarRoom() {
   const {
     stage,
-    simulatedIncident,
     mitigateSev1,
     incrementRetainedCount,
   } = useDemoState();
@@ -49,24 +47,6 @@ export function WarRoom() {
     }, 5000);
     return () => window.clearInterval(timer);
   }, [loadIncidents]);
-
-  const handleTriggerAlert = useCallback(async () => {
-    setLoadingTriage(true);
-    try {
-      const res = await triggerIncident(stage);
-      setBundle(res.triage);
-      setSelectedId(res.incident.id);
-      await loadIncidents();
-    } finally {
-      setLoadingTriage(false);
-    }
-  }, [loadIncidents, stage]);
-
-  // Trigger real incident when Simulate SEV-1 CTA is clicked from TopControlBar/Sidebar
-  useEffect(() => {
-    if (!simulatedIncident.triggeredAt) return;
-    void handleTriggerAlert();
-  }, [simulatedIncident.triggeredAt, handleTriggerAlert]);
 
   // Load real triage bundle whenever selected incident or demo stage changes
   useEffect(() => {
@@ -124,7 +104,6 @@ export function WarRoom() {
         selectedId={selectedId}
         onSelect={setSelectedId}
         loading={loadingQueue}
-        onTriggerAlert={handleTriggerAlert}
       />
 
       <CenterTriageColumn
@@ -134,7 +113,6 @@ export function WarRoom() {
         patch={bundle?.patch ?? null}
         approving={approving}
         onApprovePatch={handleApprovePatch}
-        onTriggerAlert={handleTriggerAlert}
       />
 
       <HindsightInspectorColumn

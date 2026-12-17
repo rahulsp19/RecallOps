@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Ban, Check, CheckCircle2, Code2, Lock, Sparkles } from 'lucide-react';
+import { Ban, Check, CheckCircle2, Code2, Globe, Lock, Sparkles } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
 import type {
   CodePatch,
   DemoStage,
@@ -14,7 +15,6 @@ interface CenterTriageColumnProps {
   patch: CodePatch | null;
   approving: boolean;
   onApprovePatch: () => void;
-  onTriggerAlert: () => void;
 }
 
 export function CenterTriageColumn({
@@ -24,8 +24,8 @@ export function CenterTriageColumn({
   patch,
   approving,
   onApprovePatch,
-  onTriggerAlert,
 }: CenterTriageColumnProps) {
+  const navigate = useNavigate();
   const [diffOpen, setDiffOpen] = useState(false);
 
   if (loading && !bundle) {
@@ -53,16 +53,17 @@ export function CenterTriageColumn({
           No Active Incident Selected
         </h2>
         <p className="mt-1.5 max-w-md text-[12.5px] leading-relaxed text-[#8A94A6]">
-          Trigger a real alert or inject ConfigMap drift on your linked website in{' '}
-          <span className="font-mono text-[#CBD5E1]">Link Repo &amp; Live Site</span>. RecallOps will
-          automatically create an incident, run Hindsight recall, and compute a real config diff.
+          Connect a website in <span className="font-mono text-[#CBD5E1]">Live Sites</span> to
+          monitor health in real time. Whenever an outage hits, RecallOps auto-creates an incident,
+          recalls Hindsight memory, and proposes or auto-applies a verified config diff.
         </p>
         <button
           type="button"
-          onClick={onTriggerAlert}
-          className="mt-5 cursor-pointer rounded-lg bg-[#5E6CE0] px-4 py-2 text-[12.5px] font-medium text-white hover:bg-[#6D7BEE]"
+          onClick={() => navigate('/targets')}
+          className="mt-5 inline-flex cursor-pointer items-center gap-1.5 rounded-lg bg-[#5E6CE0] px-4 py-2 text-[12.5px] font-medium text-white hover:bg-[#6D7BEE]"
         >
-          Send Real Alert Webhook
+          <Globe className="h-4 w-4" />
+          <span>Go to Live Sites</span>
         </button>
       </section>
     );

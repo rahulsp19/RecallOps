@@ -30,7 +30,6 @@ export function CommandPalette() {
     commandPaletteOpen,
     setCommandPaletteOpen,
     setStage,
-    simulateSev1,
   } = useDemoState();
   const [query, setQuery] = useState('');
   const [selectedIndex, setSelectedIndex] = useState(0);
@@ -52,21 +51,8 @@ export function CommandPalette() {
       run: () => setStage(id),
     }));
 
-    return [
-      {
-        id: 'simulate-sev1',
-        group: 'Actions',
-        label: 'Simulate SEV-1 Incident (INC-016 · checkout-api)',
-        hint: 'SEV-1',
-        run: () => {
-          simulateSev1();
-          navigate('/war-room');
-        },
-      },
-      ...routes,
-      ...stages,
-    ];
-  }, [navigate, setStage, simulateSev1]);
+    return [...routes, ...stages];
+  }, [navigate, setStage]);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -157,7 +143,7 @@ export function CommandPalette() {
                   setQuery(e.target.value);
                   setSelectedIndex(0);
                 }}
-                placeholder="Jump to War Room, Live Tail, Memory Bank, or Simulate SEV-1..."
+                placeholder="Jump to War Room, Live Sites, Live Logs, Memory Bank..."
                 className="flex-1 bg-transparent text-[13px] text-[#F3F5F8] placeholder-[#9CA3B8] focus:outline-none"
               />
               <kbd className="rounded border border-[rgba(255,255,255,0.08)] bg-[#181A24] px-1.5 py-0.5 font-mono text-[10px] text-[#9CA3B8]">
@@ -225,7 +211,7 @@ export function CommandPalette() {
                 <Command className="h-3 w-3" />
                 <span>↑↓ Navigate · ↵ Run · Esc Close</span>
               </span>
-              <span className="font-mono text-[#9CA3B8]">sre_checkout_api</span>
+              <span className="font-mono text-[#9CA3B8]">infra-prod</span>
             </div>
           </motion.div>
         </motion.div>

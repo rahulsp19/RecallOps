@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { Globe, Zap } from 'lucide-react';
+import { Globe } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { useDemoState } from '../../context/DemoStateContext';
 import type { Incident } from '../../types/recallops';
@@ -9,7 +9,6 @@ interface IncidentQueueColumnProps {
   selectedId: string | null;
   onSelect: (id: string) => void;
   loading: boolean;
-  onTriggerAlert: () => void;
 }
 
 export function IncidentQueueColumn({
@@ -17,7 +16,6 @@ export function IncidentQueueColumn({
   selectedId,
   onSelect,
   loading,
-  onTriggerAlert,
 }: IncidentQueueColumnProps) {
   const navigate = useNavigate();
   const { searchQuery } = useDemoState();
@@ -67,22 +65,14 @@ export function IncidentQueueColumn({
             <p className="text-[11.5px] text-[#7C849B]">
               Link a live website or send a real alert webhook to populate the triage queue.
             </p>
-            <div className="flex flex-col gap-2 pt-1">
+            <div className="pt-1">
               <button
                 type="button"
                 onClick={() => navigate('/targets')}
-                className="inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-[7px] border border-white/[0.1] bg-[#202230] px-3 py-1.5 text-[11.5px] font-medium text-[#CBD5E1] hover:bg-[#282B3B]"
+                className="inline-flex w-full cursor-pointer items-center justify-center gap-1.5 rounded-[7px] bg-[#5E6CE0] px-3 py-1.5 text-[11.5px] font-medium text-white hover:bg-[#6D7BEE]"
               >
-                <Globe className="h-3.5 w-3.5 text-[#818CF8]" />
-                <span>Link Repo &amp; Live Site</span>
-              </button>
-              <button
-                type="button"
-                onClick={onTriggerAlert}
-                className="inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-[7px] bg-[#5E6CE0] px-3 py-1.5 text-[11.5px] font-medium text-white hover:bg-[#6D7BEE]"
-              >
-                <Zap className="h-3.5 w-3.5" />
-                <span>Trigger Live Alert</span>
+                <Globe className="h-3.5 w-3.5" />
+                <span>Connect Live Site</span>
               </button>
             </div>
           </div>

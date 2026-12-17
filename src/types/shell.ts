@@ -4,6 +4,7 @@ export type { DemoStage };
 
 export type NavSectionId =
   | 'war-room'
+  | 'targets'
   | 'incidents'
   | 'live-tail'
   | 'memory-bank'

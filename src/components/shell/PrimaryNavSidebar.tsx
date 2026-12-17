@@ -1,51 +1,110 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import {
-  Activity,
-  Bell,
   Blocks,
-  BookOpen,
   Brain,
   Command,
   FileText,
+  Globe,
   PanelLeftClose,
   PanelLeftOpen,
-  Settings,
   Sparkles,
-  TrendingUp,
 } from 'lucide-react';
 import { NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { STAGE_CONFIGS } from '../../config/navigation';
 import { useDemoState } from '../../context/DemoStateContext';
+import {
+  fetchMemoryInspector,
+  getApiConnectionStatus,
+  probeBackendHealth,
+  subscribeApiConnectionStatus,
+  type ApiConnectionStatus,
+} from '../../services/api';
+
+const PRIMARY_ITEMS = [
+  {
+    to: '/war-room',
+    label: 'War Room',
+    icon: Sparkles,
+  },
+  {
+    to: '/targets',
+    label: 'Live Sites',
+    icon: Globe,
+  },
+  {
+    to: '/live-tail',
+    label: 'Live Logs',
+    icon: FileText,
+  },
+  {
+    to: '/memory-bank',
+    label: 'Memory Bank',
+    icon: Brain,
+  },
+  {
+    to: '/integrations',
+    label: 'Integrations',
+    icon: Blocks,
+  },
+] as const;
 
 export function PrimaryNavSidebar() {
   const location = useLocation();
   const navigate = useNavigate();
-  const {
-    stage,
-    serviceHealth,
-    simulatedIncident,
-    setCommandPaletteOpen,
-  } = useDemoState();
+  const { stage, extraRetainedCount, setCommandPaletteOpen } = useDemoState();
 
   const [collapsed, setCollapsed] = useState(false);
-  const [notifOpen, setNotifOpen] = useState(false);
+  const [apiStatus, setApiStatus] = useState<ApiConnectionStatus>(
+    getApiConnectionStatus,
+  );
+  const [liveStats, setLiveStats] = useState<{
+    retained: number;
+    confidence: number;
+    bankId: string;
+  }>({
+    retained: 0,
+    confidence: stage === 'OFF' ? 0 : 95,
+    bankId: 'infra-prod',
+  });
+
+  useEffect(() => {
+    const unsubscribe = subscribeApiConnectionStatus(setApiStatus);
+    void probeBackendHealth();
+    return unsubscribe;
+  }, []);
+
+  useEffect(() => {
+    let active = true;
+    fetchMemoryInspector(stage)
+      .then((res) => {
+        if (!active) return;
+        setLiveStats({
+          retained: res.totalRetained,
+          confidence:
+            stage === 'OFF' ? 0 : Math.min(99, 25 + res.totalRetained * 10),
+          bankId: res.bankId,
+        });
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, [stage, extraRetainedCount]);
 
   const stageMeta = STAGE_CONFIGS[stage];
-  const isHealthy = serviceHealth === 'Healthy' || simulatedIncident.resolution === 'mitigated';
 
   const isPath = (prefix: string) =>
     location.pathname === prefix || location.pathname.startsWith(`${prefix}/`);
 
   return (
     <aside
-      aria-label="Primary Better Stack navigation"
+      aria-label="Primary RecallOps navigation"
       className={`relative z-30 flex h-full shrink-0 flex-col justify-between border-r border-white/[0.065] bg-[#1D1F2B] transition-[width] duration-200 select-none ${
-        collapsed ? 'w-[54px]' : 'w-[192px]'
+        collapsed ? 'w-[56px]' : 'w-[216px]'
       }`}
     >
-      {/* Top: Brand + Product Nav */}
+      {/* Top: Brand + 5 Core Links */}
       <div className="flex min-h-0 flex-1 flex-col">
-        {/* Brand Header */}
         <div className="flex h-[50px] shrink-0 items-center justify-between px-3">
           <NavLink
             to="/war-room"
@@ -78,266 +137,118 @@ export function PrimaryNavSidebar() {
           </button>
         </div>
 
-        {/* Navigation Links matching Better Stack AI SRE screenshot */}
-        <div className="flex-1 space-y-4 overflow-y-auto px-2 py-1.5">
-          {/* Top Featured Item: AI SRE */}
-          <NavLink
-            to="/war-room"
-            title="AI SRE War Room"
-            className={`flex items-center gap-2.5 rounded-[6px] px-2 py-1.5 text-[13px] transition-colors ${
-              isPath('/war-room')
-                ? 'bg-[#282B3B] font-medium text-[#F3F5F8]'
-                : 'text-[#9CA3B8] hover:bg-[#242736] hover:text-[#F3F5F8]'
-            }`}
-          >
-            <span
-              className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-[5px] ${
-                isPath('/war-room')
-                  ? 'bg-[#F3F5F8] text-[#181A24]'
-                  : 'text-[#7C849B]'
-              }`}
-            >
-              <Sparkles className="h-3.5 w-3.5" strokeWidth={2} />
-            </span>
-            {!collapsed && <span className="truncate">AI SRE</span>}
-          </NavLink>
-
-          {/* Group: Core Mesh */}
-          <div>
-            {!collapsed && (
-              <div className="mb-1 px-2 text-[11px] font-medium text-[#7C849B]">
-                Core Mesh
-              </div>
-            )}
-            <div className="space-y-0.5">
+        <nav className="flex-1 space-y-1 overflow-y-auto px-2.5 py-2">
+          {PRIMARY_ITEMS.map(({ to, label, icon: Icon }) => {
+            const active = isPath(to);
+            return (
               <NavLink
-                to="/memory-bank"
-                title="Hindsight Memory"
-                className={`flex items-center gap-2.5 rounded-[6px] px-2 py-1.5 text-[13px] transition-colors ${
-                  isPath('/memory-bank')
+                key={to}
+                to={to}
+                title={label}
+                className={`flex items-center gap-2.5 rounded-[7px] px-2.5 py-2 text-[13px] transition-colors ${
+                  active
                     ? 'bg-[#282B3B] font-medium text-[#F3F5F8]'
                     : 'text-[#9CA3B8] hover:bg-[#242736] hover:text-[#F3F5F8]'
                 }`}
               >
                 <span
                   className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-[5px] ${
-                    isPath('/memory-bank')
-                      ? 'bg-[#F3F5F8] text-[#181A24]'
-                      : 'text-[#7C849B]'
+                    active ? 'bg-[#F3F5F8] text-[#181A24]' : 'text-[#7C849B]'
                   }`}
                 >
-                  <Brain className="h-3.5 w-3.5" strokeWidth={1.85} />
+                  <Icon className="h-3.5 w-3.5" strokeWidth={1.9} />
                 </span>
-                {!collapsed && <span className="truncate">Hindsight Memory</span>}
+                {!collapsed && <span className="truncate">{label}</span>}
               </NavLink>
-
-              <NavLink
-                to="/runbooks"
-                title="Living Runbooks"
-                className={`flex items-center gap-2.5 rounded-[6px] px-2 py-1.5 text-[13px] transition-colors ${
-                  isPath('/runbooks')
-                    ? 'bg-[#282B3B] font-medium text-[#F3F5F8]'
-                    : 'text-[#9CA3B8] hover:bg-[#242736] hover:text-[#F3F5F8]'
-                }`}
-              >
-                <span
-                  className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-[5px] ${
-                    isPath('/runbooks')
-                      ? 'bg-[#F3F5F8] text-[#181A24]'
-                      : 'text-[#7C849B]'
-                  }`}
-                >
-                  <BookOpen className="h-3.5 w-3.5" strokeWidth={1.85} />
-                </span>
-                {!collapsed && <span className="truncate">Living Runbooks</span>}
-              </NavLink>
-            </div>
-          </div>
-
-          {/* Group: Observability */}
-          <div>
-            {!collapsed && (
-              <div className="mb-1 px-2 text-[11px] font-medium text-[#7C849B]">
-                Observability
-              </div>
-            )}
-            <div className="space-y-0.5">
-              <NavLink
-                to="/incidents"
-                title="Incidents"
-                className={`flex items-center gap-2.5 rounded-[6px] px-2 py-1.5 text-[13px] transition-colors ${
-                  isPath('/incidents')
-                    ? 'bg-[#282B3B] font-medium text-[#F3F5F8]'
-                    : 'text-[#9CA3B8] hover:bg-[#242736] hover:text-[#F3F5F8]'
-                }`}
-              >
-                <span
-                  className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-[5px] ${
-                    isPath('/incidents')
-                      ? 'bg-[#F3F5F8] text-[#181A24]'
-                      : 'text-[#7C849B]'
-                  }`}
-                >
-                  <Activity className="h-3.5 w-3.5" strokeWidth={1.85} />
-                </span>
-                {!collapsed && <span className="truncate">Incidents</span>}
-              </NavLink>
-
-              <NavLink
-                to="/live-tail"
-                title="Telemetry"
-                className={`flex items-center gap-2.5 rounded-[6px] px-2 py-1.5 text-[13px] transition-colors ${
-                  isPath('/live-tail')
-                    ? 'bg-[#282B3B] font-medium text-[#F3F5F8]'
-                    : 'text-[#9CA3B8] hover:bg-[#242736] hover:text-[#F3F5F8]'
-                }`}
-              >
-                <span
-                  className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-[5px] ${
-                    isPath('/live-tail')
-                      ? 'bg-[#F3F5F8] text-[#181A24]'
-                      : 'text-[#7C849B]'
-                  }`}
-                >
-                  <FileText className="h-3.5 w-3.5" strokeWidth={1.85} />
-                </span>
-                {!collapsed && <span className="truncate">Telemetry</span>}
-              </NavLink>
-
-              <NavLink
-                to="/learning-curve"
-                title="Learning Curve"
-                className={`flex items-center gap-2.5 rounded-[6px] px-2 py-1.5 text-[13px] transition-colors ${
-                  isPath('/learning-curve')
-                    ? 'bg-[#282B3B] font-medium text-[#F3F5F8]'
-                    : 'text-[#9CA3B8] hover:bg-[#242736] hover:text-[#F3F5F8]'
-                }`}
-              >
-                <span
-                  className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-[5px] ${
-                    isPath('/learning-curve')
-                      ? 'bg-[#F3F5F8] text-[#181A24]'
-                      : 'text-[#7C849B]'
-                  }`}
-                >
-                  <TrendingUp className="h-3.5 w-3.5" strokeWidth={1.85} />
-                </span>
-                {!collapsed && <span className="truncate">Learning Curve</span>}
-              </NavLink>
-            </div>
-          </div>
-        </div>
+            );
+          })}
+        </nav>
       </div>
 
-      {/* Bottom Utility Stack matching Better Stack screenshot */}
-      <div className="space-y-1 px-2 pb-2.5">
-        <NavLink
-          to="/integrations"
-          title="Integrations & MCP"
-          className={`flex items-center gap-2.5 rounded-[6px] px-2 py-1.5 text-[12.5px] transition-colors ${
-            isPath('/integrations')
-              ? 'bg-[#282B3B] font-medium text-[#F3F5F8]'
-              : 'text-[#9CA3B8] hover:bg-[#242736] hover:text-[#F3F5F8]'
-          }`}
-        >
-          <Blocks className="h-4 w-4 shrink-0 text-[#7C849B]" />
-          {!collapsed && <span className="truncate">Integrations</span>}
-        </NavLink>
-
-        <div className="relative">
-          <button
-            type="button"
-            onClick={() => setNotifOpen((p) => !p)}
-            title="Notifications"
-            className="flex w-full cursor-pointer items-center gap-2.5 rounded-[6px] px-2 py-1.5 text-left text-[12.5px] text-[#9CA3B8] transition-colors hover:bg-[#242736] hover:text-[#F3F5F8]"
-          >
-            <span className="relative flex h-4 w-4 shrink-0 items-center justify-center">
-              <Bell className="h-4 w-4 text-[#7C849B]" />
-              {!isHealthy && (
-                <span className="absolute -top-0.5 -right-0.5 h-1.5 w-1.5 rounded-full bg-[#F59E0B]" />
-              )}
-            </span>
-            {!collapsed && <span className="truncate">Notifications</span>}
-          </button>
-
-          {notifOpen && (
-            <>
-              <div
-                className="fixed inset-0 z-40"
-                onClick={() => setNotifOpen(false)}
-              />
-              <div className="absolute bottom-0 left-full z-50 ml-2 w-72 rounded-[10px] border border-white/[0.1] bg-[#202230] p-3 shadow-2xl">
-                <div className="mb-2 flex items-center justify-between text-[11px] font-medium text-[#9CA3B8]">
-                  <span>Alert Stream</span>
-                  <span className="font-mono text-[#818CF8]">checkout-api</span>
-                </div>
-                <div className="space-y-2 text-[12px]">
-                  <div className="rounded-[6px] border border-white/[0.065] bg-[#181A24] p-2">
-                    <div className="font-mono text-[11px] text-[#F3F5F8]">
-                      INC-016 · {stageMeta.shortTag}
-                    </div>
-                    <div className="mt-0.5 text-[11px] text-[#9CA3B8]">
-                      504 Gateway Timeout post deploy-441 ({stageMeta.mttr})
-                    </div>
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setNotifOpen(false);
-                      navigate('/war-room');
-                    }}
-                    className="w-full cursor-pointer rounded-[6px] bg-[#5E6CE0] py-1.5 text-center text-[11.5px] font-medium text-[#F3F5F8] hover:bg-[#6D7BEE]"
-                  >
-                    Open #sev1-war-room
-                  </button>
-                </div>
-              </div>
-            </>
-          )}
-        </div>
-
+      {/* Bottom: Command Palette + Live Hindsight & API Status */}
+      <div className="space-y-2 border-t border-white/[0.06] p-2.5">
         <button
           type="button"
           onClick={() => setCommandPaletteOpen(true)}
           title="Command palette (⌘K)"
-          className="flex w-full cursor-pointer items-center gap-2.5 rounded-[6px] px-2 py-1.5 text-left text-[12.5px] text-[#9CA3B8] transition-colors hover:bg-[#242736] hover:text-[#F3F5F8]"
+          className="flex w-full cursor-pointer items-center justify-between rounded-[6px] px-2 py-1.5 text-[12px] text-[#9CA3B8] transition-colors hover:bg-[#242736] hover:text-[#F3F5F8]"
         >
-          <Command className="h-4 w-4 shrink-0 text-[#7C849B]" />
-          {!collapsed && <span className="truncate">Command palette</span>}
-        </button>
-
-        <button
-          type="button"
-          onClick={() => navigate('/targets')}
-          title="Connect Target Repo & Live Website"
-          className="flex w-full cursor-pointer items-center gap-2.5 rounded-[6px] px-2 py-1.5 text-left text-[12.5px] text-[#9CA3B8] transition-colors hover:bg-[#242736] hover:text-[#F3F5F8]"
-        >
-          <Settings className="h-4 w-4 shrink-0 text-[#7C849B]" />
-          {!collapsed && <span className="truncate">Target Monitor</span>}
-        </button>
-
-        {/* Bottom Service/Team Footer */}
-        <div className="mt-2 border-t border-white/[0.06] pt-2.5">
-          <div className="flex items-center gap-2.5 px-1.5">
-            <span className="relative flex h-6 w-6 shrink-0 items-center justify-center rounded-[5px] border border-white/[0.1] bg-[#282B3B] text-[10px] font-semibold text-[#F3F5F8]">
-              RO
-              <span
-                className="absolute -right-0.5 -bottom-0.5 h-2 w-2 rounded-full ring-2 ring-[#1D1F2B]"
-                style={{ backgroundColor: isHealthy ? '#10B981' : '#EF4444' }}
-              />
+          <span className="flex items-center gap-2">
+            <Command className="h-3.5 w-3.5 shrink-0 text-[#7C849B]" />
+            {!collapsed && <span>Command palette</span>}
+          </span>
+          {!collapsed && (
+            <span className="rounded border border-white/[0.08] bg-[#181A24] px-1 py-0.5 font-mono text-[9.5px] text-[#9CA3B8]">
+              ⌘K
             </span>
-            {!collapsed && (
-              <div className="min-w-0">
-                <div className="truncate text-[12px] font-medium text-[#F3F5F8]">
-                  checkout-api
-                </div>
-                <div className="truncate font-mono text-[10px] text-[#7C849B]">
-                  k8s-prod-us-east
-                </div>
-              </div>
-            )}
-          </div>
-        </div>
+          )}
+        </button>
+
+        {!collapsed && (
+          <button
+            type="button"
+            onClick={() => navigate('/memory-bank')}
+            className="w-full cursor-pointer rounded-[8px] border border-white/[0.07] bg-[#181A24] p-2.5 text-left transition-colors hover:border-white/[0.15]"
+          >
+            <div className="flex items-center justify-between gap-1.5">
+              <span className="inline-flex min-w-0 items-center gap-1.5">
+                <img
+                  src="/logos/hindsight.ico"
+                  alt="Hindsight"
+                  className="h-3.5 w-3.5 shrink-0 rounded-xs object-contain"
+                />
+                <span className="truncate font-mono text-[10.5px] font-medium text-[#F3F5F8]">
+                  {liveStats.bankId}
+                </span>
+              </span>
+              <span
+                className="h-1.5 w-1.5 shrink-0 rounded-full"
+                style={{ backgroundColor: stageMeta.dotColor }}
+              />
+            </div>
+
+            <div className="mt-1.5 flex items-center justify-between font-mono text-[10px] text-[#9CA3B8]">
+              <span>{liveStats.retained} retained</span>
+              <span className="text-[#818CF8]">{liveStats.confidence}% conf</span>
+            </div>
+
+            <div className="mt-1.5 h-1 w-full overflow-hidden rounded-full bg-[#242736]">
+              <div
+                className="h-full rounded-full transition-all duration-300"
+                style={{
+                  width: `${liveStats.confidence}%`,
+                  backgroundColor: stageMeta.dotColor,
+                }}
+              />
+            </div>
+
+            <div className="mt-2 flex items-center justify-between border-t border-white/[0.05] pt-1.5 font-mono text-[9.5px] text-[#7C849B]">
+              <span>API</span>
+              <span className="inline-flex items-center gap-1">
+                <span
+                  className={`h-1.5 w-1.5 rounded-full ${
+                    apiStatus === 'online'
+                      ? 'bg-[#10B981]'
+                      : apiStatus === 'checking'
+                        ? 'bg-[#818CF8]'
+                        : 'bg-[#EF4444]'
+                  }`}
+                />
+                <span
+                  className={
+                    apiStatus === 'online' ? 'text-[#10B981]' : 'text-[#9CA3B8]'
+                  }
+                >
+                  {apiStatus === 'online'
+                    ? 'FastAPI Live'
+                    : apiStatus === 'checking'
+                      ? 'Connecting'
+                      : 'Backend Offline'}
+                </span>
+              </span>
+            </div>
+          </button>
+        )}
       </div>
     </aside>
   );
