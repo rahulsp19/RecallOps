@@ -14,8 +14,13 @@ import type {
   TriggerIncidentResponse,
 } from '../types/recallops';
 
+const rawApiUrl = (import.meta.env.VITE_API_BASE_URL ?? 'http://localhost:8000')
+  .trim()
+  .replace(/\/+$/, '');
 export const API_BASE_URL =
-  import.meta.env.VITE_API_BASE_URL ?? 'http://localhost:8000';
+  rawApiUrl.startsWith('http://') || rawApiUrl.startsWith('https://')
+    ? rawApiUrl
+    : `https://${rawApiUrl}`;
 
 export type ApiConnectionStatus = 'checking' | 'online' | 'offline';
 

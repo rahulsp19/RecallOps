@@ -1,5 +1,5 @@
 services:
-  # 1. RecallOps FastAPI Backend (Python Web Service)
+  # 1. RecallOps FastAPI Backend (Free Python Web Service)
   - type: web
     name: recallops-api
     runtime: python
@@ -25,10 +25,10 @@ services:
       - key: FRONTEND_ORIGIN
         value: "https://recallops-web.onrender.com"
 
-  # 2. RecallOps React + Vite Frontend (Static Site)
-  - type: static
-    name: recallops-web
+  # 2. RecallOps React + Vite Frontend (Always-Free Static Site)
+  - type: web
     runtime: static
+    name: recallops-web
     buildCommand: npm ci && npm run build
     staticPublishPath: ./dist
     envVars:
@@ -36,7 +36,7 @@ services:
         fromService:
           type: web
           name: recallops-api
-          property: url
+          property: host
     routes:
       - type: rewrite
         source: /*
