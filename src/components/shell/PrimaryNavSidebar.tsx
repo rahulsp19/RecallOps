@@ -110,15 +110,18 @@ export function PrimaryNavSidebar() {
             to="/war-room"
             className="flex min-w-0 items-center gap-2 transition-opacity hover:opacity-90"
           >
-            <img
-              src="/logos/recallops.svg"
-              alt="RecallOps"
-              className="h-5 w-5 shrink-0 rounded-[3px]"
-            />
-            {!collapsed && (
-              <span className="truncate text-[14.5px] font-semibold tracking-[-0.015em] text-[#FAFAFA]">
-                RecallOps
-              </span>
+            {collapsed ? (
+              <img
+                src="/logos/recallops.svg"
+                alt="RecallOps"
+                className="h-5 w-5 shrink-0"
+              />
+            ) : (
+              <img
+                src="/logos/recallops-wordmark.svg"
+                alt="RecallOps"
+                className="h-[24px] w-auto shrink-0"
+              />
             )}
           </NavLink>
 
