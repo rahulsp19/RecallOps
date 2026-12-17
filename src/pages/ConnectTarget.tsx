@@ -258,7 +258,7 @@ export function ConnectTarget() {
           >
             <Activity className="h-3.5 w-3.5" />
             <span>
-              {submitting ? 'Connecting Probe...' : 'Connect & Monitor Live'}
+              {submitting ? 'Connecting (waking server if asleep)...' : 'Connect & Monitor Live'}
             </span>
           </button>
         </div>
