@@ -197,54 +197,69 @@ export function WarRoom() {
         </div>
       </div>
 
-      {/* Render-style 2-Column SVG Charts Grid */}
+      {/* Render-style 2-Column Network & Triage Metrics */}
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
         <RenderChart
-          title="Incident MTTR Trend"
+          sectionTitle="Resolution Metrics"
+          title="Mean Time to Resolve"
           subtitle={`${incidents.length} recorded`}
           unit="m"
-          accentColor="#8B5CF6"
-          legendPrimary="Resolution Time"
+          accentColor="#D8B4FE"
+          secondaryColor="#84CC16"
+          legendPrimary="MTTR (m)"
+          legendSecondary="Baseline"
           minMaxY={10}
-          height={88}
+          height={120}
+          noteText="Live incident resolution curve with deploy & outage event markers."
+          footerLabel="Average MTTR this session"
+          footerValue={avgMttrText}
           points={
             incidents.length > 0
               ? [...incidents].reverse().slice(-8).map((inc) => ({
                   label: inc.id,
                   value: Math.max(1, inc.mttrMinutes || 1),
+                  secondaryValue: inc.status === 'mitigated' ? 1 : 2,
                   isError: inc.status === 'open' || inc.status === 'investigating',
+                  markerCount: inc.id.replace('INC-', ''),
                   tooltip: `${inc.id} · ${inc.service} · ${inc.mttrMinutes}m`,
                 }))
               : [
-                  { label: '-15m', value: 0 },
-                  { label: '-10m', value: 0 },
-                  { label: '-5m', value: 0 },
-                  { label: 'Now', value: 0 },
+                  { label: '12:00pm', value: 0, secondaryValue: 0 },
+                  { label: '3:00pm', value: 0, secondaryValue: 0 },
+                  { label: '6:00pm', value: 0, secondaryValue: 0 },
+                  { label: 'Now', value: 0, secondaryValue: 0 },
                 ]
           }
         />
 
         <RenderChart
+          sectionTitle="Hindsight Metrics"
           title="Recall Confidence & Immunity"
           subtitle={stage}
           unit="%"
-          accentColor="#10B981"
-          secondaryColor="#8B5CF6"
-          legendPrimary="Recall Confidence"
+          accentColor="#D8B4FE"
+          secondaryColor="#84CC16"
+          legendPrimary="Confidence %"
+          legendSecondary="Guardrail Score"
           minMaxY={100}
-          height={88}
+          height={120}
+          noteText="Hindsight memory confidence increases automatically after each verified fix."
+          footerLabel="Current bank confidence"
+          footerValue={`${confidencePct}%`}
           points={
             incidents.length > 0
               ? [...incidents].reverse().slice(-8).map((inc) => ({
                   label: inc.id,
                   value: inc.recallConfidence || confidencePct,
+                  secondaryValue: inc.status === 'mitigated' ? 98 : 74,
+                  markerCount: inc.status === 'mitigated' ? 'OK' : undefined,
                   tooltip: `${inc.id} · ${inc.recallConfidence || confidencePct}% confidence`,
                 }))
               : [
-                  { label: '-15m', value: confidencePct },
-                  { label: '-10m', value: confidencePct },
-                  { label: '-5m', value: confidencePct },
-                  { label: 'Now', value: confidencePct },
+                  { label: '12:00pm', value: confidencePct, secondaryValue: 90 },
+                  { label: '3:00pm', value: confidencePct, secondaryValue: 92 },
+                  { label: '6:00pm', value: confidencePct, secondaryValue: 94 },
+                  { label: 'Now', value: confidencePct, secondaryValue: 95 },
                 ]
           }
         />

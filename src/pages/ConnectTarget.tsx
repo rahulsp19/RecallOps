@@ -382,11 +382,11 @@ export function ConnectTarget() {
 
           {/* Middle Row: Live Latency Histogram + Linked Repo Config */}
           <div className="grid grid-cols-1 gap-4 lg:grid-cols-[1.4fr_1fr]">
-            <div className="rounded-[3px] border border-[#232329] bg-[#111114] p-4">
-              <div className="mb-3 flex items-center justify-between gap-2">
+            <div className="rounded-[2px] border border-[#262629] bg-[#0D0D0F] p-4">
+              <div className="mb-3 flex items-center justify-between gap-2 border-b border-[#1E1E22] pb-2.5">
                 <div>
-                  <div className="text-[13.5px] font-semibold text-[#FAFAFA]">
-                    Live HTTP Probe Telemetry ({snapshot.liveUrl})
+                  <div className="text-[14.5px] font-medium text-[#FAFAFA]">
+                    Network Metrics · {snapshot.liveUrl}
                   </div>
                   <div className="font-mono text-[11px] text-[#71717A]">
                     Polling every 2.5s · Last check {snapshot.lastCheckedAt}
@@ -396,7 +396,7 @@ export function ConnectTarget() {
                   <button
                     type="button"
                     onClick={() => setAutoPoll((p) => !p)}
-                    className="inline-flex cursor-pointer items-center gap-1 rounded-[3px] border border-[#232329] bg-[#09090B] px-2.5 py-1 text-[11.5px] text-[#CBD5E1] hover:bg-[#19191F]"
+                    className="inline-flex cursor-pointer items-center gap-1 rounded-[2px] border border-[#262629] bg-[#141417] px-2.5 py-1 text-[11.5px] text-[#CBD5E1] hover:bg-[#19191F]"
                   >
                     {autoPoll ? (
                       <>
@@ -413,7 +413,7 @@ export function ConnectTarget() {
                   <button
                     type="button"
                     onClick={handleRefresh}
-                    className="inline-flex cursor-pointer items-center gap-1 rounded-[3px] border border-[#232329] bg-[#09090B] px-2.5 py-1 text-[11.5px] text-[#CBD5E1] hover:bg-[#19191F]"
+                    className="inline-flex cursor-pointer items-center gap-1 rounded-[2px] border border-[#262629] bg-[#141417] px-2.5 py-1 text-[11.5px] text-[#CBD5E1] hover:bg-[#19191F]"
                   >
                     <RefreshCw className="h-3 w-3" />
                     <span>Probe Now</span>
@@ -422,17 +422,25 @@ export function ConnectTarget() {
               </div>
 
               <RenderChart
+                embedded
                 title="HTTP Probe Latency"
                 subtitle={`${snapshot.p95LatencyMs}ms p95`}
                 unit="ms"
-                accentColor="#8B5CF6"
+                accentColor="#D8B4FE"
+                secondaryColor="#84CC16"
                 legendPrimary="Latency (ms)"
+                legendSecondary="Healthy Baseline"
                 minMaxY={200}
-                height={128}
+                height={145}
+                noteText={`Polling ${snapshot.liveUrl} every 2.5s.`}
+                footerLabel="Current Redis pool cap"
+                footerValue={`max_connections=${snapshot.redisMaxConnections ?? 'n/a'}`}
                 points={snapshot.history.map((s) => ({
                   label: s.timestamp,
                   value: s.latencyMs,
+                  secondaryValue: 30,
                   isError: !s.healthy,
+                  markerCount: !s.healthy ? s.statusCode : undefined,
                   tooltip: `${s.timestamp} · HTTP ${s.statusCode} · ${s.latencyMs}ms`,
                 }))}
               />

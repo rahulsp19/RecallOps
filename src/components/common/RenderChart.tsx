@@ -1,15 +1,18 @@
 import { useState } from 'react';
+import { ChevronRight, Info } from 'lucide-react';
 
 export interface RenderChartPoint {
   label: string;
   value: number;
   secondaryValue?: number;
   isError?: boolean;
+  markerCount?: number | string;
   tooltip?: string;
 }
 
 interface RenderChartProps {
   title: string;
+  sectionTitle?: string;
   subtitle?: string;
   unit?: string;
   accentColor?: string;
@@ -19,32 +22,32 @@ interface RenderChartProps {
   points: RenderChartPoint[];
   minMaxY?: number;
   height?: number;
+  footerLabel?: string;
+  footerValue?: string;
+  noteText?: string;
+  embedded?: boolean;
 }
 
-function buildSmoothPath(coords: Array<{ x: number; y: number }>): string {
-  if (coords.length === 0) return '';
-  if (coords.length === 1) return `M ${coords[0].x} ${coords[0].y}`;
-  let d = `M ${coords[0].x.toFixed(1)} ${coords[0].y.toFixed(1)}`;
-  for (let i = 1; i < coords.length; i++) {
-    const prev = coords[i - 1];
-    const curr = coords[i];
-    const cx = ((prev.x + curr.x) / 2).toFixed(1);
-    d += ` C ${cx} ${prev.y.toFixed(1)}, ${cx} ${curr.y.toFixed(1)}, ${curr.x.toFixed(1)} ${curr.y.toFixed(1)}`;
-  }
-  return d;
+function buildPolyline(coords: Array<{ x: number; y: number }>): string {
+  return coords.map((c) => `${c.x.toFixed(1)},${c.y.toFixed(1)}`).join(' ');
 }
 
 export function RenderChart({
   title,
+  sectionTitle,
   subtitle,
   unit = '',
-  accentColor = '#8B5CF6',
-  secondaryColor = '#EF4444',
+  accentColor = '#D8B4FE',
+  secondaryColor = '#84CC16',
   legendPrimary,
   legendSecondary,
   points,
   minMaxY = 10,
-  height = 112,
+  height = 148,
+  footerLabel,
+  footerValue,
+  noteText,
+  embedded = false,
 }: RenderChartProps) {
   const [hoverIdx, setHoverIdx] = useState<number | null>(null);
 
@@ -52,23 +55,29 @@ export function RenderChart({
     points.length >= 2
       ? points
       : [
-          { label: '-10m', value: points[0]?.value ?? 0 },
-          { label: 'Now', value: points[0]?.value ?? 0 },
+          { label: '-15m', value: points[0]?.value ?? 0, secondaryValue: points[0]?.secondaryValue ?? 0 },
+          { label: 'Now', value: points[0]?.value ?? 0, secondaryValue: points[0]?.secondaryValue ?? 0 },
         ];
 
   const rawMax = Math.max(
     minMaxY,
     ...safePoints.map((p) => Math.max(p.value, p.secondaryValue ?? 0)),
   );
-  const yMax = Math.ceil(rawMax * 1.15);
-  const yMid = Math.round(yMax / 2);
+  const yMax = Math.ceil(rawMax);
+  const ticks = [
+    yMax,
+    Math.round((yMax * 3) / 4),
+    Math.round(yMax / 2),
+    Math.round(yMax / 4),
+    0,
+  ];
 
-  const W = 520;
-  const H = 120;
-  const padL = 38;
-  const padR = 8;
-  const padT = 10;
-  const padB = 18;
+  const W = 540;
+  const H = 152;
+  const padL = 8;
+  const padR = 46;
+  const padT = 24;
+  const padB = 20;
   const innerW = W - padL - padR;
   const innerH = H - padT - padB;
 
@@ -82,53 +91,59 @@ export function RenderChart({
   };
 
   const primaryCoords = safePoints.map((p, i) => toXY(p.value, i));
-  const linePath = buildSmoothPath(primaryCoords);
-  const areaPath =
-    primaryCoords.length > 0
-      ? `${linePath} L ${primaryCoords[primaryCoords.length - 1].x.toFixed(1)} ${(
-          padT + innerH
-        ).toFixed(1)} L ${primaryCoords[0].x.toFixed(1)} ${(padT + innerH).toFixed(1)} Z`
-      : '';
+  const primaryPointsAttr = buildPolyline(primaryCoords);
 
   const hasSecondary = safePoints.some((p) => typeof p.secondaryValue === 'number');
   const secondaryCoords = hasSecondary
     ? safePoints.map((p, i) => toXY(p.secondaryValue ?? 0, i))
     : [];
-  const secondaryLine = hasSecondary ? buildSmoothPath(secondaryCoords) : '';
-  const secondaryArea =
-    hasSecondary && secondaryCoords.length > 0
-      ? `${secondaryLine} L ${secondaryCoords[secondaryCoords.length - 1].x.toFixed(
-          1,
-        )} ${(padT + innerH).toFixed(1)} L ${secondaryCoords[0].x.toFixed(1)} ${(
-          padT + innerH
-        ).toFixed(1)} Z`
-      : '';
-
-  const gradId = `rc-grad-${title.replace(/[^a-zA-Z0-9]/g, '').toLowerCase()}`;
-  const secGradId = `${gradId}-sec`;
+  const secondaryPointsAttr = hasSecondary ? buildPolyline(secondaryCoords) : '';
 
   const activePoint = hoverIdx !== null ? safePoints[hoverIdx] : null;
   const activeCoord = hoverIdx !== null ? primaryCoords[hoverIdx] : null;
 
+  // Pick up to 5 x-axis tick indices cleanly spaced
+  const xTickIndices = Array.from(
+    new Set(
+      [
+        0,
+        Math.floor((safePoints.length - 1) * 0.25),
+        Math.floor((safePoints.length - 1) * 0.5),
+        Math.floor((safePoints.length - 1) * 0.75),
+        safePoints.length - 1,
+      ].filter((idx) => idx >= 0 && idx < safePoints.length),
+    ),
+  );
+
   return (
-    <div className="rounded-[3px] border border-[#232329] bg-[#111114] p-3.5">
-      <div className="mb-2.5 flex flex-wrap items-center justify-between gap-2">
-        <div className="min-w-0">
-          <div className="flex items-center gap-2">
-            <span className="text-[12.5px] font-medium text-[#FAFAFA]">
-              {title}
+    <div
+      className={
+        embedded
+          ? ''
+          : 'rounded-[2px] border border-[#262629] bg-[#0D0D0F] p-4'
+      }
+    >
+      {sectionTitle && (
+        <div className="mb-3 border-b border-[#1E1E22] pb-2.5 text-[15px] font-medium tracking-[-0.01em] text-[#FAFAFA]">
+          {sectionTitle}
+        </div>
+      )}
+
+      <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
+        <div className="flex items-baseline gap-2">
+          <span className="text-[13.5px] font-medium text-[#FAFAFA]">
+            {title}
+          </span>
+          {subtitle && (
+            <span className="font-mono text-[10.5px] text-[#71717A]">
+              {subtitle}
             </span>
-            {subtitle && (
-              <span className="font-mono text-[10.5px] text-[#71717A]">
-                {subtitle}
-              </span>
-            )}
-          </div>
+          )}
         </div>
 
         <div className="flex items-center gap-3 font-mono text-[10.5px] text-[#A1A1AA]">
           {activePoint ? (
-            <span className="rounded-[2px] border border-[#2E2E36] bg-[#18181D] px-1.5 py-0.5 text-[#FAFAFA]">
+            <span className="rounded-[2px] border border-[#323238] bg-[#161619] px-1.5 py-0.5 text-[#FAFAFA]">
               {activePoint.tooltip ??
                 `${activePoint.label}: ${activePoint.value}${unit}`}
             </span>
@@ -137,7 +152,7 @@ export function RenderChart({
               {legendPrimary && (
                 <span className="inline-flex items-center gap-1.5">
                   <span
-                    className="h-2 w-2 rounded-[1px]"
+                    className="h-[2px] w-3"
                     style={{ backgroundColor: accentColor }}
                   />
                   {legendPrimary}
@@ -146,7 +161,7 @@ export function RenderChart({
               {legendSecondary && (
                 <span className="inline-flex items-center gap-1.5">
                   <span
-                    className="h-2 w-2 rounded-[1px]"
+                    className="h-[2px] w-3"
                     style={{ backgroundColor: secondaryColor }}
                   />
                   {legendSecondary}
@@ -157,91 +172,102 @@ export function RenderChart({
         </div>
       </div>
 
-      <div className="relative rounded-[2px] border border-[#1E1E24] bg-[#09090B] px-1.5 pt-2 pb-1">
+      {/* Pure Render SVG Line Grid (Solid horizontal lines, right Y-axis, vertical boxed markers) */}
+      <div className="relative">
         <svg
           viewBox={`0 0 ${W} ${H}`}
           style={{ height: `${height}px` }}
           className="w-full overflow-visible select-none"
           onMouseLeave={() => setHoverIdx(null)}
         >
-          <defs>
-            <linearGradient id={gradId} x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor={accentColor} stopOpacity="0.32" />
-              <stop offset="100%" stopColor={accentColor} stopOpacity="0.02" />
-            </linearGradient>
-            <linearGradient id={secGradId} x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor={secondaryColor} stopOpacity="0.3" />
-              <stop offset="100%" stopColor={secondaryColor} stopOpacity="0.02" />
-            </linearGradient>
-          </defs>
+          {/* Solid Horizontal Gridlines + Right Y-Axis Ticks */}
+          {ticks.map((tick, idx) => {
+            const y = padT + (idx / (ticks.length - 1)) * innerH;
+            return (
+              <g key={`${tick}-${idx}`}>
+                <line
+                  x1={padL}
+                  y1={y}
+                  x2={W - padR}
+                  y2={y}
+                  stroke={idx === ticks.length - 1 ? '#2A2A30' : '#1E1E22'}
+                  strokeWidth="1"
+                />
+                <text
+                  x={W - padR + 6}
+                  y={y + 3}
+                  textAnchor="start"
+                  className="fill-[#8E8E93] font-mono text-[9.5px]"
+                >
+                  {tick}
+                  {unit ? ` ${unit}` : ''}
+                </text>
+              </g>
+            );
+          })}
 
-          {/* Render-style horizontal dashed gridlines & Y ticks */}
-          {[
-            { val: yMax, y: padT },
-            { val: yMid, y: padT + innerH / 2 },
-            { val: 0, y: padT + innerH },
-          ].map((tick) => (
-            <g key={tick.val}>
-              <text
-                x={padL - 6}
-                y={tick.y + 3}
-                textAnchor="end"
-                className="fill-[#71717A] font-mono text-[9px]"
-              >
-                {tick.val}
-                {unit}
-              </text>
-              <line
-                x1={padL}
-                y1={tick.y}
-                x2={W - padR}
-                y2={tick.y}
-                stroke="#222229"
-                strokeDasharray="3 3"
-                strokeWidth="1"
-              />
-            </g>
-          ))}
+          {/* Vertical Dashed Event Marker Lines + Top Boxed Count Badges (like Render Deploy Markers) */}
+          {safePoints.map((pt, i) => {
+            if (!pt.isError && pt.markerCount === undefined) return null;
+            const coord = primaryCoords[i];
+            const badgeText = String(pt.markerCount ?? (pt.isError ? '!' : '1'));
+            const boxW = Math.max(16, badgeText.length * 6.5 + 8);
+            return (
+              <g key={`mk-${i}`}>
+                <line
+                  x1={coord.x}
+                  y1={padT - 4}
+                  x2={coord.x}
+                  y2={padT + innerH}
+                  stroke="#3A3A42"
+                  strokeDasharray="2 2.5"
+                  strokeWidth="1"
+                />
+                <rect
+                  x={coord.x - boxW / 2}
+                  y={2}
+                  width={boxW}
+                  height={16}
+                  rx="2"
+                  fill={pt.isError ? '#271215' : '#141417'}
+                  stroke={pt.isError ? '#7F1D1D' : '#3A3A42'}
+                  strokeWidth="1"
+                />
+                <text
+                  x={coord.x}
+                  y={13}
+                  textAnchor="middle"
+                  className={`font-mono text-[9px] ${
+                    pt.isError ? 'fill-[#FCA5A5]' : 'fill-[#FAFAFA]'
+                  }`}
+                >
+                  {badgeText}
+                </text>
+              </g>
+            );
+          })}
 
-          {/* Area & Line Curves */}
-          {areaPath && <path d={areaPath} fill={`url(#${gradId})`} />}
-          {linePath && (
-            <path
-              d={linePath}
-              fill="none"
-              stroke={accentColor}
-              strokeWidth="1.8"
-              strokeLinejoin="round"
-            />
-          )}
-
-          {secondaryArea && <path d={secondaryArea} fill={`url(#${secGradId})`} />}
-          {secondaryLine && (
-            <path
-              d={secondaryLine}
+          {/* Sharp Render Series Polylines */}
+          {secondaryPointsAttr && (
+            <polyline
               fill="none"
               stroke={secondaryColor}
+              strokeWidth="1.5"
+              strokeLinejoin="round"
+              points={secondaryPointsAttr}
+            />
+          )}
+          {primaryPointsAttr && (
+            <polyline
+              fill="none"
+              stroke={accentColor}
               strokeWidth="1.6"
               strokeLinejoin="round"
+              points={primaryPointsAttr}
             />
           )}
 
-          {/* Error markers */}
-          {safePoints.map((pt, i) =>
-            pt.isError ? (
-              <circle
-                key={`err-${i}`}
-                cx={primaryCoords[i].x}
-                cy={primaryCoords[i].y}
-                r="2.8"
-                fill="#EF4444"
-                stroke="#09090B"
-                strokeWidth="1"
-              />
-            ) : null,
-          )}
-
-          {/* Active hover crosshair */}
+          {/* Hover Vertical Crosshair + Dot */}
           {activeCoord && (
             <g>
               <line
@@ -251,45 +277,42 @@ export function RenderChart({
                 y2={padT + innerH}
                 stroke="#52525B"
                 strokeWidth="1"
-                strokeDasharray="2 2"
               />
               <circle
                 cx={activeCoord.x}
                 cy={activeCoord.y}
-                r="3.2"
+                r="3"
                 fill={accentColor}
-                stroke="#FAFAFA"
+                stroke="#0D0D0F"
                 strokeWidth="1.2"
               />
             </g>
           )}
 
-          {/* Bottom X-axis labels (start, mid, end) */}
-          {[0, Math.floor((safePoints.length - 1) / 2), safePoints.length - 1].map(
-            (idx) => {
-              const coord = primaryCoords[idx];
-              if (!coord) return null;
-              return (
-                <text
-                  key={`xl-${idx}`}
-                  x={coord.x}
-                  y={H - 3}
-                  textAnchor={
-                    idx === 0
-                      ? 'start'
-                      : idx === safePoints.length - 1
-                        ? 'end'
-                        : 'middle'
-                  }
-                  className="fill-[#71717A] font-mono text-[9px]"
-                >
-                  {safePoints[idx].label}
-                </text>
-              );
-            },
-          )}
+          {/* Bottom X-axis Timestamps */}
+          {xTickIndices.map((idx) => {
+            const coord = primaryCoords[idx];
+            if (!coord) return null;
+            return (
+              <text
+                key={`xl-${idx}`}
+                x={coord.x}
+                y={H - 3}
+                textAnchor={
+                  idx === 0
+                    ? 'start'
+                    : idx === safePoints.length - 1
+                      ? 'end'
+                      : 'middle'
+                }
+                className="fill-[#8E8E93] font-mono text-[9.5px]"
+              >
+                {safePoints[idx].label}
+              </text>
+            );
+          })}
 
-          {/* Transparent hover columns */}
+          {/* Transparent Hover Hit Columns */}
           {safePoints.map((_, i) => {
             const colW = innerW / safePoints.length;
             const x = padL + i * colW;
@@ -307,6 +330,23 @@ export function RenderChart({
           })}
         </svg>
       </div>
+
+      {noteText && (
+        <div className="mt-2 flex items-center gap-1.5 text-[11.5px] text-[#8E8E93]">
+          <Info className="h-3.5 w-3.5 shrink-0 text-[#71717A]" />
+          <span>{noteText}</span>
+        </div>
+      )}
+
+      {footerLabel && (
+        <div className="mt-2.5 flex items-center justify-between rounded-[2px] border border-[#232329] bg-[#121215] px-3 py-2 text-[12px]">
+          <span className="flex items-center gap-1.5 text-[#E4E4E7]">
+            <ChevronRight className="h-3.5 w-3.5 text-[#71717A]" />
+            <span>{footerLabel}</span>
+          </span>
+          <span className="font-mono text-[#FAFAFA]">{footerValue ?? '—'}</span>
+        </div>
+      )}
     </div>
   );
 }

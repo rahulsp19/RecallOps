@@ -368,33 +368,50 @@ export function LiveTail() {
         </div>
       </div>
 
-      {/* Render-style 2-Column SVG Metrics Charts */}
+      {/* Render-style 2-Column Network & Error Charts */}
       <div className="border-b border-[#232329] bg-[#09090B] p-4">
-        <div className="grid grid-cols-1 gap-3.5 lg:grid-cols-2">
+        <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
           <RenderChart
-            title="Event & Log Throughput"
-            subtitle={`${filteredLogs.length} matching rows`}
-            accentColor="#8B5CF6"
-            legendPrimary="Log Events"
+            sectionTitle="Log Metrics"
+            title="Event & Request Throughput"
+            subtitle={`${filteredLogs.length} rows`}
+            accentColor="#D8B4FE"
+            secondaryColor="#84CC16"
+            legendPrimary="Total Events"
+            legendSecondary="200 OK"
             minMaxY={20}
-            height={102}
+            height={128}
+            noteText="Streaming live events across connected services."
+            footerLabel="Events in active window"
+            footerValue={`${filteredLogs.length} logs`}
             points={histogram.map((b) => ({
               label: b.label,
               value: Math.round((b.normal + b.errors) / 10),
+              secondaryValue: Math.round(b.normal / 10),
+              markerCount: b.errors > 0 ? Math.round(b.errors / 10) : undefined,
+              isError: b.errors > 0,
               tooltip: `${b.label} · ${Math.round((b.normal + b.errors) / 10)} events`,
             }))}
           />
           <RenderChart
-            title="HTTP 504 & Error Bursts"
+            sectionTitle="Error Rate Metrics"
+            title="HTTP 504 & Pool Exhaustion"
             subtitle={isStreaming ? 'Live · 2.5s poll' : 'Paused'}
-            accentColor="#EF4444"
-            legendPrimary="5xx / Errors"
+            accentColor="#F87171"
+            secondaryColor="#84CC16"
+            legendPrimary="5xx Errors"
+            legendSecondary="Healthy"
             minMaxY={10}
-            height={102}
+            height={128}
+            noteText="Detected HTTP 5xx bursts automatically alert the War Room."
+            footerLabel="Stream status"
+            footerValue={isStreaming ? 'Live (2.5s)' : 'Paused'}
             points={histogram.map((b) => ({
               label: b.label,
               value: Math.round(b.errors / 10),
+              secondaryValue: Math.round(b.normal / 10),
               isError: b.errors > 0,
+              markerCount: b.errors > 0 ? '504' : undefined,
               tooltip: `${b.label} · ${Math.round(b.errors / 10)} error(s)`,
             }))}
           />

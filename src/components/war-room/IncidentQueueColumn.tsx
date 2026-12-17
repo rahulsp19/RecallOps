@@ -38,38 +38,38 @@ export function IncidentQueueColumn({
   return (
     <section
       aria-label="Incident Queue"
-      className="flex flex-col rounded-[3px] border border-[#232329] bg-[#111114] p-4"
+      className="flex flex-col rounded-[2px] border border-[#262629] bg-[#0D0D0F]"
     >
-      {/* Header */}
-      <div className="mb-4 flex items-center justify-between gap-2">
-        <h2 className="text-[14px] font-semibold text-[#FAFAFA]">
-          Incident Queue
+      {/* Header matching Render Event Timeline */}
+      <div className="flex items-center justify-between gap-2 border-b border-[#1E1E22] px-4 py-3">
+        <h2 className="text-[14px] font-medium text-[#FAFAFA]">
+          Event timeline
         </h2>
-        <span className="rounded-full border border-[#232329] bg-[#19191F] px-2.5 py-0.5 font-mono text-[11px] text-[#A1A1AA]">
+        <span className="rounded-[2px] border border-[#262629] bg-[#141417] px-2 py-0.5 font-mono text-[10.5px] text-[#A1A1AA]">
           {loading ? '...' : `${openCount} active · ${items.length}`}
         </span>
       </div>
 
-      {/* Live Incident List or Clean Empty State */}
-      <div className="space-y-3">
+      {/* Divided Hairline Event Rows */}
+      <div>
         {loading ? (
-          <div className="space-y-2.5">
-            <div className="h-20 animate-pulse rounded-[3px] bg-[#19191F]" />
-            <div className="h-20 animate-pulse rounded-[3px] bg-[#19191F]/70" />
+          <div className="space-y-2 p-3">
+            <div className="h-12 animate-pulse rounded-[2px] bg-[#161619]" />
+            <div className="h-12 animate-pulse rounded-[2px] bg-[#161619]/70" />
           </div>
         ) : items.length === 0 ? (
-          <div className="space-y-3 rounded-[3px] border border-dashed border-[#2E2E37] bg-[#09090B] p-4 text-center">
+          <div className="space-y-3 p-4 text-center">
             <div className="text-[12.5px] font-medium text-[#FAFAFA]">
               {q ? `No incidents match "${searchQuery.trim()}".` : 'All monitored systems healthy'}
             </div>
             <p className="text-[11.5px] text-[#71717A]">
-              Link a live website or send a real alert webhook to populate the triage queue.
+              Link a live website or send a real alert webhook to populate the event timeline.
             </p>
             <div className="pt-1">
               <button
                 type="button"
                 onClick={() => navigate('/targets')}
-                className="inline-flex w-full cursor-pointer items-center justify-center gap-1.5 rounded-[3px] bg-[#7C3AED] px-3 py-1.5 text-[11.5px] font-medium text-white hover:bg-[#8B5CF6]"
+                className="inline-flex w-full cursor-pointer items-center justify-center gap-1.5 rounded-[2px] border border-[#8B5CF6]/40 bg-[#7C3AED] px-3 py-1.5 text-[11.5px] font-medium text-white hover:bg-[#8B5CF6]"
               >
                 <Globe className="h-3.5 w-3.5" />
                 <span>Connect Live Site</span>
@@ -77,59 +77,50 @@ export function IncidentQueueColumn({
             </div>
           </div>
         ) : (
-          items.map((item) => {
-            const isSelected = selectedId === item.id;
-            const isOpen = item.status === 'open' || item.status === 'investigating';
+          <div className="divide-y divide-[#1E1E22]">
+            {items.map((item) => {
+              const isSelected = selectedId === item.id;
+              const isOpen = item.status === 'open' || item.status === 'investigating';
 
-            return (
-              <motion.button
-                key={item.id}
-                type="button"
-                layout
-                onClick={() => onSelect(item.id)}
-                className={`w-full cursor-pointer rounded-[3px] border p-3.5 text-left transition-colors duration-150 ${
-                  isOpen
-                    ? 'border-[#232329] border-l-[2.5px] border-l-[#EF4444] bg-[#19191F]'
-                    : 'border-[#232329] border-l-[2.5px] border-l-[#10B981] bg-[#19191F]'
-                } ${
-                  isSelected
-                    ? 'ring-1 ring-white/[0.18]'
-                    : 'hover:border-white/[0.15]'
-                }`}
-              >
-                <div className="flex items-center justify-between gap-2">
+              return (
+                <motion.button
+                  key={item.id}
+                  type="button"
+                  layout
+                  onClick={() => onSelect(item.id)}
+                  className={`flex w-full cursor-pointer items-start justify-between gap-2.5 px-4 py-3 text-left transition-colors duration-100 ${
+                    isSelected
+                      ? 'border-l-2 border-l-[#A855F7] bg-[#16161B]'
+                      : 'hover:bg-[#141418]'
+                  }`}
+                >
+                  <div className="min-w-0 flex-1">
+                    <div className="flex items-center gap-2 font-mono text-[11px] text-[#8E8E93]">
+                      <span>{item.timestamp.slice(11, 19)} UTC</span>
+                      <span className="text-[#52525B]">·</span>
+                      <span className="text-[#A78BFA]">{item.id}</span>
+                    </div>
+                    <div className="mt-1 line-clamp-2 text-[12.5px] font-medium leading-snug text-[#FAFAFA]">
+                      {item.title}
+                    </div>
+                    <div className="mt-1 font-mono text-[10.5px] text-[#71717A]">
+                      {item.service} · {isOpen ? 'Investigating' : `${item.mttrMinutes || 1}m MTTR`}
+                    </div>
+                  </div>
+
                   <span
-                    className={`rounded px-2 py-0.5 font-mono text-[10.5px] font-medium ${
+                    className={`mt-0.5 shrink-0 rounded-[2px] border px-1.5 py-0.5 font-mono text-[10px] ${
                       isOpen
-                        ? 'border border-[rgba(239,68,68,0.3)] bg-[rgba(239,68,68,0.14)] text-[#FCA5A5]'
-                        : 'border border-[#232329] bg-[#111114] text-[#FAFAFA]'
+                        ? 'border-[#EF4444]/40 bg-[#EF4444]/10 text-[#FCA5A5]'
+                        : 'border-[#10B981]/35 bg-[#10B981]/10 text-[#10B981]'
                     }`}
                   >
-                    {item.id}
+                    {isOpen ? 'SEV-1' : item.status === 'mitigated' ? 'IMMUNE' : 'OK'}
                   </span>
-
-                  <span
-                    className={`rounded px-2 py-0.5 text-[10.5px] font-medium ${
-                      isOpen
-                        ? 'border border-[#EF4444]/30 bg-[#EF4444]/10 text-[#FCA5A5]'
-                        : 'border border-[rgba(16,185,129,0.3)] bg-[rgba(16,185,129,0.12)] text-[#10B981]'
-                    }`}
-                  >
-                    {isOpen ? item.severity : item.status === 'mitigated' ? 'Mitigated' : 'Resolved'}
-                  </span>
-                </div>
-
-                <div className="mt-2.5 line-clamp-2 text-[13px] font-medium leading-snug text-[#FAFAFA]">
-                  {item.title}
-                </div>
-
-                <div className="mt-1.5 font-mono text-[11px] text-[#71717A]">
-                  {item.service} • {item.timestamp.slice(11, 19)} UTC •{' '}
-                  {isOpen ? 'Investigating' : `${item.mttrMinutes || 1}m MTTR`}
-                </div>
-              </motion.button>
-            );
-          })
+                </motion.button>
+              );
+            })}
+          </div>
         )}
       </div>
     </section>

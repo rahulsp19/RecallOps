@@ -145,15 +145,15 @@ export function PrimaryNavSidebar() {
                 key={to}
                 to={to}
                 title={label}
-                className={`flex items-center gap-2.5 rounded-[3px] border px-2.5 py-2 text-[13px] transition-colors ${
+                className={`flex items-center gap-2.5 rounded-[2px] border-l-2 px-2.5 py-2 text-[13px] transition-colors ${
                   active
-                    ? 'border-[#8B5CF6]/45 bg-[#3E1374]/60 font-medium text-[#FAFAFA]'
+                    ? 'border-[#A855F7] bg-[#3B0764]/80 font-medium text-[#FAFAFA]'
                     : 'border-transparent text-[#A1A1AA] hover:bg-[#16161B] hover:text-[#FAFAFA]'
                 }`}
               >
                 <span
-                  className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-[3px] ${
-                    active ? 'text-[#C4B5FD]' : 'text-[#71717A]'
+                  className={`flex h-5 w-5 shrink-0 items-center justify-center ${
+                    active ? 'text-[#E9D5FF]' : 'text-[#71717A]'
                   }`}
                 >
                   <Icon className="h-3.5 w-3.5" strokeWidth={1.9} />
