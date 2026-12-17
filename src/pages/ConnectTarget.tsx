@@ -17,6 +17,7 @@ import {
 import { useNavigate } from 'react-router-dom';
 import { useDemoState } from '../context/DemoStateContext';
 import {
+  API_BASE_URL,
   connectTarget,
   fetchTargets,
   healTarget,
@@ -83,8 +84,8 @@ export function ConnectTarget() {
     } catch (err) {
       setErrorMsg(
         err instanceof Error
-          ? `${err.message}. Ensure RecallOps FastAPI backend is running on port 8000.`
-          : 'Failed to connect target.',
+          ? `${err.message} — Could not reach RecallOps API at ${API_BASE_URL} (if on Render Free tier, wait ~30s for wake-up or verify VITE_API_BASE_URL matches your recallops-api URL).`
+          : `Failed to connect target via ${API_BASE_URL}.`,
       );
     } finally {
       setSubmitting(false);

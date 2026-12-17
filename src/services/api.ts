@@ -50,7 +50,7 @@ export function subscribeApiConnectionStatus(
 async function requestJson<T>(
   path: string,
   init?: RequestInit,
-  timeoutMs = 8000,
+  timeoutMs = 35000,
 ): Promise<T> {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);
@@ -83,7 +83,7 @@ async function requestJson<T>(
 
 export async function probeBackendHealth(): Promise<ApiConnectionStatus> {
   try {
-    await requestJson<{ status: string }>('/health', { method: 'GET' }, 2500);
+    await requestJson<{ status: string }>('/health', { method: 'GET' }, 25000);
     return 'online';
   } catch {
     setConnectionStatus('offline');

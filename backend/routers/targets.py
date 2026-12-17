@@ -85,11 +85,9 @@ def _find_repo_config(repo_url: str) -> tuple[str, Optional[Path]]:
     return "remote", None
 
 
-def _read_yaml_summary(cfg_path: Optional[Path]) -> dict[str, Any]:
-    if not cfg_path or not cfg_path.exists():
-        return {}
+def _parse_yaml_summary_text(raw_text: str) -> dict[str, Any]:
     try:
-        parsed = yaml.safe_load(cfg_path.read_text(encoding="utf-8")) or {}
+        parsed = yaml.safe_load(raw_text) or {}
         data = parsed.get("data", {})
         meta = parsed.get("metadata", {})
         redis_cfg = data.get("redis", {})
@@ -101,6 +99,35 @@ def _read_yaml_summary(cfg_path: Optional[Path]) -> dict[str, Any]:
         }
     except Exception:
         return {}
+
+
+def _read_yaml_summary(cfg_path: Optional[Path]) -> dict[str, Any]:
+    if not cfg_path or not cfg_path.exists():
+        return {}
+    return _parse_yaml_summary_text(cfg_path.read_text(encoding="utf-8"))
+
+
+async def _fetch_github_config_yaml(
+    repo_url: str,
+    http_client: httpx.AsyncClient,
+) -> tuple[Optional[str], dict[str, Any]]:
+    cleaned = repo_url.strip().rstrip("/").removesuffix(".git")
+    if not cleaned.startswith("https://github.com/"):
+        return None, {}
+    slug = cleaned[len("https://github.com/"):]
+    parts = [p for p in slug.split("/") if p]
+    if len(parts) < 2:
+        return None, {}
+    owner, repo = parts[0], parts[1]
+    for rel in ("config/redis-pool.yaml", "k8s/redis-pool.yaml", "demo-infra/k8s/redis-pool.yaml"):
+        raw_url = f"https://raw.githubusercontent.com/{owner}/{repo}/main/{rel}"
+        try:
+            resp = await http_client.get(raw_url, timeout=3.0, follow_redirects=True)
+            if resp.status_code == 200:
+                return f"github:{owner}/{repo}/{rel}", _parse_yaml_summary_text(resp.text)
+        except httpx.HTTPError:
+            continue
+    return None, {}
 
 
 def _list_target_rows() -> list[dict[str, str]]:
@@ -127,7 +154,14 @@ async def probe_target_row(
     now_iso = now_dt.strftime("%Y-%m-%dT%H:%M:%SZ")
 
     repo_mode, cfg_path = _find_repo_config(target["repo_url"])
+    detected_cfg_display: Optional[str] = str(cfg_path) if cfg_path else None
     yaml_summary = _read_yaml_summary(cfg_path)
+    if repo_mode == "remote":
+        gh_path, gh_summary = await _fetch_github_config_yaml(target["repo_url"], http_client)
+        if gh_path:
+            repo_mode = "github"
+            detected_cfg_display = gh_path
+            yaml_summary = gh_summary
 
     reachable = False
     status_code = 0
@@ -136,13 +170,21 @@ async def probe_target_row(
 
     started = time.perf_counter()
     try:
-        health_resp = await http_client.get(f"{base}/health", timeout=2.5)
+        health_resp = await http_client.get(
+            f"{base}/health",
+            timeout=12.0,
+            follow_redirects=True,
+        )
         latency_ms = max(1, int((time.perf_counter() - started) * 1000))
         reachable = True
         status_code = health_resp.status_code
         if status_code == 404:
             started_root = time.perf_counter()
-            root_resp = await http_client.get(base, timeout=2.5)
+            root_resp = await http_client.get(
+                base,
+                timeout=12.0,
+                follow_redirects=True,
+            )
             latency_ms = max(1, int((time.perf_counter() - started_root) * 1000))
             status_code = root_resp.status_code
     except httpx.HTTPError:
@@ -152,7 +194,11 @@ async def probe_target_row(
 
     if reachable:
         try:
-            m_resp = await http_client.get(f"{base}/metrics", timeout=2.0)
+            m_resp = await http_client.get(
+                f"{base}/metrics",
+                timeout=6.0,
+                follow_redirects=True,
+            )
             if m_resp.status_code == 200 and "application/json" in m_resp.headers.get("content-type", ""):
                 metrics_json = m_resp.json()
         except httpx.HTTPError:
@@ -284,7 +330,7 @@ async def probe_target_row(
         serviceName=target["service_name"],
         repoUrl=target["repo_url"],
         repoMode=repo_mode,
-        detectedConfigPath=str(cfg_path) if cfg_path else None,
+        detectedConfigPath=detected_cfg_display,
         liveUrl=target["live_url"],
         reachable=reachable,
         status=(
@@ -306,7 +352,7 @@ async def probe_target_row(
         deployRef=metrics_json.get("deployRef") or yaml_summary.get("deployRef"),
         sev1Detected=sev1_detected,
         openIncidentId=open_inc.id if open_inc else None,
-        canAutoHealRepo=bool(cfg_path),
+        canAutoHealRepo=bool(cfg_path) or bool(metrics_json.get("configFile")),
         history=history,
         recentLogs=recent_logs,
         lastCheckedAt=now_iso,
@@ -410,18 +456,31 @@ async def heal_connected_target(
         raise HTTPException(status_code=404, detail=f"Target '{target_id}' is not connected.")
 
     _, cfg_path = _find_repo_config(target["repo_url"])
+    base = target["live_url"].rstrip("/")
+    remote_healed = False
     if not cfg_path:
-        raise HTTPException(
-            status_code=400,
-            detail="Auto-patch requires a local repository path containing config/redis-pool.yaml or k8s/redis-pool.yaml.",
-        )
+        try:
+            reset_resp = await request.app.state.http_client.post(f"{base}/api/fault/reset", timeout=8.0)
+            remote_healed = reset_resp.status_code < 400
+        except httpx.HTTPError:
+            remote_healed = False
+        if not remote_healed:
+            raise HTTPException(
+                status_code=400,
+                detail="Auto-patch requires a local repository path or a connected target exposing /api/fault/reset.",
+            )
 
     open_inc = store.get_open_incident_for_service(target["service_name"])
     inc_id = open_inc.id if open_inc else f"LIVE-{target_id.upper()}"
-    store.generate_real_patch(incident_id=inc_id, service=target["service_name"], repo_url=target["repo_url"])
+    if cfg_path:
+        store.generate_real_patch(incident_id=inc_id, service=target["service_name"], repo_url=target["repo_url"])
     store.apply_patch(inc_id, approved_by="@sre/oncall-lead")
 
     if settings.HINDSIGHT_API_URL:
-        background_tasks.add_task(_retain_target_fix_bg, target["service_name"], str(cfg_path))
+        background_tasks.add_task(
+            _retain_target_fix_bg,
+            target["service_name"],
+            str(cfg_path or f"{base}/config/redis-pool.yaml"),
+        )
 
     return await probe_target_row(target, request.app.state.http_client, auto_create_incident=False)
