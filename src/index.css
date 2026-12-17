@@ -1,0 +1,110 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --color-canvas: #181A24;
+  --color-sidebar: #1D1F2B;
+  --color-card: #202230;
+  --color-elevated: #282B3B;
+  --color-code: #151722;
+
+  --color-accent: #5E6CE0;
+  --color-accent-hover: #6D7BEE;
+  --color-memory: #818CF8;
+
+  --color-text-primary: #F3F5F8;
+  --color-text-secondary: #9CA3B8;
+  --color-text-muted: #7C849B;
+
+  --color-status-danger: #EF4444;
+  --color-status-warning: #F59E0B;
+  --color-status-success: #10B981;
+}
+
+:root {
+  color-scheme: dark;
+  --bg-canvas: #181A24;
+  --bg-sidebar: #1D1F2B;
+  --bg-card: #202230;
+  --bg-elevated: #282B3B;
+  --bg-code: #151722;
+
+  --border-subtle: rgba(255, 255, 255, 0.065);
+  --border-hover: rgba(255, 255, 255, 0.14);
+  --border-accent: rgba(94, 108, 224, 0.5);
+
+  --accent-primary: #5E6CE0;
+  --accent-hover: #6D7BEE;
+
+  --status-success: #10B981;
+  --status-danger: #EF4444;
+  --status-warning: #F59E0B;
+  --status-memory: #818CF8;
+
+  --text-primary: #F3F5F8;
+  --text-secondary: #9CA3B8;
+  --text-muted: #7C849B;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    width: 100%;
+    overflow-x: hidden;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  code,
+  pre,
+  kbd,
+  .font-mono {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.09);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+@keyframes iso-float {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-3px);
+  }
+}
+
+.animate-iso-float {
+  animation: iso-float 4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-iso-float {
+    animation: none;
+  }
+}
