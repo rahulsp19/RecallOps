@@ -131,7 +131,7 @@ export function CommandPalette() {
             role="dialog"
             aria-modal="true"
             aria-label="Command Palette"
-            className="w-full max-w-lg overflow-hidden rounded-xl border border-[rgba(255,255,255,0.12)] bg-[#0D0D0D] shadow-2xl"
+            className="w-full max-w-lg overflow-hidden rounded-xl border border-[rgba(255,255,255,0.12)] bg-[#111114] shadow-2xl"
           >
             <div className="flex items-center gap-2.5 border-b border-[rgba(255,255,255,0.065)] px-3.5 py-2.5">
               <Search className="h-4 w-4 text-[#A1A1AA]" />
@@ -146,7 +146,7 @@ export function CommandPalette() {
                 placeholder="Jump to War Room, Live Sites, Live Logs, Memory Bank..."
                 className="flex-1 bg-transparent text-[13px] text-[#FAFAFA] placeholder-[#A1A1AA] focus:outline-none"
               />
-              <kbd className="rounded border border-[rgba(255,255,255,0.08)] bg-[#0D0D0D] px-1.5 py-0.5 font-mono text-[10px] text-[#A1A1AA]">
+              <kbd className="rounded border border-[rgba(255,255,255,0.08)] bg-[#09090B] px-1.5 py-0.5 font-mono text-[10px] text-[#A1A1AA]">
                 ESC
               </kbd>
             </div>
@@ -176,10 +176,10 @@ export function CommandPalette() {
                         setCommandPaletteOpen(false);
                         setQuery('');
                       }}
-                      className={`flex w-full cursor-pointer items-center justify-between rounded-[2px] px-3 py-2 text-left text-[12.5px] transition-colors duration-100 ${
+                      className={`flex w-full cursor-pointer items-center justify-between rounded-[3px] px-3 py-2 text-left text-[12.5px] transition-colors duration-100 ${
                         selected
-                          ? 'bg-[#1A1A1A] text-[#FAFAFA]'
-                          : 'text-[#E2E6EE] hover:bg-[#1A1A1A]'
+                          ? 'bg-[#19191F] text-[#FAFAFA]'
+                          : 'text-[#E2E6EE] hover:bg-[#19191F]'
                       }`}
                     >
                       <span className="flex min-w-0 items-center gap-2.5">
@@ -188,14 +188,14 @@ export function CommandPalette() {
                             item.group === 'Actions'
                               ? 'text-[#EF4444]'
                               : item.group === 'Navigation'
-                                ? 'text-[#BD9EDD]'
+                                ? 'text-[#A78BFA]'
                                 : 'text-[#10B981]'
                           }`}
                         />
                         <span className="truncate">{item.label}</span>
                       </span>
                       <span className="ml-3 flex shrink-0 items-center gap-2">
-                        <span className="rounded border border-[rgba(255,255,255,0.065)] bg-[#0D0D0D] px-1.5 py-0.5 font-mono text-[10px] text-[#A1A1AA]">
+                        <span className="rounded border border-[rgba(255,255,255,0.065)] bg-[#09090B] px-1.5 py-0.5 font-mono text-[10px] text-[#A1A1AA]">
                           {item.hint}
                         </span>
                         <ArrowRight className="h-3 w-3 text-[#A1A1AA]" />
@@ -206,7 +206,7 @@ export function CommandPalette() {
               )}
             </div>
 
-            <div className="flex items-center justify-between border-t border-[rgba(255,255,255,0.065)] bg-[#0D0D0D] px-3.5 py-2 text-[11px] text-[#A1A1AA]">
+            <div className="flex items-center justify-between border-t border-[rgba(255,255,255,0.065)] bg-[#09090B] px-3.5 py-2 text-[11px] text-[#A1A1AA]">
               <span className="flex items-center gap-1.5">
                 <Command className="h-3 w-3" />
                 <span>↑↓ Navigate · ↵ Run · Esc Close</span>

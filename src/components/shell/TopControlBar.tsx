@@ -1,12 +1,11 @@
 import { useEffect, useRef } from 'react';
-import { ChevronRight, Plus, Search } from 'lucide-react';
-import { useLocation, useNavigate } from 'react-router-dom';
+import { ChevronRight, Search } from 'lucide-react';
+import { useLocation } from 'react-router-dom';
 import { NAV_SECTIONS } from '../../config/navigation';
 import { useDemoState } from '../../context/DemoStateContext';
 
 export function TopControlBar() {
   const location = useLocation();
-  const navigate = useNavigate();
   const searchRef = useRef<HTMLInputElement>(null);
   const {
     searchQuery,
@@ -42,74 +41,55 @@ export function TopControlBar() {
   const isHealthy = serviceHealth === 'Healthy';
 
   return (
-    <header className="flex h-[50px] shrink-0 items-center justify-between border-b border-[#4D4D4D] bg-[#0D0D0D]">
-      {/* Left: Render Workspace / Section Breadcrumb */}
-      <div className="flex h-full min-w-0 flex-1 items-center">
-        <div className="hidden h-full items-center gap-2 border-r border-[#242424] px-4 sm:flex">
-          <span className="flex h-5 w-5 items-center justify-center rounded-full bg-[#38BDF8] font-mono text-[10px] font-semibold text-[#0D0D0D]">
-            R
-          </span>
-          <span className="text-[12.5px] font-medium text-[#FAFAFA]">
-            RecallOps
-          </span>
-        </div>
-
-        <div className="flex min-w-0 items-center gap-1.5 px-4 text-[12.5px]">
-          <span className="truncate font-medium text-[#FAFAFA]">
-            {activeSection.label}
-          </span>
-          <ChevronRight className="h-3.5 w-3.5 shrink-0 text-[#71717A]" />
-          <span className="truncate text-[#A1A1AA]">
-            {activeSection.subtitle}
-          </span>
-        </div>
-      </div>
-
-      {/* Right: Render Segmented Hairline Toolbar Cells */}
-      <div className="flex h-full shrink-0 items-center divide-x divide-[#242424]">
-        <div className="flex h-full items-center px-3">
-          <div className="relative flex w-[180px] items-center sm:w-[220px]">
-            <Search
-              className="pointer-events-none absolute left-2.5 h-3.5 w-3.5 text-[#71717A]"
-              strokeWidth={1.75}
-            />
-            <input
-              ref={searchRef}
-              type="text"
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search"
-              aria-label="Search logs, incidents, or memories"
-              className="h-7 w-full rounded-[2px] border border-[#2C2C2C] bg-[#141414] pr-9 pl-8 text-[12px] text-[#FAFAFA] placeholder-[#71717A] transition-colors duration-100 hover:border-[#4D4D4D] focus:border-[#8A05FF] focus:outline-none"
-            />
-            <button
-              type="button"
-              onClick={() => setCommandPaletteOpen(true)}
-              title="Command Palette (⌘K)"
-              className="absolute right-1 cursor-pointer rounded-[2px] border border-[#323232] bg-[#202020] px-1.5 py-0.5 font-mono text-[9.5px] leading-none text-[#A1A1AA] hover:text-[#FAFAFA]"
-            >
-              ^ K
-            </button>
-          </div>
-        </div>
-
-        <button
-          type="button"
-          onClick={() => navigate('/targets')}
-          className="flex h-full cursor-pointer items-center gap-1.5 px-3.5 text-[12px] text-[#E4E4E7] transition-colors duration-100 hover:bg-[#161616] hover:text-[#FAFAFA]"
+    <header className="flex h-[50px] shrink-0 items-center justify-between gap-2.5 border-b border-[#232329] bg-[#09090B] px-4">
+      {/* Left: Simple Page Title + Status */}
+      <div className="flex min-w-0 flex-1 items-center gap-1.5 text-[13px]">
+        <span className="truncate font-semibold text-[#FAFAFA]">
+          {activeSection.label}
+        </span>
+        <ChevronRight className="h-3.5 w-3.5 shrink-0 text-[#71717A]" />
+        <span className="truncate text-[12.5px] text-[#A1A1AA]">
+          {activeSection.subtitle}
+        </span>
+        <span
+          className={`ml-1.5 hidden items-center gap-1 rounded-full border px-2 py-0.5 text-[10.5px] font-medium sm:inline-flex ${
+            isHealthy
+              ? 'border-[rgba(16,185,129,0.3)] bg-[rgba(16,185,129,0.10)] text-[#10B981]'
+              : 'border-[rgba(239,68,68,0.3)] bg-[rgba(239,68,68,0.12)] text-[#EF4444]'
+          }`}
         >
-          <Plus className="h-3.5 w-3.5 text-[#A1A1AA]" />
-          <span className="hidden sm:inline">Live Site</span>
-        </button>
-
-        <div className="flex h-full items-center gap-2 px-3.5 font-mono text-[11px]">
           <span
-            className="h-2 w-2 rounded-full"
+            className="h-1.5 w-1.5 rounded-full"
             style={{ backgroundColor: isHealthy ? '#10B981' : '#EF4444' }}
           />
-          <span className={isHealthy ? 'text-[#34D399]' : 'text-[#FCA5A5]'}>
-            {serviceHealth}
-          </span>
+          {serviceHealth}
+        </span>
+      </div>
+
+      {/* Right: Search + ⌘K */}
+      <div className="flex shrink-0 items-center gap-2">
+        <div className="relative flex w-[200px] items-center sm:w-[240px]">
+          <Search
+            className="pointer-events-none absolute left-2.5 h-3.5 w-3.5 text-[#71717A]"
+            strokeWidth={1.75}
+          />
+          <input
+            ref={searchRef}
+            type="text"
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+            placeholder="Search logs, incidents..."
+            aria-label="Search logs, incidents, or memories"
+            className="h-7 w-full rounded-[3px] border border-[#232329] bg-[#111114] pr-8 pl-8 text-[12px] text-[#FAFAFA] placeholder-[#71717A] transition-colors hover:border-white/[0.15] focus:border-[rgba(139,92,246,0.55)] focus:outline-none"
+          />
+          <button
+            type="button"
+            onClick={() => setCommandPaletteOpen(true)}
+            title="Command Palette (⌘K)"
+            className="absolute right-1 cursor-pointer rounded border border-[#232329] bg-[#09090B] px-1 py-0.5 font-mono text-[9.5px] leading-none text-[#A1A1AA] hover:text-[#FAFAFA]"
+          >
+            ⌘K
+          </button>
         </div>
       </div>
     </header>

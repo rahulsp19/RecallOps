@@ -62,17 +62,17 @@ export function LivingRunbookDrawer({
             animate={{ x: 0, opacity: 1 }}
             exit={{ x: '100%', opacity: 0.7 }}
             transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
-            className="fixed top-0 right-0 z-50 flex h-full w-full max-w-[540px] flex-col border-l border-[rgba(255,255,255,0.09)] bg-[#0D0D0D] shadow-2xl"
+            className="fixed top-0 right-0 z-50 flex h-full w-full max-w-[540px] flex-col border-l border-[rgba(255,255,255,0.09)] bg-[#09090B] shadow-2xl"
           >
             {/* Header */}
             <div className="flex items-start justify-between gap-3 border-b border-[rgba(255,255,255,0.065)] px-5 py-4">
               <div className="min-w-0">
                 <div className="flex flex-wrap items-center gap-2">
-                  <BookOpen className="h-4 w-4 text-[#BD9EDD]" />
+                  <BookOpen className="h-4 w-4 text-[#A78BFA]" />
                   <span className="font-mono text-[12.5px] font-semibold text-[#FAFAFA]">
                     {runbook.filename}
                   </span>
-                  <span className="rounded border border-[rgba(94,106,210,0.45)] bg-[#2A0052]/15 px-1.5 py-0.5 font-mono text-[10px] font-medium text-[#BD9EDD]">
+                  <span className="rounded border border-[rgba(94,106,210,0.45)] bg-[#7C3AED]/15 px-1.5 py-0.5 font-mono text-[10px] font-medium text-[#A78BFA]">
                     Authority Override
                   </span>
                 </div>
@@ -85,14 +85,14 @@ export function LivingRunbookDrawer({
                 type="button"
                 onClick={onClose}
                 aria-label="Close runbook drawer"
-                className="flex h-7 w-7 shrink-0 cursor-pointer items-center justify-center rounded-[2px] text-[#A1A1AA] transition-colors hover:bg-[#1A1A1A] hover:text-[#FAFAFA]"
+                className="flex h-7 w-7 shrink-0 cursor-pointer items-center justify-center rounded-[3px] text-[#A1A1AA] transition-colors hover:bg-[#19191F] hover:text-[#FAFAFA]"
               >
                 <X className="h-4 w-4" />
               </button>
             </div>
 
             {/* Version & Auto-Update Metadata */}
-            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[rgba(255,255,255,0.065)] bg-[#0D0D0D] px-5 py-2.5">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[rgba(255,255,255,0.065)] bg-[#111114] px-5 py-2.5">
               <div className="flex items-center gap-2 font-mono text-[11px] text-[#A1A1AA]">
                 <Sparkles className="h-3.5 w-3.5 text-[#10B981]" />
                 <span>
@@ -103,13 +103,13 @@ export function LivingRunbookDrawer({
                 <span className="text-[#FAFAFA]">{runbook.version}</span>
               </div>
 
-              <div className="flex items-center rounded-[2px] border border-[rgba(255,255,255,0.08)] bg-[#0D0D0D] p-0.5">
+              <div className="flex items-center rounded-[3px] border border-[rgba(255,255,255,0.08)] bg-[#09090B] p-0.5">
                 <button
                   type="button"
                   onClick={() => setViewMode('diff')}
                   className={`inline-flex cursor-pointer items-center gap-1 rounded px-2.5 py-1 font-mono text-[10.5px] transition-colors ${
                     viewMode === 'diff'
-                      ? 'bg-[#1A1A1A] text-[#FAFAFA]'
+                      ? 'bg-[#19191F] text-[#FAFAFA]'
                       : 'text-[#A1A1AA] hover:text-[#FAFAFA]'
                   }`}
                 >
@@ -121,7 +121,7 @@ export function LivingRunbookDrawer({
                   onClick={() => setViewMode('markdown')}
                   className={`inline-flex cursor-pointer items-center gap-1 rounded px-2.5 py-1 font-mono text-[10.5px] transition-colors ${
                     viewMode === 'markdown'
-                      ? 'bg-[#1A1A1A] text-[#FAFAFA]'
+                      ? 'bg-[#19191F] text-[#FAFAFA]'
                       : 'text-[#A1A1AA] hover:text-[#FAFAFA]'
                   }`}
                 >
@@ -134,8 +134,8 @@ export function LivingRunbookDrawer({
             {/* Body */}
             <div className="flex-1 space-y-4 overflow-y-auto p-5">
               {viewMode === 'diff' ? (
-                <div className="overflow-hidden rounded-xl border border-[rgba(255,255,255,0.08)] bg-[#080808]">
-                  <div className="flex items-center justify-between border-b border-[rgba(255,255,255,0.065)] bg-[#0D0D0D] px-3.5 py-2 font-mono text-[11px] text-[#A1A1AA]">
+                <div className="overflow-hidden rounded-xl border border-[rgba(255,255,255,0.08)] bg-[#08080A]">
+                  <div className="flex items-center justify-between border-b border-[rgba(255,255,255,0.065)] bg-[#111114] px-3.5 py-2 font-mono text-[11px] text-[#A1A1AA]">
                     <span>diff --git a/{runbook.filename} b/{runbook.filename}</span>
                     <span className="text-[#10B981]">{runbook.updatedAt}</span>
                   </div>
@@ -161,7 +161,7 @@ export function LivingRunbookDrawer({
                   </div>
                 </div>
               ) : (
-                <div className="space-y-4 rounded-xl border border-[rgba(255,255,255,0.065)] bg-[#0D0D0D] p-4">
+                <div className="space-y-4 rounded-xl border border-[rgba(255,255,255,0.065)] bg-[#111114] p-4">
                   <p className="text-[12.5px] leading-relaxed text-[#A1A1AA]">
                     {runbook.summary}
                   </p>
@@ -182,13 +182,13 @@ export function LivingRunbookDrawer({
                 </div>
               )}
 
-              <div className="flex items-start gap-2.5 rounded-xl border border-[rgba(94,106,210,0.35)] bg-[#2A0052]/[0.08] p-3.5">
-                <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-[#BD9EDD]" />
+              <div className="flex items-start gap-2.5 rounded-xl border border-[rgba(94,106,210,0.35)] bg-[#7C3AED]/[0.08] p-3.5">
+                <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-[#A78BFA]" />
                 <div className="text-[12px] leading-relaxed text-[#E2E6EE]">
                   <span className="font-semibold text-[#FAFAFA]">
                     Authority Override Policy:
                   </span>{' '}
-                  During <span className="font-mono text-[#BD9EDD]">reflect()</span> and
+                  During <span className="font-mono text-[#A78BFA]">reflect()</span> and
                   incident triage, instructions in this Knowledge Bank document strictly
                   supersede unverified Slack/chat advice or stale heuristics.
                 </div>

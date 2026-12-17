@@ -19,7 +19,7 @@ export function AppShell({ children }: { children: ReactNode }) {
 
         <main
           className={`flex-1 overflow-y-auto overflow-x-hidden ${
-            isLiveTail ? 'p-0' : 'px-7 py-6'
+            isLiveTail ? 'p-0' : 'px-6 py-5'
           }`}
         >
           <div className={isLiveTail ? 'w-full' : 'mx-auto w-full max-w-[1440px]'}>

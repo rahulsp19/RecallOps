@@ -67,12 +67,12 @@ export function RecallDrawer({ log, onClose }: RecallDrawerProps) {
             animate={{ x: 0, opacity: 1 }}
             exit={{ x: '100%', opacity: 0.6 }}
             transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
-            className="fixed top-0 right-0 z-50 flex h-full w-full max-w-[430px] flex-col border-l border-[rgba(255,255,255,0.09)] bg-[#0D0D0D] shadow-2xl"
+            className="fixed top-0 right-0 z-50 flex h-full w-full max-w-[430px] flex-col border-l border-[rgba(255,255,255,0.09)] bg-[#09090B] shadow-2xl"
           >
             {/* Header */}
             <div className="flex items-center justify-between border-b border-[rgba(255,255,255,0.065)] px-4 py-3.5">
               <div className="flex items-center gap-2">
-                <Sparkles className="h-4 w-4 text-[#BD9EDD]" />
+                <Sparkles className="h-4 w-4 text-[#A78BFA]" />
                 <span className="text-[13.5px] font-semibold text-[#FAFAFA]">
                   Hindsight Recall · Signature Lookup
                 </span>
@@ -81,7 +81,7 @@ export function RecallDrawer({ log, onClose }: RecallDrawerProps) {
                 type="button"
                 onClick={onClose}
                 aria-label="Close drawer"
-                className="flex h-7 w-7 cursor-pointer items-center justify-center rounded-[2px] text-[#A1A1AA] transition-colors hover:bg-[#1A1A1A] hover:text-[#FAFAFA]"
+                className="flex h-7 w-7 cursor-pointer items-center justify-center rounded-[3px] text-[#A1A1AA] transition-colors hover:bg-[#19191F] hover:text-[#FAFAFA]"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -90,7 +90,7 @@ export function RecallDrawer({ log, onClose }: RecallDrawerProps) {
             {/* Body */}
             <div className="flex-1 space-y-4 overflow-y-auto p-4">
               {/* Inspected Log Signature */}
-              <div className="rounded-xl border border-[rgba(255,255,255,0.08)] bg-[#0D0D0D] p-3">
+              <div className="rounded-xl border border-[rgba(255,255,255,0.08)] bg-[#111114] p-3">
                 <div className="flex items-center justify-between gap-2">
                   <span className="font-mono text-[10.5px] uppercase tracking-[0.05em] text-[#A1A1AA]">
                     Inspected Log Line
@@ -102,7 +102,7 @@ export function RecallDrawer({ log, onClose }: RecallDrawerProps) {
                 <div className="mt-1.5 font-mono text-[11.5px] font-medium text-[#FAFAFA]">
                   {log.errorSignature ?? log.level} · {log.service}
                 </div>
-                <p className="mt-1 rounded-[2px] border border-[rgba(255,255,255,0.06)] bg-[#080808] p-2 font-mono text-[11px] leading-relaxed text-[#A1A1AA]">
+                <p className="mt-1 rounded-[3px] border border-[rgba(255,255,255,0.06)] bg-[#08080A] p-2 font-mono text-[11px] leading-relaxed text-[#A1A1AA]">
                   {log.message}
                 </p>
               </div>
@@ -111,15 +111,15 @@ export function RecallDrawer({ log, onClose }: RecallDrawerProps) {
               <div
                 className={`rounded-xl border p-3.5 ${
                   stage === 'OFF'
-                    ? 'border-[rgba(255,255,255,0.08)] bg-[#0D0D0D]'
-                    : 'border-[rgba(94,106,210,0.45)] bg-[#2A0052]/[0.08]'
+                    ? 'border-[rgba(255,255,255,0.08)] bg-[#111114]'
+                    : 'border-[rgba(94,106,210,0.45)] bg-[#7C3AED]/[0.08]'
                 }`}
               >
                 <div className="flex items-center justify-between gap-2">
                   <div className="flex items-center gap-2">
                     <Brain
                       className={`h-4 w-4 ${
-                        stage === 'OFF' ? 'text-[#A1A1AA]' : 'text-[#BD9EDD]'
+                        stage === 'OFF' ? 'text-[#A1A1AA]' : 'text-[#A78BFA]'
                       }`}
                     />
                     <span className="text-[12.5px] font-semibold text-[#FAFAFA]">
@@ -128,7 +128,7 @@ export function RecallDrawer({ log, onClose }: RecallDrawerProps) {
                         : 'Hindsight Recall Result'}
                     </span>
                   </div>
-                  <span className="rounded border border-[rgba(255,255,255,0.09)] bg-[#0D0D0D] px-1.5 py-0.5 font-mono text-[10px] text-[#BD9EDD]">
+                  <span className="rounded border border-[rgba(255,255,255,0.09)] bg-[#09090B] px-1.5 py-0.5 font-mono text-[10px] text-[#A78BFA]">
                     {explainData ? `${explainData.latencyMs}ms` : stageMeta.shortTag}
                   </span>
                 </div>
@@ -184,10 +184,10 @@ export function RecallDrawer({ log, onClose }: RecallDrawerProps) {
                   {explainData.citations.map((fact) => (
                     <div
                       key={fact.id}
-                      className="rounded-[2px] border border-[rgba(255,255,255,0.06)] bg-[#0D0D0D] p-2.5"
+                      className="rounded-[3px] border border-[rgba(255,255,255,0.06)] bg-[#111114] p-2.5"
                     >
                       <div className="flex items-center justify-between">
-                        <span className="font-mono text-[10px] text-[#BD9EDD]">
+                        <span className="font-mono text-[10px] text-[#A78BFA]">
                           {fact.incidentId}
                         </span>
                         {fact.outcome && (
@@ -211,7 +211,7 @@ export function RecallDrawer({ log, onClose }: RecallDrawerProps) {
               )}
 
               {stage === 'OFF' && (
-                <div className="flex items-start gap-2 rounded-[2px] border border-dashed border-[rgba(255,255,255,0.1)] bg-[#0D0D0D] p-3 text-[11.5px] text-[#A1A1AA]">
+                <div className="flex items-start gap-2 rounded-[3px] border border-dashed border-[rgba(255,255,255,0.1)] bg-[#09090B] p-3 text-[11.5px] text-[#A1A1AA]">
                   <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-[#F59E0B]" />
                   <span>
                     Memory is OFF. Switch to{' '}
@@ -230,7 +230,7 @@ export function RecallDrawer({ log, onClose }: RecallDrawerProps) {
                   onClose();
                   navigate('/war-room');
                 }}
-                className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-[2px] bg-[#2A0052] px-4 py-2 text-[12.5px] font-medium text-[#FAFAFA] transition-colors hover:bg-[#8A05FF]"
+                className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-[3px] bg-[#7C3AED] px-4 py-2 text-[12.5px] font-medium text-[#FAFAFA] transition-colors hover:bg-[#8B5CF6]"
               >
                 <span>Open War Room</span>
                 <ArrowRight className="h-3.5 w-3.5" />

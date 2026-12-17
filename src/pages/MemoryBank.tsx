@@ -230,15 +230,15 @@ export function MemoryBank({ defaultTab = 'observations' }: MemoryBankProps) {
               currentModel?.version ?? 'live',
             )
           }
-          className="inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-[2px] border border-[#4D4D4D] bg-[#0D0D0D] px-3 text-[12px] font-medium text-[#FAFAFA] transition-colors hover:border-white/[0.2] hover:bg-[#1A1A1A]"
+          className="inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-[3px] border border-[#2E2E37] bg-[#111114] px-3 text-[12px] font-medium text-[#FAFAFA] transition-colors hover:border-white/[0.2] hover:bg-[#19191F]"
         >
-          <ExternalLink className="h-3.5 w-3.5 text-[#BD9EDD]" />
+          <ExternalLink className="h-3.5 w-3.5 text-[#A78BFA]" />
           <span>Open Living Runbook</span>
         </button>
       </div>
 
       {/* Top 4-Cell Render Metrics Grid */}
-      <div className="grid grid-cols-1 divide-y divide-[#4D4D4D] rounded-[2px] border border-[#4D4D4D] bg-[#0D0D0D] sm:grid-cols-2 lg:grid-cols-4 lg:divide-x lg:divide-y-0">
+      <div className="grid grid-cols-1 divide-y divide-[#232329] rounded-[3px] border border-[#232329] bg-[#111114] sm:grid-cols-2 lg:grid-cols-4 lg:divide-x lg:divide-y-0">
         <div className="p-4">
           <div className="font-mono text-[10.5px] font-medium tracking-[0.06em] text-[#71717A] uppercase">
             Retained Experiences
@@ -289,7 +289,7 @@ export function MemoryBank({ defaultTab = 'observations' }: MemoryBankProps) {
       </div>
 
       {/* Tabs */}
-      <div className="border-b border-[#4D4D4D]">
+      <div className="border-b border-[#232329]">
         <div className="flex flex-wrap items-center gap-6">
           {TABS.map((t) => {
             const active = activeTab === t.id;
@@ -306,7 +306,7 @@ export function MemoryBank({ defaultTab = 'observations' }: MemoryBankProps) {
                 {active && (
                   <motion.span
                     layoutId="memory-bank-tab-indicator"
-                    className="absolute right-0 bottom-0 left-0 h-[2px] rounded-t bg-[#2A0052]"
+                    className="absolute right-0 bottom-0 left-0 h-[2px] rounded-t bg-[#7C3AED]"
                   />
                 )}
               </button>
@@ -326,7 +326,7 @@ export function MemoryBank({ defaultTab = 'observations' }: MemoryBankProps) {
             </div>
 
             {observations.length === 0 ? (
-              <div className="rounded-[2px] border border-dashed border-[#4D4D4D] bg-[#0D0D0D] p-6 text-center text-[12.5px] text-[#71717A]">
+              <div className="rounded-[3px] border border-dashed border-[#2E2E37] bg-[#111114] p-6 text-center text-[12.5px] text-[#71717A]">
                 {stage === 'OFF'
                   ? 'Memory is OFF. Switch to Learning or Immunity Active.'
                   : 'No consolidated observations yet. Approve a patch to retain verified experiences and synthesize observations.'}
@@ -335,7 +335,7 @@ export function MemoryBank({ defaultTab = 'observations' }: MemoryBankProps) {
               observations.map((obs) => (
                 <div
                   key={obs.id}
-                  className="rounded-[2px] border border-[#4D4D4D] bg-[#0D0D0D] p-4"
+                  className="rounded-[3px] border border-[#232329] bg-[#111114] p-4"
                 >
                   <div className="flex items-start justify-between gap-2">
                     <div className="text-[13.5px] font-semibold text-[#FAFAFA]">
@@ -354,10 +354,10 @@ export function MemoryBank({ defaultTab = 'observations' }: MemoryBankProps) {
           </div>
 
           {/* Synthesized Mental Model Card */}
-          <div className="rounded-[2px] border border-[#4D4D4D] bg-[#0D0D0D] p-5">
+          <div className="rounded-[3px] border border-[#232329] bg-[#111114] p-5">
             <div className="flex items-start justify-between gap-3">
               <div>
-                <div className="inline-flex items-center gap-1.5 font-mono text-[10.5px] uppercase tracking-[0.06em] text-[#BD9EDD]">
+                <div className="inline-flex items-center gap-1.5 font-mono text-[10.5px] uppercase tracking-[0.06em] text-[#A78BFA]">
                   <Sparkles className="h-3.5 w-3.5" />
                   <span>Synthesized Mental Model</span>
                 </div>
@@ -370,7 +370,7 @@ export function MemoryBank({ defaultTab = 'observations' }: MemoryBankProps) {
                 type="button"
                 disabled={refreshing || stage === 'OFF'}
                 onClick={handleRefreshModel}
-                className="inline-flex h-8 shrink-0 cursor-pointer items-center gap-1.5 rounded-[2px] border border-[#4D4D4D] bg-[#0D0D0D] px-2.5 text-[11.5px] font-medium text-[#FAFAFA] hover:bg-[#1A1A1A] disabled:opacity-50"
+                className="inline-flex h-8 shrink-0 cursor-pointer items-center gap-1.5 rounded-[3px] border border-[#2E2E37] bg-[#09090B] px-2.5 text-[11.5px] font-medium text-[#FAFAFA] hover:bg-[#19191F] disabled:opacity-50"
               >
                 <RefreshCw className={`h-3.5 w-3.5 ${refreshing ? 'animate-spin' : ''}`} />
                 <span>Reflect Now</span>
@@ -385,7 +385,7 @@ export function MemoryBank({ defaultTab = 'observations' }: MemoryBankProps) {
                 {currentModel.sections.map((sec) => (
                   <div
                     key={sec.heading}
-                    className="rounded-[2px] border border-[#4D4D4D] bg-[#0D0D0D] p-3"
+                    className="rounded-[3px] border border-[#232329] bg-[#09090B] p-3"
                   >
                     <div className="font-mono text-[11px] font-semibold text-[#FAFAFA]">
                       {sec.heading}
@@ -422,10 +422,10 @@ export function MemoryBank({ defaultTab = 'observations' }: MemoryBankProps) {
                 key={btn.id}
                 type="button"
                 onClick={() => setFactFilter(btn.id)}
-                className={`cursor-pointer rounded-[2px] border px-3 py-1.5 text-[12px] font-medium transition-colors ${
+                className={`cursor-pointer rounded-[3px] border px-3 py-1.5 text-[12px] font-medium transition-colors ${
                   factFilter === btn.id
-                    ? 'border-[#2A0052]/50 bg-[#2A0052]/15 text-[#FAFAFA]'
-                    : 'border-[#4D4D4D] bg-[#0D0D0D] text-[#A1A1AA] hover:text-[#FAFAFA]'
+                    ? 'border-[#7C3AED]/50 bg-[#7C3AED]/15 text-[#FAFAFA]'
+                    : 'border-[#232329] bg-[#111114] text-[#A1A1AA] hover:text-[#FAFAFA]'
                 }`}
               >
                 {btn.label}
@@ -434,7 +434,7 @@ export function MemoryBank({ defaultTab = 'observations' }: MemoryBankProps) {
           </div>
 
           {factsList.length === 0 ? (
-            <div className="rounded-[2px] border border-dashed border-[#4D4D4D] bg-[#0D0D0D] p-8 text-center text-[12.5px] text-[#71717A]">
+            <div className="rounded-[3px] border border-dashed border-[#2E2E37] bg-[#111114] p-8 text-center text-[12.5px] text-[#71717A]">
               No retained facts or experiences yet. Resolve an incident in War Room or heal a connected site to write real outcomes here.
             </div>
           ) : (
@@ -442,14 +442,14 @@ export function MemoryBank({ defaultTab = 'observations' }: MemoryBankProps) {
               {factsList.map((item) => (
                 <div
                   key={item.id}
-                  className="rounded-[2px] border border-[#4D4D4D] bg-[#0D0D0D] p-4"
+                  className="rounded-[3px] border border-[#232329] bg-[#111114] p-4"
                 >
                   <div className="flex items-center justify-between gap-2">
                     <div className="flex items-center gap-2">
-                      <span className="font-mono text-[11.5px] font-semibold text-[#BD9EDD]">
+                      <span className="font-mono text-[11.5px] font-semibold text-[#A78BFA]">
                         {item.incidentId}
                       </span>
-                      <span className="rounded border border-[#4D4D4D] bg-[#0D0D0D] px-2 py-0.5 font-mono text-[10px] text-[#A1A1AA]">
+                      <span className="rounded border border-[#232329] bg-[#09090B] px-2 py-0.5 font-mono text-[10px] text-[#A1A1AA]">
                         {item.factType}
                       </span>
                     </div>
@@ -480,17 +480,17 @@ export function MemoryBank({ defaultTab = 'observations' }: MemoryBankProps) {
       {activeTab === 'authority' && (
         <div className="space-y-3">
           {knowledgeDocs.length === 0 ? (
-            <div className="rounded-[2px] border border-dashed border-[#4D4D4D] bg-[#0D0D0D] p-8 text-center text-[12.5px] text-[#71717A]">
+            <div className="rounded-[3px] border border-dashed border-[#2E2E37] bg-[#111114] p-8 text-center text-[12.5px] text-[#71717A]">
               No markdown runbook files detected under <span className="font-mono">/docs</span> or <span className="font-mono">/demo-infra/runbooks</span>.
             </div>
           ) : (
             knowledgeDocs.map((doc) => (
               <div
                 key={doc.id}
-                className="flex flex-wrap items-center justify-between gap-3 rounded-[2px] border border-[#4D4D4D] bg-[#0D0D0D] p-4"
+                className="flex flex-wrap items-center justify-between gap-3 rounded-[3px] border border-[#232329] bg-[#111114] p-4"
               >
                 <div className="flex items-start gap-3">
-                  <FileText className="mt-0.5 h-5 w-5 text-[#BD9EDD]" />
+                  <FileText className="mt-0.5 h-5 w-5 text-[#A78BFA]" />
                   <div>
                     <div className="flex items-center gap-2">
                       <span className="font-mono text-[13px] font-semibold text-[#FAFAFA]">
@@ -510,9 +510,9 @@ export function MemoryBank({ defaultTab = 'observations' }: MemoryBankProps) {
                 <button
                   type="button"
                   onClick={() => openLivingRunbook(doc.title, doc.version)}
-                  className="inline-flex cursor-pointer items-center gap-1.5 rounded-[2px] border border-[#4D4D4D] bg-[#0D0D0D] px-3 py-1.5 text-[12px] font-medium text-[#FAFAFA] hover:bg-[#1A1A1A]"
+                  className="inline-flex cursor-pointer items-center gap-1.5 rounded-[3px] border border-[#2E2E37] bg-[#09090B] px-3 py-1.5 text-[12px] font-medium text-[#FAFAFA] hover:bg-[#19191F]"
                 >
-                  <History className="h-3.5 w-3.5 text-[#BD9EDD]" />
+                  <History className="h-3.5 w-3.5 text-[#A78BFA]" />
                   <span>Inspect Runbook</span>
                 </button>
               </div>
@@ -530,12 +530,12 @@ export function MemoryBank({ defaultTab = 'observations' }: MemoryBankProps) {
               value={newDirectiveText}
               onChange={(e) => setNewDirectiveText(e.target.value)}
               placeholder="Add an enforceable hard directive (saved to SQLite)..."
-              className="min-w-[260px] flex-1 rounded-[2px] border border-[#4D4D4D] bg-[#080808] px-3 py-2 text-[12.5px] text-[#FAFAFA] outline-none focus:border-[#2A0052]"
+              className="min-w-[260px] flex-1 rounded-[3px] border border-[#2E2E37] bg-[#08080A] px-3 py-2 text-[12.5px] text-[#FAFAFA] outline-none focus:border-[#7C3AED]"
             />
             <button
               type="button"
               onClick={handleAddDirective}
-              className="inline-flex cursor-pointer items-center gap-1.5 rounded-[2px] bg-[#2A0052] px-3.5 py-2 text-[12.5px] font-medium text-white hover:bg-[#8A05FF]"
+              className="inline-flex cursor-pointer items-center gap-1.5 rounded-[3px] bg-[#7C3AED] px-3.5 py-2 text-[12.5px] font-medium text-white hover:bg-[#8B5CF6]"
             >
               <Plus className="h-4 w-4" />
               <span>Save Directive</span>
@@ -546,7 +546,7 @@ export function MemoryBank({ defaultTab = 'observations' }: MemoryBankProps) {
             {directives.map((d) => (
               <div
                 key={d.id}
-                className="flex items-start justify-between gap-3 rounded-[2px] border border-[#4D4D4D] bg-[#0D0D0D] p-4"
+                className="flex items-start justify-between gap-3 rounded-[3px] border border-[#232329] bg-[#111114] p-4"
               >
                 <div className="flex items-start gap-2.5">
                   <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0 text-[#F59E0B]" />
@@ -568,7 +568,7 @@ export function MemoryBank({ defaultTab = 'observations' }: MemoryBankProps) {
                   type="button"
                   onClick={() => handleDeleteDirective(d.id)}
                   title="Remove directive"
-                  className="cursor-pointer rounded p-1.5 text-[#71717A] hover:bg-[#1A1A1A] hover:text-[#FCA5A5]"
+                  className="cursor-pointer rounded p-1.5 text-[#71717A] hover:bg-[#19191F] hover:text-[#FCA5A5]"
                 >
                   <Trash2 className="h-3.5 w-3.5" />
                 </button>

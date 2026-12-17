@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Ban, Check, CheckCircle2, ChevronRight, Code2, Globe, Lock, Sparkles } from 'lucide-react';
+import { Ban, Check, CheckCircle2, Code2, Globe, Lock, Sparkles } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import type {
   CodePatch,
@@ -30,13 +30,13 @@ export function CenterTriageColumn({
 
   if (loading && !bundle) {
     return (
-      <section className="flex flex-col rounded-[2px] border border-[#4D4D4D] bg-[#0D0D0D] p-5">
-        <div className="h-6 w-2/3 animate-pulse rounded-[2px] bg-[#141414]" />
-        <div className="mt-3 h-4 w-1/3 animate-pulse rounded-[2px] bg-[#141414]/70" />
+      <section className="flex flex-col rounded-[3px] border border-[#232329] bg-[#111114] p-5">
+        <div className="h-6 w-2/3 animate-pulse rounded bg-[#19191F]" />
+        <div className="mt-3 h-4 w-1/3 animate-pulse rounded bg-[#19191F]/70" />
         <div className="mt-6 space-y-3">
-          <div className="h-14 animate-pulse rounded-[2px] bg-[#141414]" />
-          <div className="h-14 animate-pulse rounded-[2px] bg-[#141414]" />
-          <div className="h-14 animate-pulse rounded-[2px] bg-[#141414]" />
+          <div className="h-14 animate-pulse rounded bg-[#19191F]" />
+          <div className="h-14 animate-pulse rounded bg-[#19191F]" />
+          <div className="h-14 animate-pulse rounded bg-[#19191F]" />
         </div>
       </section>
     );
@@ -46,21 +46,21 @@ export function CenterTriageColumn({
     return (
       <section
         aria-label="Triage & Response"
-        className="flex flex-col items-center justify-center rounded-[2px] border border-[#4D4D4D] bg-[#0D0D0D] px-6 py-12 text-center"
+        className="flex flex-col items-center justify-center rounded-[3px] border border-[#232329] bg-[#111114] px-6 py-12 text-center"
       >
-        <Sparkles className="h-6 w-6 text-[#BD9EDD]" />
-        <h2 className="mt-3 text-[16px] font-medium text-[#FAFAFA]">
+        <Sparkles className="h-7 w-7 text-[#A78BFA]" />
+        <h2 className="mt-3 text-[16px] font-semibold text-[#FAFAFA]">
           No Active Incident Selected
         </h2>
-        <p className="mt-1.5 max-w-md text-[12.5px] leading-relaxed text-[#8E8E93]">
-          Connect a website in <span className="font-mono text-[#FAFAFA]">Live Sites</span> to
+        <p className="mt-1.5 max-w-md text-[12.5px] leading-relaxed text-[#A1A1AA]">
+          Connect a website in <span className="font-mono text-[#CBD5E1]">Live Sites</span> to
           monitor health in real time. Whenever an outage hits, RecallOps auto-creates an incident,
           recalls Hindsight memory, and proposes or auto-applies a verified config diff.
         </p>
         <button
           type="button"
           onClick={() => navigate('/targets')}
-          className="mt-5 inline-flex cursor-pointer items-center gap-1.5 rounded-[2px] border border-[#8A05FF]/60 bg-[#2A0052] px-4 py-2 text-[12.5px] font-medium text-[#FAFAFA] transition-colors duration-100 hover:bg-[#3B0764]"
+          className="mt-5 inline-flex cursor-pointer items-center gap-1.5 rounded-[3px] bg-[#7C3AED] px-4 py-2 text-[12.5px] font-medium text-white hover:bg-[#8B5CF6]"
         >
           <Globe className="h-4 w-4" />
           <span>Go to Live Sites</span>
@@ -81,28 +81,28 @@ export function CenterTriageColumn({
   return (
     <motion.section
       key={`${incident.id}-${stage}`}
-      initial={{ opacity: 0.85, y: 2 }}
+      initial={{ opacity: 0.78, y: 4 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.14, ease: [0.2, 0, 0, 1] }}
+      transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
       aria-label="Triage & Response"
-      className="flex flex-col rounded-[2px] border border-[#4D4D4D] bg-[#0D0D0D] p-5"
+      className="flex flex-col rounded-[3px] border border-[#232329] bg-[#111114] p-5"
     >
       {/* Header */}
       <div className="flex flex-wrap items-start justify-between gap-2">
         <div>
-          <h1 className="font-display text-[17px] font-medium tracking-[-0.02em] text-[#FAFAFA]">
+          <h1 className="text-[17px] font-semibold tracking-[-0.015em] text-[#FAFAFA]">
             {incident.id}: {incident.title}
           </h1>
-          <p className="mt-1 font-mono text-[11.5px] text-[#8E8E93]">
+          <p className="mt-1 font-mono text-[12px] text-[#A1A1AA]">
             {incident.service} • {bundle.estimatedMttr} MTTR • {bundle.confidence}% confidence •{' '}
-            <span className={isMitigated ? 'text-[#34D399]' : 'text-[#FCA5A5]'}>
+            <span className={isMitigated ? 'text-[#10B981]' : 'text-[#FCA5A5]'}>
               {incident.status.toUpperCase()}
             </span>
           </p>
         </div>
       </div>
 
-      <div className="my-4 border-t border-[#1D1D1D]" />
+      <div className="my-4 border-t border-[#232329]" />
 
       {/* Vertical Timeline: TRIAGE PROGRESS */}
       <div>
@@ -239,18 +239,11 @@ export function CenterTriageColumn({
                 <button
                   type="button"
                   onClick={() => setDiffOpen((prev) => !prev)}
-                  className="inline-flex cursor-pointer items-center gap-1.5 rounded-[2px] border border-[#3A3A3A] bg-[#141414] px-3.5 py-2 text-[12px] font-medium text-[#FAFAFA] transition-colors duration-100 hover:border-[#6E6E6E]"
+                  className="cursor-pointer rounded-[3px] border border-white/[0.14] bg-[#19191F] px-3.5 py-2 text-[12.5px] font-medium text-[#FAFAFA] transition-colors duration-150 hover:border-white/[0.25] hover:bg-[#192033]"
                 >
-                  <ChevronRight
-                    className={`h-3.5 w-3.5 text-[#A1A1AA] transition-transform duration-150 ${
-                      diffOpen ? 'rotate-90' : ''
-                    }`}
-                  />
-                  <span>
-                    {diffOpen
-                      ? 'Hide Code Diff'
-                      : `View Real Diff (${activePatch.diffLines.filter((l) => l.type !== 'context').length} changes)`}
-                  </span>
+                  {diffOpen
+                    ? 'Hide Code Diff'
+                    : `View Real Diff (${activePatch.diffLines.filter((l) => l.type !== 'context').length} changes)`}
                 </button>
 
                 {!isMitigated && (
@@ -258,7 +251,7 @@ export function CenterTriageColumn({
                     type="button"
                     disabled={approving}
                     onClick={onApprovePatch}
-                    className="cursor-pointer rounded-[2px] bg-[#FAFAFA] px-3.5 py-2 text-[12px] font-medium text-[#0D0D0D] transition-opacity duration-100 hover:opacity-90 disabled:opacity-60"
+                    className="cursor-pointer rounded-[3px] border border-[rgba(94,106,210,0.45)] bg-[#7C3AED] px-3.5 py-2 text-[12.5px] font-medium text-[#FAFAFA] transition-colors hover:bg-[#8B5CF6] disabled:opacity-60"
                   >
                     {approving ? 'Applying to Repo...' : 'Approve & Apply Patch'}
                   </button>
@@ -269,11 +262,11 @@ export function CenterTriageColumn({
             <AnimatePresence initial={false}>
               {diffOpen && activePatch && (
                 <motion.div
-                  initial={{ opacity: 0, height: 0 }}
-                  animate={{ opacity: 1, height: 'auto' }}
-                  exit={{ opacity: 0, height: 0 }}
-                  transition={{ duration: 0.15, ease: [0.2, 0, 0, 1] }}
-                  className="overflow-hidden rounded-[2px] border border-[#2C2C2C] bg-[#080808]"
+                  initial={{ opacity: 0, y: -4 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -4 }}
+                  transition={{ duration: 0.16, ease: [0.16, 1, 0.3, 1] }}
+                  className="overflow-hidden rounded-[3px] border border-[#232329] bg-[#08080A]"
                 >
                   <div className="flex items-center justify-between border-b border-[#232329] bg-[#111114] px-3.5 py-2 font-mono text-[11px] text-[#A1A1AA]">
                     <span className="inline-flex items-center gap-2 text-[#FAFAFA]">
