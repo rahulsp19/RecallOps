@@ -100,7 +100,7 @@ export function Incidents() {
             simulateSev1();
             navigate('/war-room');
           }}
-          className="inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-[6px] bg-[#7C3AED] px-3 text-[12px] font-medium text-[#FAFAFA] transition-colors hover:bg-[#8B5CF6]"
+          className="inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-[3px] bg-[#7C3AED] px-3 text-[12px] font-medium text-[#FAFAFA] transition-colors hover:bg-[#8B5CF6]"
         >
           <Zap className="h-3.5 w-3.5" />
           <span>Trigger SEV-1 Alert</span>
@@ -108,7 +108,7 @@ export function Incidents() {
       </div>
 
       {/* Better Stack Filter Tabs */}
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/[0.08]">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#232329]">
         <div className="flex items-center gap-6">
           {(
             [
@@ -145,11 +145,11 @@ export function Incidents() {
       </div>
 
       {/* Better Stack Incidents Table Card */}
-      <div className="overflow-hidden rounded-[6px] border border-white/[0.08] bg-[#121318]">
+      <div className="overflow-hidden rounded-[3px] border border-[#232329] bg-[#111114]">
         <div className="overflow-x-auto">
           <table className="w-full border-collapse text-left">
             <thead>
-              <tr className="border-b border-white/[0.08] bg-[#1B1D29] text-[11px] font-medium text-[#71717A]">
+              <tr className="border-b border-[#232329] bg-[#1B1D29] text-[11px] font-medium text-[#71717A]">
                 <th className="w-8 py-2.5 pl-3" aria-label="Expand" />
                 <th className="w-[100px] px-3 py-2.5">Incident</th>
                 <th className="px-3 py-2.5">Summary &amp; Signature</th>
@@ -247,7 +247,7 @@ export function Incidents() {
                                 Immune
                               </span>
                             ) : (
-                              <span className="rounded border border-white/[0.08] bg-[#0A0A0D] px-2 py-0.5 font-mono text-[10px] text-[#A1A1AA]">
+                              <span className="rounded border border-[#232329] bg-[#09090B] px-2 py-0.5 font-mono text-[10px] text-[#A1A1AA]">
                                 Resolved
                               </span>
                             )}
@@ -270,7 +270,7 @@ export function Incidents() {
                               e.stopPropagation();
                               navigate('/war-room');
                             }}
-                            className="inline-flex cursor-pointer items-center gap-1 rounded-[5px] border border-white/[0.08] bg-[#1B1C24] px-2.5 py-1 text-[11px] font-medium text-[#E5E7EB] hover:bg-[#32364A]"
+                            className="inline-flex cursor-pointer items-center gap-1 rounded-[3px] border border-[#232329] bg-[#19191F] px-2.5 py-1 text-[11px] font-medium text-[#E5E7EB] hover:bg-[#32364A]"
                           >
                             <span>War Room</span>
                             <ArrowRight className="h-3 w-3" />
@@ -279,7 +279,7 @@ export function Incidents() {
                       </tr>
 
                       {isOpen && (
-                        <tr className="bg-[#08090C]">
+                        <tr className="bg-[#08080A]">
                           <td colSpan={7} className="px-6 py-4">
                             <div className="grid gap-4 md:grid-cols-2">
                               <div className="space-y-1.5">
@@ -307,7 +307,7 @@ export function Incidents() {
                                   inc.attemptedFixes.map((fix) => (
                                     <div
                                       key={fix.id}
-                                      className={`rounded-[4px] border p-2.5 text-[12px] ${
+                                      className={`rounded-[3px] border p-2.5 text-[12px] ${
                                         fix.outcome === 'FAILED'
                                           ? 'border-[#EF4444]/30 bg-[#EF4444]/[0.07]'
                                           : 'border-[#10B981]/30 bg-[#10B981]/[0.07]'

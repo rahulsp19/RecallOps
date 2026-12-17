@@ -41,7 +41,7 @@ export function TopControlBar() {
   const isHealthy = serviceHealth === 'Healthy';
 
   return (
-    <header className="flex h-[50px] shrink-0 items-center justify-between gap-2.5 border-b border-white/[0.08] bg-[#0A0A0D] px-4">
+    <header className="flex h-[50px] shrink-0 items-center justify-between gap-2.5 border-b border-[#232329] bg-[#09090B] px-4">
       {/* Left: Simple Page Title + Status */}
       <div className="flex min-w-0 flex-1 items-center gap-1.5 text-[13px]">
         <span className="truncate font-semibold text-[#FAFAFA]">
@@ -80,13 +80,13 @@ export function TopControlBar() {
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search logs, incidents..."
             aria-label="Search logs, incidents, or memories"
-            className="h-7 w-full rounded-[6px] border border-white/[0.08] bg-[#121318] pr-8 pl-8 text-[12px] text-[#FAFAFA] placeholder-[#71717A] transition-colors hover:border-white/[0.15] focus:border-[rgba(139,92,246,0.55)] focus:outline-none"
+            className="h-7 w-full rounded-[3px] border border-[#232329] bg-[#111114] pr-8 pl-8 text-[12px] text-[#FAFAFA] placeholder-[#71717A] transition-colors hover:border-white/[0.15] focus:border-[rgba(139,92,246,0.55)] focus:outline-none"
           />
           <button
             type="button"
             onClick={() => setCommandPaletteOpen(true)}
             title="Command Palette (⌘K)"
-            className="absolute right-1 cursor-pointer rounded border border-white/[0.08] bg-[#0A0A0D] px-1 py-0.5 font-mono text-[9.5px] leading-none text-[#A1A1AA] hover:text-[#FAFAFA]"
+            className="absolute right-1 cursor-pointer rounded border border-[#232329] bg-[#09090B] px-1 py-0.5 font-mono text-[9.5px] leading-none text-[#A1A1AA] hover:text-[#FAFAFA]"
           >
             ⌘K
           </button>

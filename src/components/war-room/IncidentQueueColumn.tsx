@@ -38,14 +38,14 @@ export function IncidentQueueColumn({
   return (
     <section
       aria-label="Incident Queue"
-      className="flex flex-col rounded-[6px] border border-white/[0.08] bg-[#121318] p-4"
+      className="flex flex-col rounded-[3px] border border-[#232329] bg-[#111114] p-4"
     >
       {/* Header */}
       <div className="mb-4 flex items-center justify-between gap-2">
         <h2 className="text-[14px] font-semibold text-[#FAFAFA]">
           Incident Queue
         </h2>
-        <span className="rounded-full border border-white/[0.08] bg-[#1B1C24] px-2.5 py-0.5 font-mono text-[11px] text-[#A1A1AA]">
+        <span className="rounded-full border border-[#232329] bg-[#19191F] px-2.5 py-0.5 font-mono text-[11px] text-[#A1A1AA]">
           {loading ? '...' : `${openCount} active · ${items.length}`}
         </span>
       </div>
@@ -54,11 +54,11 @@ export function IncidentQueueColumn({
       <div className="space-y-3">
         {loading ? (
           <div className="space-y-2.5">
-            <div className="h-20 animate-pulse rounded-[6px] bg-[#1B1C24]" />
-            <div className="h-20 animate-pulse rounded-[6px] bg-[#1B1C24]/70" />
+            <div className="h-20 animate-pulse rounded-[3px] bg-[#19191F]" />
+            <div className="h-20 animate-pulse rounded-[3px] bg-[#19191F]/70" />
           </div>
         ) : items.length === 0 ? (
-          <div className="space-y-3 rounded-[6px] border border-dashed border-white/[0.1] bg-[#0A0A0D] p-4 text-center">
+          <div className="space-y-3 rounded-[3px] border border-dashed border-[#2E2E37] bg-[#09090B] p-4 text-center">
             <div className="text-[12.5px] font-medium text-[#FAFAFA]">
               {q ? `No incidents match "${searchQuery.trim()}".` : 'All monitored systems healthy'}
             </div>
@@ -69,7 +69,7 @@ export function IncidentQueueColumn({
               <button
                 type="button"
                 onClick={() => navigate('/targets')}
-                className="inline-flex w-full cursor-pointer items-center justify-center gap-1.5 rounded-[7px] bg-[#7C3AED] px-3 py-1.5 text-[11.5px] font-medium text-white hover:bg-[#8B5CF6]"
+                className="inline-flex w-full cursor-pointer items-center justify-center gap-1.5 rounded-[3px] bg-[#7C3AED] px-3 py-1.5 text-[11.5px] font-medium text-white hover:bg-[#8B5CF6]"
               >
                 <Globe className="h-3.5 w-3.5" />
                 <span>Connect Live Site</span>
@@ -87,10 +87,10 @@ export function IncidentQueueColumn({
                 type="button"
                 layout
                 onClick={() => onSelect(item.id)}
-                className={`w-full cursor-pointer rounded-[6px] border p-3.5 text-left transition-colors duration-150 ${
+                className={`w-full cursor-pointer rounded-[3px] border p-3.5 text-left transition-colors duration-150 ${
                   isOpen
-                    ? 'border-white/[0.08] border-l-[2.5px] border-l-[#EF4444] bg-[#1B1C24]'
-                    : 'border-white/[0.08] border-l-[2.5px] border-l-[#10B981] bg-[#1B1C24]'
+                    ? 'border-[#232329] border-l-[2.5px] border-l-[#EF4444] bg-[#19191F]'
+                    : 'border-[#232329] border-l-[2.5px] border-l-[#10B981] bg-[#19191F]'
                 } ${
                   isSelected
                     ? 'ring-1 ring-white/[0.18]'
@@ -102,7 +102,7 @@ export function IncidentQueueColumn({
                     className={`rounded px-2 py-0.5 font-mono text-[10.5px] font-medium ${
                       isOpen
                         ? 'border border-[rgba(239,68,68,0.3)] bg-[rgba(239,68,68,0.14)] text-[#FCA5A5]'
-                        : 'border border-white/[0.08] bg-[#121318] text-[#FAFAFA]'
+                        : 'border border-[#232329] bg-[#111114] text-[#FAFAFA]'
                     }`}
                   >
                     {item.id}

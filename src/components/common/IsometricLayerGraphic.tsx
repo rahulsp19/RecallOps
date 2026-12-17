@@ -9,7 +9,7 @@ export function IsometricLayerGraphic() {
         <g opacity="0.72">
           <path
             d="M90 66L154 90L90 114L26 90L90 66Z"
-            fill="#121318"
+            fill="#111114"
             stroke="rgba(255,255,255,0.12)"
             strokeWidth="1"
           />

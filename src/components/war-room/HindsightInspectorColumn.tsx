@@ -30,7 +30,7 @@ export function HindsightInspectorColumn({
   return (
     <aside
       aria-label="Causal Root Cause & Hindsight Citations"
-      className="flex flex-col rounded-[6px] border border-white/[0.08] bg-[#121318] p-5"
+      className="flex flex-col rounded-[3px] border border-[#232329] bg-[#111114] p-5"
     >
       {/* 1. CAUSAL ROOT CAUSE Stepped Flowchart */}
       <div>
@@ -39,14 +39,14 @@ export function HindsightInspectorColumn({
         </div>
 
         {!bundle || chain.length === 0 ? (
-          <div className="rounded-[6px] border border-dashed border-white/[0.1] bg-[#0A0A0D] p-4 text-[12px] text-[#71717A]">
+          <div className="rounded-[3px] border border-dashed border-[#2E2E37] bg-[#09090B] p-4 text-[12px] text-[#71717A]">
             {isStateless
               ? 'Causal graph unavailable when Hindsight Memory is OFF.'
               : 'Select or trigger an incident to compute the causal failure chain.'}
           </div>
         ) : (
           <div className="relative w-full">
-            <div className="w-[158px] rounded-[4px] border border-white/[0.09] bg-[#1B1C24] px-2.5 py-2">
+            <div className="w-[158px] rounded-[3px] border border-[#26262E] bg-[#19191F] px-2.5 py-2">
               <div className="flex items-center gap-2">
                 <GitCommitHorizontal className="h-4 w-4 shrink-0 text-[#A78BFA]" />
                 <div className="min-w-0">
@@ -63,7 +63,7 @@ export function HindsightInspectorColumn({
               <path d="M 66 13.5 L 71 17 L 66 20.5" stroke={connectorColor} strokeWidth="1.25" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
 
-            <div className="ml-[28px] w-[162px] rounded-[4px] border border-white/[0.09] bg-[#1B1C24] px-2.5 py-2">
+            <div className="ml-[28px] w-[162px] rounded-[3px] border border-[#26262E] bg-[#19191F] px-2.5 py-2">
               <div className="flex items-center gap-2">
                 <img src="/logos/kubernetes.svg" alt="Kubernetes" className="h-4 w-4 shrink-0" />
                 <div className="min-w-0">
@@ -80,7 +80,7 @@ export function HindsightInspectorColumn({
               <path d="M 96 13.5 L 101 17 L 96 20.5" stroke={connectorColor} strokeWidth="1.25" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
 
-            <div className="ml-[58px] w-[170px] rounded-[4px] border border-white/[0.09] bg-[#1B1C24] px-2.5 py-2">
+            <div className="ml-[58px] w-[170px] rounded-[3px] border border-[#26262E] bg-[#19191F] px-2.5 py-2">
               <div className="flex items-center gap-2">
                 <img src="/logos/redis.svg" alt="Redis" className="h-4 w-4 shrink-0" />
                 <div className="min-w-0">
@@ -97,7 +97,7 @@ export function HindsightInspectorColumn({
               <path d="M 126 13.5 L 131 17 L 126 20.5" stroke="rgba(239, 68, 68, 0.65)" strokeWidth="1.25" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
 
-            <div className="ml-[88px] w-[172px] rounded-[4px] border border-[rgba(239,68,68,0.45)] bg-[rgba(239,68,68,0.12)] px-2.5 py-2">
+            <div className="ml-[88px] w-[172px] rounded-[3px] border border-[rgba(239,68,68,0.45)] bg-[rgba(239,68,68,0.12)] px-2.5 py-2">
               <div className="flex items-center gap-2">
                 <BellRing className="h-4 w-4 shrink-0 text-[#EF4444]" />
                 <div className="min-w-0">
@@ -112,7 +112,7 @@ export function HindsightInspectorColumn({
         )}
       </div>
 
-      <div className="my-5 border-t border-white/[0.08]" />
+      <div className="my-5 border-t border-[#232329]" />
 
       {/* 2. HINDSIGHT CITATIONS */}
       <div className="space-y-2.5">
@@ -121,12 +121,12 @@ export function HindsightInspectorColumn({
         </div>
 
         {isStateless ? (
-          <div className="flex items-start gap-2 rounded-[6px] border border-dashed border-white/[0.12] bg-[#0A0A0D] p-3 text-[12px] text-[#A1A1AA]">
+          <div className="flex items-start gap-2 rounded-[3px] border border-dashed border-white/[0.12] bg-[#09090B] p-3 text-[12px] text-[#A1A1AA]">
             <Info className="mt-0.5 h-4 w-4 shrink-0 text-[#71717A]" />
             <span>Memory OFF — zero prior experiences retrieved.</span>
           </div>
         ) : citations.length === 0 ? (
-          <div className="rounded-[6px] border border-dashed border-white/[0.1] bg-[#0A0A0D] p-3 text-[12px] text-[#71717A]">
+          <div className="rounded-[3px] border border-dashed border-[#2E2E37] bg-[#09090B] p-3 text-[12px] text-[#71717A]">
             No retained post-mortems yet. Approving a patch retains your first Experience automatically.
           </div>
         ) : (
@@ -135,7 +135,7 @@ export function HindsightInspectorColumn({
             return (
               <div
                 key={item.id}
-                className="rounded-[6px] border border-white/[0.08] bg-[#1B1C24] transition-colors hover:border-white/[0.14]"
+                className="rounded-[3px] border border-[#232329] bg-[#19191F] transition-colors hover:border-white/[0.14]"
               >
                 <button
                   type="button"
@@ -156,7 +156,7 @@ export function HindsightInspectorColumn({
                       animate={{ opacity: 1, height: 'auto' }}
                       exit={{ opacity: 0, height: 0 }}
                       transition={{ duration: 0.16 }}
-                      className="overflow-hidden border-t border-white/[0.08] px-3.5 py-2.5 text-[11.5px] leading-relaxed text-[#CBD5E1]"
+                      className="overflow-hidden border-t border-[#232329] px-3.5 py-2.5 text-[11.5px] leading-relaxed text-[#CBD5E1]"
                     >
                       Retained at <span className="font-mono">{item.retainedAt}</span> · confidence{' '}
                       <span className="font-mono">{Math.round(item.confidence * 100)}%</span>
@@ -169,7 +169,7 @@ export function HindsightInspectorColumn({
         )}
       </div>
 
-      <div className="my-5 border-t border-white/[0.08]" />
+      <div className="my-5 border-t border-[#232329]" />
 
       {/* 3. ENFORCED DIRECTIVE */}
       <div className="space-y-2">

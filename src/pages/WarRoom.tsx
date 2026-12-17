@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
+import { RenderChart } from '../components/common/RenderChart';
 import { CenterTriageColumn } from '../components/war-room/CenterTriageColumn';
 import { HindsightInspectorColumn } from '../components/war-room/HindsightInspectorColumn';
 import { IncidentQueueColumn } from '../components/war-room/IncidentQueueColumn';
@@ -117,7 +118,7 @@ export function WarRoom() {
   return (
     <div className="space-y-4">
       {/* Render-style Unified Metrics Strip */}
-      <div className="grid grid-cols-2 divide-y divide-white/[0.08] rounded-[6px] border border-white/[0.08] bg-[#121318] lg:grid-cols-4 lg:divide-x lg:divide-y-0">
+      <div className="grid grid-cols-2 divide-y divide-[#232329] rounded-[3px] border border-[#232329] bg-[#111114] lg:grid-cols-4 lg:divide-x lg:divide-y-0">
         <div className="px-4 py-3">
           <div className="flex items-center justify-between font-mono text-[10.5px] tracking-[0.06em] text-[#71717A] uppercase">
             <span>Active Outages</span>
@@ -186,7 +187,7 @@ export function WarRoom() {
             <span className="font-mono text-[20px] font-semibold text-[#FAFAFA]">
               {confidencePct}%
             </span>
-            <div className="h-1.5 flex-1 overflow-hidden rounded-[2px] bg-[#1B1C24]">
+            <div className="h-1.5 flex-1 overflow-hidden rounded-[2px] bg-[#19191F]">
               <div
                 className="h-full rounded-[2px] bg-[#8B5CF6] transition-all duration-300"
                 style={{ width: `${confidencePct}%` }}
@@ -194,6 +195,59 @@ export function WarRoom() {
             </div>
           </div>
         </div>
+      </div>
+
+      {/* Render-style 2-Column SVG Charts Grid */}
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
+        <RenderChart
+          title="Incident MTTR Trend"
+          subtitle={`${incidents.length} recorded`}
+          unit="m"
+          accentColor="#8B5CF6"
+          legendPrimary="Resolution Time"
+          minMaxY={10}
+          height={88}
+          points={
+            incidents.length > 0
+              ? [...incidents].reverse().slice(-8).map((inc) => ({
+                  label: inc.id,
+                  value: Math.max(1, inc.mttrMinutes || 1),
+                  isError: inc.status === 'open' || inc.status === 'investigating',
+                  tooltip: `${inc.id} · ${inc.service} · ${inc.mttrMinutes}m`,
+                }))
+              : [
+                  { label: '-15m', value: 0 },
+                  { label: '-10m', value: 0 },
+                  { label: '-5m', value: 0 },
+                  { label: 'Now', value: 0 },
+                ]
+          }
+        />
+
+        <RenderChart
+          title="Recall Confidence & Immunity"
+          subtitle={stage}
+          unit="%"
+          accentColor="#10B981"
+          secondaryColor="#8B5CF6"
+          legendPrimary="Recall Confidence"
+          minMaxY={100}
+          height={88}
+          points={
+            incidents.length > 0
+              ? [...incidents].reverse().slice(-8).map((inc) => ({
+                  label: inc.id,
+                  value: inc.recallConfidence || confidencePct,
+                  tooltip: `${inc.id} · ${inc.recallConfidence || confidencePct}% confidence`,
+                }))
+              : [
+                  { label: '-15m', value: confidencePct },
+                  { label: '-10m', value: confidencePct },
+                  { label: '-5m', value: confidencePct },
+                  { label: 'Now', value: confidencePct },
+                ]
+          }
+        />
       </div>
 
       <div className="grid grid-cols-1 gap-4 min-[1180px]:grid-cols-[225px_1fr_300px] min-[1380px]:grid-cols-[255px_1fr_330px] min-[1180px]:items-start">

@@ -111,7 +111,7 @@ export function SecondarySidebar() {
           animate={{ opacity: 1, x: 0 }}
           exit={{ opacity: 0, x: -10 }}
           transition={{ duration: 0.16, ease: [0.16, 1, 0.3, 1] }}
-          className="flex h-full w-[196px] shrink-0 flex-col justify-between border-r border-white/[0.08] bg-[#0E0F13] select-none"
+          className="flex h-full w-[196px] shrink-0 flex-col justify-between border-r border-[#232329] bg-[#0D0D10] select-none"
         >
           <div className="flex min-h-0 flex-1 flex-col">
             {/* Module Header matching Better Stack AI SRE secondary sidebar */}
@@ -124,7 +124,7 @@ export function SecondarySidebar() {
                 onClick={toggleSidebar}
                 title="Collapse contextual sidebar"
                 aria-label="Collapse contextual sidebar"
-                className="flex h-6 w-6 shrink-0 cursor-pointer items-center justify-center rounded text-[#71717A] transition-colors hover:bg-[#1B1C24] hover:text-[#FAFAFA]"
+                className="flex h-6 w-6 shrink-0 cursor-pointer items-center justify-center rounded text-[#71717A] transition-colors hover:bg-[#19191F] hover:text-[#FAFAFA]"
               >
                 <PanelLeftClose className="h-3.5 w-3.5" />
               </button>
@@ -140,13 +140,13 @@ export function SecondarySidebar() {
                     simulateSev1();
                     navigate('/war-room');
                   }}
-                  className="mb-1 flex w-full cursor-pointer items-center justify-between rounded-[6px] px-2.5 py-1.5 text-[12.5px] text-[#A1A1AA] transition-colors hover:bg-[#1B1C24] hover:text-[#FAFAFA]"
+                  className="mb-1 flex w-full cursor-pointer items-center justify-between rounded-[3px] px-2.5 py-1.5 text-[12.5px] text-[#A1A1AA] transition-colors hover:bg-[#19191F] hover:text-[#FAFAFA]"
                 >
                   <span className="flex items-center gap-2">
                     <Plus className="h-3.5 w-3.5 text-[#71717A]" />
                     <span>Simulate SEV-1</span>
                   </span>
-                  <span className="rounded border border-white/[0.08] bg-[#16171E] px-1.5 py-0.5 font-mono text-[9.5px] text-[#A1A1AA]">
+                  <span className="rounded border border-[#232329] bg-[#16161B] px-1.5 py-0.5 font-mono text-[9.5px] text-[#A1A1AA]">
                     SEV-1
                   </span>
                 </button>
@@ -167,10 +167,10 @@ export function SecondarySidebar() {
                         to={item.path}
                         end={item.path === activeSection.path}
                         className={({ isActive }) =>
-                          `flex items-center justify-between rounded-[6px] px-2.5 py-1.5 text-[12.5px] transition-colors duration-150 ${
+                          `flex items-center justify-between rounded-[3px] px-2.5 py-1.5 text-[12.5px] transition-colors duration-150 ${
                             isActive
-                              ? 'bg-[#1B1C24] font-medium text-[#FAFAFA]'
-                              : 'text-[#A1A1AA] hover:bg-[#16171E] hover:text-[#FAFAFA]'
+                              ? 'bg-[#19191F] font-medium text-[#FAFAFA]'
+                              : 'text-[#A1A1AA] hover:bg-[#16161B] hover:text-[#FAFAFA]'
                           }`
                         }
                       >
@@ -191,7 +191,7 @@ export function SecondarySidebar() {
                             />
                           )}
                           {badge && (
-                            <span className="rounded border border-white/[0.08] bg-[#0A0A0D] px-1.5 py-0.5 font-mono text-[9.5px] text-[#A1A1AA]">
+                            <span className="rounded border border-[#232329] bg-[#09090B] px-1.5 py-0.5 font-mono text-[9.5px] text-[#A1A1AA]">
                               {badge}
                             </span>
                           )}
@@ -205,8 +205,8 @@ export function SecondarySidebar() {
           </div>
 
           {/* Bottom Hindsight Memory Mini-Status */}
-          <div className="border-t border-white/[0.08] p-2.5">
-            <div className="rounded-[4px] border border-white/[0.08] bg-[#0A0A0D] p-2.5">
+          <div className="border-t border-[#232329] p-2.5">
+            <div className="rounded-[3px] border border-[#232329] bg-[#09090B] p-2.5">
               <div className="flex items-center justify-between gap-1.5">
                 <span className="inline-flex min-w-0 items-center gap-1.5">
                   <img
@@ -231,7 +231,7 @@ export function SecondarySidebar() {
                 </span>
               </div>
 
-              <div className="mt-1.5 h-1 w-full overflow-hidden rounded-full bg-[#16171E]">
+              <div className="mt-1.5 h-1 w-full overflow-hidden rounded-full bg-[#16161B]">
                 <div
                   className="h-full rounded-full transition-all duration-300"
                   style={{
@@ -243,7 +243,7 @@ export function SecondarySidebar() {
 
               <div
                 title="FastAPI backend status"
-                className="mt-2 flex items-center justify-between border-t border-white/[0.05] pt-1.5 font-mono text-[9.5px] text-[#71717A]"
+                className="mt-2 flex items-center justify-between border-t border-[#1E1E24] pt-1.5 font-mono text-[9.5px] text-[#71717A]"
               >
                 <span>API</span>
                 <span className="inline-flex items-center gap-1">

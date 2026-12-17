@@ -30,13 +30,13 @@ export function CenterTriageColumn({
 
   if (loading && !bundle) {
     return (
-      <section className="flex flex-col rounded-[6px] border border-white/[0.08] bg-[#121318] p-5">
-        <div className="h-6 w-2/3 animate-pulse rounded bg-[#1B1C24]" />
-        <div className="mt-3 h-4 w-1/3 animate-pulse rounded bg-[#1B1C24]/70" />
+      <section className="flex flex-col rounded-[3px] border border-[#232329] bg-[#111114] p-5">
+        <div className="h-6 w-2/3 animate-pulse rounded bg-[#19191F]" />
+        <div className="mt-3 h-4 w-1/3 animate-pulse rounded bg-[#19191F]/70" />
         <div className="mt-6 space-y-3">
-          <div className="h-14 animate-pulse rounded bg-[#1B1C24]" />
-          <div className="h-14 animate-pulse rounded bg-[#1B1C24]" />
-          <div className="h-14 animate-pulse rounded bg-[#1B1C24]" />
+          <div className="h-14 animate-pulse rounded bg-[#19191F]" />
+          <div className="h-14 animate-pulse rounded bg-[#19191F]" />
+          <div className="h-14 animate-pulse rounded bg-[#19191F]" />
         </div>
       </section>
     );
@@ -46,7 +46,7 @@ export function CenterTriageColumn({
     return (
       <section
         aria-label="Triage & Response"
-        className="flex flex-col items-center justify-center rounded-[6px] border border-white/[0.08] bg-[#121318] px-6 py-12 text-center"
+        className="flex flex-col items-center justify-center rounded-[3px] border border-[#232329] bg-[#111114] px-6 py-12 text-center"
       >
         <Sparkles className="h-7 w-7 text-[#A78BFA]" />
         <h2 className="mt-3 text-[16px] font-semibold text-[#FAFAFA]">
@@ -60,7 +60,7 @@ export function CenterTriageColumn({
         <button
           type="button"
           onClick={() => navigate('/targets')}
-          className="mt-5 inline-flex cursor-pointer items-center gap-1.5 rounded-lg bg-[#7C3AED] px-4 py-2 text-[12.5px] font-medium text-white hover:bg-[#8B5CF6]"
+          className="mt-5 inline-flex cursor-pointer items-center gap-1.5 rounded-[3px] bg-[#7C3AED] px-4 py-2 text-[12.5px] font-medium text-white hover:bg-[#8B5CF6]"
         >
           <Globe className="h-4 w-4" />
           <span>Go to Live Sites</span>
@@ -85,7 +85,7 @@ export function CenterTriageColumn({
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
       aria-label="Triage & Response"
-      className="flex flex-col rounded-[6px] border border-white/[0.08] bg-[#121318] p-5"
+      className="flex flex-col rounded-[3px] border border-[#232329] bg-[#111114] p-5"
     >
       {/* Header */}
       <div className="flex flex-wrap items-start justify-between gap-2">
@@ -102,7 +102,7 @@ export function CenterTriageColumn({
         </div>
       </div>
 
-      <div className="my-4 border-t border-white/[0.08]" />
+      <div className="my-4 border-t border-[#232329]" />
 
       {/* Vertical Timeline: TRIAGE PROGRESS */}
       <div>
@@ -145,7 +145,7 @@ export function CenterTriageColumn({
                       {step.label}
                     </span>
                     {step.metadata && (
-                      <span className="rounded border border-white/[0.08] bg-[#0A0A0D] px-1.5 py-0.5 font-mono text-[10px] text-[#A1A1AA]">
+                      <span className="rounded border border-[#232329] bg-[#09090B] px-1.5 py-0.5 font-mono text-[10px] text-[#A1A1AA]">
                         {step.metadata}
                       </span>
                     )}
@@ -160,7 +160,7 @@ export function CenterTriageColumn({
         </ol>
       </div>
 
-      <div className="my-5 border-t border-white/[0.08]" />
+      <div className="my-5 border-t border-[#232329]" />
 
       {/* AUTOMATED RESPONSE */}
       <div className="space-y-3">
@@ -169,7 +169,7 @@ export function CenterTriageColumn({
         </div>
 
         {stage === 'OFF' ? (
-          <div className="rounded-[6px] border border-[rgba(245,158,11,0.35)] bg-[rgba(245,158,11,0.08)] p-3.5">
+          <div className="rounded-[3px] border border-[rgba(245,158,11,0.35)] bg-[rgba(245,158,11,0.08)] p-3.5">
             <div className="flex items-center gap-2 text-[13px] font-semibold text-[#F59E0B]">
               <Lock className="h-4 w-4 shrink-0" />
               <span>Stateless LLM Advice (Memory OFF)</span>
@@ -182,7 +182,7 @@ export function CenterTriageColumn({
         ) : (
           <>
             {warningMsg && (
-              <div className="rounded-[6px] border border-[rgba(245,158,11,0.35)] bg-[rgba(245,158,11,0.09)] p-3.5">
+              <div className="rounded-[3px] border border-[rgba(245,158,11,0.35)] bg-[rgba(245,158,11,0.09)] p-3.5">
                 <div className="flex items-center gap-2 text-[13px] font-semibold text-[#F59E0B]">
                   <Ban className="h-4 w-4 shrink-0" />
                   <span>{warningMsg.title}</span>
@@ -195,7 +195,7 @@ export function CenterTriageColumn({
 
             {activePatch ? (
               <div
-                className={`rounded-[6px] border p-3.5 ${
+                className={`rounded-[3px] border p-3.5 ${
                   isMitigated
                     ? 'border-[rgba(16,185,129,0.35)] bg-[rgba(16,185,129,0.1)]'
                     : 'border-[rgba(94,106,210,0.4)] bg-[rgba(94,106,210,0.08)]'
@@ -222,7 +222,7 @@ export function CenterTriageColumn({
                 </p>
               </div>
             ) : (
-              <div className="rounded-[6px] border border-[rgba(129,140,248,0.35)] bg-[rgba(94,106,210,0.09)] p-3.5">
+              <div className="rounded-[3px] border border-[rgba(129,140,248,0.35)] bg-[rgba(94,106,210,0.09)] p-3.5">
                 <div className="flex items-center gap-2 text-[13px] font-semibold text-[#FAFAFA]">
                   <Code2 className="h-4 w-4 shrink-0 text-[#A78BFA]" />
                   <span>Agent Analysis</span>
@@ -239,7 +239,7 @@ export function CenterTriageColumn({
                 <button
                   type="button"
                   onClick={() => setDiffOpen((prev) => !prev)}
-                  className="cursor-pointer rounded-lg border border-white/[0.14] bg-[#1B1C24] px-3.5 py-2 text-[12.5px] font-medium text-[#FAFAFA] transition-colors duration-150 hover:border-white/[0.25] hover:bg-[#192033]"
+                  className="cursor-pointer rounded-[3px] border border-white/[0.14] bg-[#19191F] px-3.5 py-2 text-[12.5px] font-medium text-[#FAFAFA] transition-colors duration-150 hover:border-white/[0.25] hover:bg-[#192033]"
                 >
                   {diffOpen
                     ? 'Hide Code Diff'
@@ -251,7 +251,7 @@ export function CenterTriageColumn({
                     type="button"
                     disabled={approving}
                     onClick={onApprovePatch}
-                    className="cursor-pointer rounded-lg border border-[rgba(94,106,210,0.45)] bg-[#7C3AED] px-3.5 py-2 text-[12.5px] font-medium text-[#FAFAFA] transition-colors hover:bg-[#8B5CF6] disabled:opacity-60"
+                    className="cursor-pointer rounded-[3px] border border-[rgba(94,106,210,0.45)] bg-[#7C3AED] px-3.5 py-2 text-[12.5px] font-medium text-[#FAFAFA] transition-colors hover:bg-[#8B5CF6] disabled:opacity-60"
                   >
                     {approving ? 'Applying to Repo...' : 'Approve & Apply Patch'}
                   </button>
@@ -266,9 +266,9 @@ export function CenterTriageColumn({
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -4 }}
                   transition={{ duration: 0.16, ease: [0.16, 1, 0.3, 1] }}
-                  className="overflow-hidden rounded-[6px] border border-white/[0.08] bg-[#08090C]"
+                  className="overflow-hidden rounded-[3px] border border-[#232329] bg-[#08080A]"
                 >
-                  <div className="flex items-center justify-between border-b border-white/[0.08] bg-[#121318] px-3.5 py-2 font-mono text-[11px] text-[#A1A1AA]">
+                  <div className="flex items-center justify-between border-b border-[#232329] bg-[#111114] px-3.5 py-2 font-mono text-[11px] text-[#A1A1AA]">
                     <span className="inline-flex items-center gap-2 text-[#FAFAFA]">
                       <img
                         src="/logos/kubernetes.svg"

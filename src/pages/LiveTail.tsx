@@ -13,6 +13,7 @@ import {
   Sparkles,
 } from 'lucide-react';
 import { useParams } from 'react-router-dom';
+import { RenderChart } from '../components/common/RenderChart';
 import { RecallDrawer } from '../components/live-tail/RecallDrawer';
 import { useDemoState } from '../context/DemoStateContext';
 import { fetchLiveTailLogs } from '../services/api';
@@ -182,7 +183,6 @@ export function LiveTail() {
   const [expandedRowId, setExpandedRowId] = useState<string | null>(null);
   const [drawerLog, setDrawerLog] = useState<LogEntry | null>(null);
   const [copiedId, setCopiedId] = useState<string | null>(null);
-  const [hoveredBar, setHoveredBar] = useState<HistogramBucket | null>(null);
 
   useEffect(() => {
     let active = true;
@@ -242,9 +242,9 @@ export function LiveTail() {
   };
 
   return (
-    <div className="flex min-h-[calc(100vh-50px)] flex-col bg-[#0A0A0D]">
+    <div className="flex min-h-[calc(100vh-50px)] flex-col bg-[#09090B]">
       {/* Page 6 Better Stack Top Query Toolbar */}
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/[0.08] bg-[#0A0A0D] px-3 py-2">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#232329] bg-[#09090B] px-3 py-2">
         <div className="flex min-w-0 flex-1 flex-wrap items-center gap-1.5">
           {/* Quick Presets Pills */}
           <div className="flex items-center gap-1">
@@ -255,10 +255,10 @@ export function LiveTail() {
                   key={preset.id}
                   type="button"
                   onClick={() => setQuery(preset.query)}
-                  className={`inline-flex h-7 cursor-pointer items-center gap-1 rounded-[5px] border px-2 text-[11.5px] font-medium transition-colors ${
+                  className={`inline-flex h-7 cursor-pointer items-center gap-1 rounded-[3px] border px-2 text-[11.5px] font-medium transition-colors ${
                     active
-                      ? 'border-[rgba(139,92,246,0.45)] bg-[#1B1C24] text-[#FAFAFA]'
-                      : 'border-white/[0.08] bg-[#1B1C24] text-[#A1A1AA] hover:text-[#FAFAFA]'
+                      ? 'border-[rgba(139,92,246,0.45)] bg-[#19191F] text-[#FAFAFA]'
+                      : 'border-[#232329] bg-[#19191F] text-[#A1A1AA] hover:text-[#FAFAFA]'
                   }`}
                 >
                   <span>{preset.label}</span>
@@ -267,15 +267,11 @@ export function LiveTail() {
             })}
           </div>
 
-          {/* Source Chip matching Better Stack Page 6 */}
-          <div className="hidden items-center gap-1.5 rounded-[5px] border border-white/[0.08] bg-[#1B1C24] px-2.5 py-1 text-[12px] text-[#FAFAFA] sm:inline-flex">
-            <img
-              src="/logos/kubernetes.svg"
-              alt="Kubernetes"
-              className="h-3.5 w-3.5 shrink-0"
-            />
-            <span className="font-mono text-[11.5px]">
-              checkout-api · Production
+          {/* Active Stream Status Pill */}
+          <div className="hidden items-center gap-1.5 rounded-[3px] border border-[#232329] bg-[#19191F] px-2.5 py-1 text-[12px] text-[#FAFAFA] sm:inline-flex">
+            <span className="h-1.5 w-1.5 rounded-full bg-[#10B981]" />
+            <span className="font-mono text-[11px]">
+              {filteredLogs[0]?.service ?? 'All Live Streams'}
             </span>
           </div>
 
@@ -287,7 +283,7 @@ export function LiveTail() {
               onChange={(e) => setQuery(e.target.value)}
               placeholder="service:checkout-api level:error"
               aria-label="Filter live tail logs"
-              className="h-7 w-full rounded-[5px] border border-white/[0.08] bg-[#0A0A0D] px-2.5 font-mono text-[12px] text-[#FAFAFA] placeholder-[#A1A1AA] focus:border-[rgba(139,92,246,0.5)] focus:outline-none"
+              className="h-7 w-full rounded-[3px] border border-[#232329] bg-[#09090B] px-2.5 font-mono text-[12px] text-[#FAFAFA] placeholder-[#A1A1AA] focus:border-[rgba(139,92,246,0.5)] focus:outline-none"
             />
           </div>
         </div>
@@ -298,7 +294,7 @@ export function LiveTail() {
             <button
               type="button"
               onClick={() => setRangeMenuOpen((p) => !p)}
-              className="inline-flex h-7 cursor-pointer items-center gap-1 rounded-[5px] border border-white/[0.08] bg-[#1B1C24] px-2.5 text-[11.5px] font-medium text-[#E5E7EB] hover:border-white/[0.14]"
+              className="inline-flex h-7 cursor-pointer items-center gap-1 rounded-[3px] border border-[#232329] bg-[#19191F] px-2.5 text-[11.5px] font-medium text-[#E5E7EB] hover:border-white/[0.14]"
             >
               <span>
                 {TIME_RANGES.find((r) => r.id === timeRange)?.label}
@@ -311,7 +307,7 @@ export function LiveTail() {
                   className="fixed inset-0 z-30"
                   onClick={() => setRangeMenuOpen(false)}
                 />
-                <div className="absolute right-0 z-40 mt-1 w-36 rounded-[4px] border border-white/[0.09] bg-[#121318] p-1 shadow-xl">
+                <div className="absolute right-0 z-40 mt-1 w-36 rounded-[3px] border border-[#26262E] bg-[#111114] p-1 shadow-xl">
                   {TIME_RANGES.map((r) => (
                     <button
                       key={r.id}
@@ -322,8 +318,8 @@ export function LiveTail() {
                       }}
                       className={`flex w-full cursor-pointer items-center justify-between rounded px-2.5 py-1.5 text-left text-[12px] ${
                         timeRange === r.id
-                          ? 'bg-[#1B1C24] text-[#FAFAFA]'
-                          : 'text-[#A1A1AA] hover:bg-[#1B1C24] hover:text-[#FAFAFA]'
+                          ? 'bg-[#19191F] text-[#FAFAFA]'
+                          : 'text-[#A1A1AA] hover:bg-[#19191F] hover:text-[#FAFAFA]'
                       }`}
                     >
                       <span>{r.label}</span>
@@ -341,10 +337,10 @@ export function LiveTail() {
             type="button"
             onClick={() => setIsStreaming((prev) => !prev)}
             title={isStreaming ? 'Pause live stream' : 'Resume live stream'}
-            className={`inline-flex h-7 cursor-pointer items-center gap-1.5 rounded-[5px] border px-2.5 text-[11.5px] font-medium transition-colors ${
+            className={`inline-flex h-7 cursor-pointer items-center gap-1.5 rounded-[3px] border px-2.5 text-[11.5px] font-medium transition-colors ${
               isStreaming
                 ? 'border-[#10B981]/35 bg-[#10B981]/12 text-[#6EE7B7]'
-                : 'border-white/[0.08] bg-[#1B1C24] text-[#A1A1AA] hover:text-[#FAFAFA]'
+                : 'border-[#232329] bg-[#19191F] text-[#A1A1AA] hover:text-[#FAFAFA]'
             }`}
           >
             {isStreaming ? (
@@ -365,82 +361,51 @@ export function LiveTail() {
             type="button"
             onClick={() => setCommandPaletteOpen(true)}
             title="Command Palette (⌘K)"
-            className="flex h-7 w-7 cursor-pointer items-center justify-center rounded-[5px] border border-white/[0.08] bg-[#1B1C24] text-[#A1A1AA] hover:text-[#FAFAFA]"
+            className="flex h-7 w-7 cursor-pointer items-center justify-center rounded-[3px] border border-[#232329] bg-[#19191F] text-[#A1A1AA] hover:text-[#FAFAFA]"
           >
             <Command className="h-3.5 w-3.5" />
           </button>
         </div>
       </div>
 
-      {/* Page 6 Faint-Gridline Histogram */}
-      <div className="relative border-b border-white/[0.08] bg-[#0A0A0D] px-4 pt-3 pb-2">
-        <div className="mb-1 flex items-center justify-between font-mono text-[10.5px] text-[#A1A1AA]">
-          <span>
-            {hoveredBar
-              ? `${hoveredBar.label} · ${hoveredBar.normal + hoveredBar.errors} events (${hoveredBar.errors} errors)`
-              : `${filteredLogs.length} matching rows · ${isStreaming ? 'Streaming 2.5s' : 'Paused'}`}
-          </span>
-          <span className="flex items-center gap-3">
-            <span className="inline-flex items-center gap-1 text-[#A1A1AA]">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#8B5CF6]" />
-              Traffic
-            </span>
-            <span className="inline-flex items-center gap-1 text-[#FCA5A5]">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#EF4444]" />
-              504 Errors
-            </span>
-          </span>
-        </div>
-
-        <div className="relative flex h-[76px] items-end gap-[4px] pl-6">
-          {/* Y-axis ticks & faint horizontal lines matching Page 6 */}
-          <div className="pointer-events-none absolute inset-0 flex flex-col justify-between pl-0 font-mono text-[9.5px] text-[#A1A1AA]">
-            {[20, 15, 10, 5, 0].map((tick) => (
-              <div key={tick} className="flex items-center gap-2">
-                <span className="w-4 text-right leading-none">{tick}</span>
-                <div className="flex-1 border-b border-dashed border-white/[0.07]" />
-              </div>
-            ))}
-          </div>
-
-          {histogram.map((bucket) => (
-            <div
-              key={bucket.id}
-              onMouseEnter={() => setHoveredBar(bucket)}
-              onMouseLeave={() => setHoveredBar(null)}
-              className="relative z-10 flex h-full flex-1 flex-col justify-end gap-[1px]"
-            >
-              {bucket.errors > 0 && (
-                <div
-                  className="w-full rounded-t-[2px] bg-[#EF4444]/85 transition-opacity hover:opacity-100"
-                  style={{ height: `${Math.max(4, bucket.errors)}%` }}
-                />
-              )}
-              <div
-                className={`w-full bg-[#8B5CF6]/70 transition-opacity hover:bg-[#A78BFA] ${
-                  bucket.errors === 0 ? 'rounded-t-[2px]' : ''
-                }`}
-                style={{ height: `${Math.max(5, bucket.normal)}%` }}
-              />
-            </div>
-          ))}
-        </div>
-
-        <div className="mt-1 flex justify-between pl-6 font-mono text-[9.5px] text-[#A1A1AA]">
-          <span>-15m</span>
-          <span>-12m</span>
-          <span>-9m</span>
-          <span>-6m</span>
-          <span>-3m</span>
-          <span>Now</span>
+      {/* Render-style 2-Column SVG Metrics Charts */}
+      <div className="border-b border-[#232329] bg-[#09090B] p-4">
+        <div className="grid grid-cols-1 gap-3.5 lg:grid-cols-2">
+          <RenderChart
+            title="Event & Log Throughput"
+            subtitle={`${filteredLogs.length} matching rows`}
+            accentColor="#8B5CF6"
+            legendPrimary="Log Events"
+            minMaxY={20}
+            height={102}
+            points={histogram.map((b) => ({
+              label: b.label,
+              value: Math.round((b.normal + b.errors) / 10),
+              tooltip: `${b.label} · ${Math.round((b.normal + b.errors) / 10)} events`,
+            }))}
+          />
+          <RenderChart
+            title="HTTP 504 & Error Bursts"
+            subtitle={isStreaming ? 'Live · 2.5s poll' : 'Paused'}
+            accentColor="#EF4444"
+            legendPrimary="5xx / Errors"
+            minMaxY={10}
+            height={102}
+            points={histogram.map((b) => ({
+              label: b.label,
+              value: Math.round(b.errors / 10),
+              isError: b.errors > 0,
+              tooltip: `${b.label} · ${Math.round(b.errors / 10)} error(s)`,
+            }))}
+          />
         </div>
       </div>
 
       {/* Page 6 Edge-to-Edge Monospace Log Table */}
-      <div className="flex-1 overflow-x-auto bg-[#0A0A0D]">
+      <div className="flex-1 overflow-x-auto bg-[#09090B]">
         <table className="w-full border-collapse text-left">
           <thead>
-            <tr className="border-b border-white/[0.08] text-[11.5px] font-medium text-[#A1A1AA]">
+            <tr className="border-b border-[#232329] text-[11.5px] font-medium text-[#A1A1AA]">
               <th className="w-6 py-2 pl-3 pr-1" aria-label="Expand" />
               <th className="w-[195px] px-2.5 py-2">Time</th>
               <th className="w-[140px] px-2.5 py-2">Source</th>
@@ -468,11 +433,16 @@ export function LiveTail() {
                   className="px-4 py-8 text-center font-sans text-[12.5px] text-[#A1A1AA]"
                 >
                   <Search className="mx-auto mb-2 h-4 w-4 text-[#A1A1AA]" />
-                  No logs match{' '}
-                  <span className="font-mono text-[#FAFAFA]">
-                    {combinedQuery}
-                  </span>
-                  .
+                  {combinedQuery.trim() ? (
+                    <>
+                      No logs match{' '}
+                      <span className="font-mono text-[#FAFAFA]">
+                        {combinedQuery}
+                      </span>
+                    </>
+                  ) : (
+                    'No log events yet — waiting for live traffic or errors from connected services.'
+                  )}
                 </td>
               </tr>
             ) : (
@@ -496,7 +466,7 @@ export function LiveTail() {
                         className={`group cursor-pointer transition-colors duration-100 ${
                           isErrorRow
                             ? 'bg-[#EF4444]/[0.035] hover:bg-[#222535]'
-                            : 'hover:bg-[#121318]'
+                            : 'hover:bg-[#111114]'
                         }`}
                       >
                         <td className="py-2 pl-3 pr-1 text-[#A1A1AA]">
@@ -538,7 +508,7 @@ export function LiveTail() {
                                 e.stopPropagation();
                                 setDrawerLog(entry);
                               }}
-                              className="inline-flex shrink-0 cursor-pointer items-center gap-1 rounded-[5px] border border-[rgba(139,92,246,0.45)] bg-[#1B1C24] px-2 py-0.5 font-sans text-[11px] font-medium text-[#FAFAFA] opacity-0 transition-opacity duration-120 group-hover:opacity-100 focus:opacity-100 hover:bg-[#32364A]"
+                              className="inline-flex shrink-0 cursor-pointer items-center gap-1 rounded-[3px] border border-[rgba(139,92,246,0.45)] bg-[#19191F] px-2 py-0.5 font-sans text-[11px] font-medium text-[#FAFAFA] opacity-0 transition-opacity duration-120 group-hover:opacity-100 focus:opacity-100 hover:bg-[#32364A]"
                             >
                               <Sparkles className="h-3 w-3 text-[#A78BFA]" />
                               <span>Recall with AI</span>
@@ -552,9 +522,9 @@ export function LiveTail() {
                       </motion.tr>
 
                       {isExpanded && (
-                        <tr className="bg-[#08090C]">
+                        <tr className="bg-[#08080A]">
                           <td colSpan={6} className="px-4 py-3">
-                            <div className="rounded-[4px] border border-white/[0.08] bg-[#0A0A0D] p-3">
+                            <div className="rounded-[3px] border border-[#232329] bg-[#09090B] p-3">
                               <div className="mb-2 flex items-center justify-between">
                                 <span className="font-mono text-[10.5px] uppercase tracking-[0.05em] text-[#A1A1AA]">
                                   Structured JSON Payload
@@ -566,7 +536,7 @@ export function LiveTail() {
                                       e.stopPropagation();
                                       setDrawerLog(entry);
                                     }}
-                                    className="inline-flex cursor-pointer items-center gap-1 rounded-[5px] border border-[rgba(139,92,246,0.45)] bg-[#7C3AED]/15 px-2 py-0.5 font-sans text-[11px] font-medium text-[#FAFAFA] hover:bg-[#7C3AED]/25"
+                                    className="inline-flex cursor-pointer items-center gap-1 rounded-[3px] border border-[rgba(139,92,246,0.45)] bg-[#7C3AED]/15 px-2 py-0.5 font-sans text-[11px] font-medium text-[#FAFAFA] hover:bg-[#7C3AED]/25"
                                   >
                                     <Sparkles className="h-3 w-3 text-[#A78BFA]" />
                                     <span>Recall with AI</span>
@@ -577,7 +547,7 @@ export function LiveTail() {
                                       e.stopPropagation();
                                       handleCopyJson(entry);
                                     }}
-                                    className="inline-flex cursor-pointer items-center gap-1 rounded-[5px] border border-white/[0.08] bg-[#1B1C24] px-2 py-0.5 font-sans text-[11px] text-[#E5E7EB] hover:bg-[#32364A]"
+                                    className="inline-flex cursor-pointer items-center gap-1 rounded-[3px] border border-[#232329] bg-[#19191F] px-2 py-0.5 font-sans text-[11px] text-[#E5E7EB] hover:bg-[#32364A]"
                                   >
                                     {copiedId === entry.id ? (
                                       <>
@@ -627,7 +597,7 @@ export function LiveTail() {
         </table>
 
         {/* Better Stack Page 6 Footer */}
-        <div className="border-t border-white/[0.05] py-3 text-center font-sans text-[11.5px] text-[#A1A1AA]">
+        <div className="border-t border-[#1E1E24] py-3 text-center font-sans text-[11.5px] text-[#A1A1AA]">
           {isStreaming ? 'Waiting for new rows...' : 'Stream paused'}
         </div>
       </div>

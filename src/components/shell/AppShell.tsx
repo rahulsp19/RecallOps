@@ -9,7 +9,7 @@ export function AppShell({ children }: { children: ReactNode }) {
   const isLiveTail = location.pathname.startsWith('/live-tail');
 
   return (
-    <div className="flex h-screen w-full overflow-hidden bg-[#0A0A0D] text-[#FAFAFA]">
+    <div className="flex h-screen w-full overflow-hidden bg-[#09090B] text-[#FAFAFA]">
       {/* Clean Single Left Sidebar */}
       <PrimaryNavSidebar />
 
