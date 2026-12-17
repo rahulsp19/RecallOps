@@ -30,30 +30,30 @@ export function HindsightInspectorColumn({
   return (
     <aside
       aria-label="Causal Root Cause & Hindsight Citations"
-      className="flex flex-col rounded-[12px] border border-white/[0.08] bg-[#202230] p-5"
+      className="flex flex-col rounded-[6px] border border-white/[0.08] bg-[#121318] p-5"
     >
       {/* 1. CAUSAL ROOT CAUSE Stepped Flowchart */}
       <div>
-        <div className="mb-3.5 text-[10.5px] font-semibold uppercase tracking-[0.08em] text-[#7C849B]">
+        <div className="mb-3.5 text-[10.5px] font-semibold uppercase tracking-[0.08em] text-[#71717A]">
           CAUSAL ROOT CAUSE
         </div>
 
         {!bundle || chain.length === 0 ? (
-          <div className="rounded-[10px] border border-dashed border-white/[0.1] bg-[#181A24] p-4 text-[12px] text-[#7C849B]">
+          <div className="rounded-[6px] border border-dashed border-white/[0.1] bg-[#0A0A0D] p-4 text-[12px] text-[#71717A]">
             {isStateless
               ? 'Causal graph unavailable when Hindsight Memory is OFF.'
               : 'Select or trigger an incident to compute the causal failure chain.'}
           </div>
         ) : (
           <div className="relative w-full">
-            <div className="w-[158px] rounded-[8px] border border-white/[0.09] bg-[#282B3B] px-2.5 py-2">
+            <div className="w-[158px] rounded-[4px] border border-white/[0.09] bg-[#1B1C24] px-2.5 py-2">
               <div className="flex items-center gap-2">
-                <GitCommitHorizontal className="h-4 w-4 shrink-0 text-[#818CF8]" />
+                <GitCommitHorizontal className="h-4 w-4 shrink-0 text-[#A78BFA]" />
                 <div className="min-w-0">
-                  <div className="truncate font-mono text-[12px] font-medium text-[#F3F5F8]">
+                  <div className="truncate font-mono text-[12px] font-medium text-[#FAFAFA]">
                     {node0}
                   </div>
-                  <div className="text-[10.5px] text-[#9CA3B8]">origin trigger</div>
+                  <div className="text-[10.5px] text-[#A1A1AA]">origin trigger</div>
                 </div>
               </div>
             </div>
@@ -63,14 +63,14 @@ export function HindsightInspectorColumn({
               <path d="M 66 13.5 L 71 17 L 66 20.5" stroke={connectorColor} strokeWidth="1.25" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
 
-            <div className="ml-[28px] w-[162px] rounded-[8px] border border-white/[0.09] bg-[#282B3B] px-2.5 py-2">
+            <div className="ml-[28px] w-[162px] rounded-[4px] border border-white/[0.09] bg-[#1B1C24] px-2.5 py-2">
               <div className="flex items-center gap-2">
                 <img src="/logos/kubernetes.svg" alt="Kubernetes" className="h-4 w-4 shrink-0" />
                 <div className="min-w-0">
-                  <div className="truncate font-mono text-[12px] font-medium text-[#F3F5F8]">
+                  <div className="truncate font-mono text-[12px] font-medium text-[#FAFAFA]">
                     {node1}
                   </div>
-                  <div className="text-[10.5px] text-[#9CA3B8]">scaling / config</div>
+                  <div className="text-[10.5px] text-[#A1A1AA]">scaling / config</div>
                 </div>
               </div>
             </div>
@@ -80,14 +80,14 @@ export function HindsightInspectorColumn({
               <path d="M 96 13.5 L 101 17 L 96 20.5" stroke={connectorColor} strokeWidth="1.25" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
 
-            <div className="ml-[58px] w-[170px] rounded-[8px] border border-white/[0.09] bg-[#282B3B] px-2.5 py-2">
+            <div className="ml-[58px] w-[170px] rounded-[4px] border border-white/[0.09] bg-[#1B1C24] px-2.5 py-2">
               <div className="flex items-center gap-2">
                 <img src="/logos/redis.svg" alt="Redis" className="h-4 w-4 shrink-0" />
                 <div className="min-w-0">
-                  <div className="truncate font-mono text-[12px] font-medium text-[#F3F5F8]">
+                  <div className="truncate font-mono text-[12px] font-medium text-[#FAFAFA]">
                     {node2}
                   </div>
-                  <div className="text-[10.5px] text-[#9CA3B8]">bottleneck</div>
+                  <div className="text-[10.5px] text-[#A1A1AA]">bottleneck</div>
                 </div>
               </div>
             </div>
@@ -97,11 +97,11 @@ export function HindsightInspectorColumn({
               <path d="M 126 13.5 L 131 17 L 126 20.5" stroke="rgba(239, 68, 68, 0.65)" strokeWidth="1.25" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
 
-            <div className="ml-[88px] w-[172px] rounded-[8px] border border-[rgba(239,68,68,0.45)] bg-[rgba(239,68,68,0.12)] px-2.5 py-2">
+            <div className="ml-[88px] w-[172px] rounded-[4px] border border-[rgba(239,68,68,0.45)] bg-[rgba(239,68,68,0.12)] px-2.5 py-2">
               <div className="flex items-center gap-2">
                 <BellRing className="h-4 w-4 shrink-0 text-[#EF4444]" />
                 <div className="min-w-0">
-                  <div className="truncate font-mono text-[12px] font-medium text-[#F3F5F8]">
+                  <div className="truncate font-mono text-[12px] font-medium text-[#FAFAFA]">
                     {node3}
                   </div>
                   <div className="text-[10.5px] text-[#FCA5A5]">customer impact</div>
@@ -112,21 +112,21 @@ export function HindsightInspectorColumn({
         )}
       </div>
 
-      <div className="my-5 border-t border-white/[0.07]" />
+      <div className="my-5 border-t border-white/[0.08]" />
 
       {/* 2. HINDSIGHT CITATIONS */}
       <div className="space-y-2.5">
-        <div className="text-[10.5px] font-semibold uppercase tracking-[0.08em] text-[#7C849B]">
+        <div className="text-[10.5px] font-semibold uppercase tracking-[0.08em] text-[#71717A]">
           HINDSIGHT CITATIONS
         </div>
 
         {isStateless ? (
-          <div className="flex items-start gap-2 rounded-[10px] border border-dashed border-white/[0.12] bg-[#181A24] p-3 text-[12px] text-[#9CA3B8]">
-            <Info className="mt-0.5 h-4 w-4 shrink-0 text-[#7C849B]" />
+          <div className="flex items-start gap-2 rounded-[6px] border border-dashed border-white/[0.12] bg-[#0A0A0D] p-3 text-[12px] text-[#A1A1AA]">
+            <Info className="mt-0.5 h-4 w-4 shrink-0 text-[#71717A]" />
             <span>Memory OFF — zero prior experiences retrieved.</span>
           </div>
         ) : citations.length === 0 ? (
-          <div className="rounded-[10px] border border-dashed border-white/[0.1] bg-[#181A24] p-3 text-[12px] text-[#7C849B]">
+          <div className="rounded-[6px] border border-dashed border-white/[0.1] bg-[#0A0A0D] p-3 text-[12px] text-[#71717A]">
             No retained post-mortems yet. Approving a patch retains your first Experience automatically.
           </div>
         ) : (
@@ -135,17 +135,17 @@ export function HindsightInspectorColumn({
             return (
               <div
                 key={item.id}
-                className="rounded-[10px] border border-white/[0.08] bg-[#282B3B] transition-colors hover:border-white/[0.14]"
+                className="rounded-[6px] border border-white/[0.08] bg-[#1B1C24] transition-colors hover:border-white/[0.14]"
               >
                 <button
                   type="button"
                   onClick={() => setOpenId(isOpen ? null : item.id)}
                   className="w-full cursor-pointer px-3.5 py-2.5 text-left"
                 >
-                  <div className="font-mono text-[12px] font-semibold text-[#F3F5F8]">
+                  <div className="font-mono text-[12px] font-semibold text-[#FAFAFA]">
                     {item.incidentId} ({item.factType.replace('_', ' ')})
                   </div>
-                  <div className="mt-0.5 line-clamp-2 text-[11.5px] text-[#9CA3B8]">
+                  <div className="mt-0.5 line-clamp-2 text-[11.5px] text-[#A1A1AA]">
                     {item.content}
                   </div>
                 </button>
@@ -156,7 +156,7 @@ export function HindsightInspectorColumn({
                       animate={{ opacity: 1, height: 'auto' }}
                       exit={{ opacity: 0, height: 0 }}
                       transition={{ duration: 0.16 }}
-                      className="overflow-hidden border-t border-white/[0.06] px-3.5 py-2.5 text-[11.5px] leading-relaxed text-[#CBD5E1]"
+                      className="overflow-hidden border-t border-white/[0.08] px-3.5 py-2.5 text-[11.5px] leading-relaxed text-[#CBD5E1]"
                     >
                       Retained at <span className="font-mono">{item.retainedAt}</span> · confidence{' '}
                       <span className="font-mono">{Math.round(item.confidence * 100)}%</span>
@@ -169,24 +169,24 @@ export function HindsightInspectorColumn({
         )}
       </div>
 
-      <div className="my-5 border-t border-white/[0.07]" />
+      <div className="my-5 border-t border-white/[0.08]" />
 
       {/* 3. ENFORCED DIRECTIVE */}
       <div className="space-y-2">
-        <div className="text-[10.5px] font-semibold uppercase tracking-[0.08em] text-[#7C849B]">
+        <div className="text-[10.5px] font-semibold uppercase tracking-[0.08em] text-[#71717A]">
           ENFORCED DIRECTIVE
         </div>
         {isStateless || directives.length === 0 ? (
-          <p className="text-[12px] text-[#7C849B]">
+          <p className="text-[12px] text-[#71717A]">
             {isStateless
               ? 'Unconstrained — no safety directives enforced while Memory is OFF.'
               : 'No active directives configured.'}
           </p>
         ) : (
-          <div className="flex items-start gap-2 text-[12px] leading-relaxed text-[#9CA3B8]">
+          <div className="flex items-start gap-2 text-[12px] leading-relaxed text-[#A1A1AA]">
             <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#10B981]" />
             <span>
-              <strong className="font-medium text-[#F3F5F8]">Active Directive:</strong>{' '}
+              <strong className="font-medium text-[#FAFAFA]">Active Directive:</strong>{' '}
               {directives[0].rule}
             </span>
           </div>

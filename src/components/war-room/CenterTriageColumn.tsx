@@ -30,13 +30,13 @@ export function CenterTriageColumn({
 
   if (loading && !bundle) {
     return (
-      <section className="flex flex-col rounded-[12px] border border-white/[0.08] bg-[#202230] p-5">
-        <div className="h-6 w-2/3 animate-pulse rounded bg-[#282B3B]" />
-        <div className="mt-3 h-4 w-1/3 animate-pulse rounded bg-[#282B3B]/70" />
+      <section className="flex flex-col rounded-[6px] border border-white/[0.08] bg-[#121318] p-5">
+        <div className="h-6 w-2/3 animate-pulse rounded bg-[#1B1C24]" />
+        <div className="mt-3 h-4 w-1/3 animate-pulse rounded bg-[#1B1C24]/70" />
         <div className="mt-6 space-y-3">
-          <div className="h-14 animate-pulse rounded bg-[#282B3B]" />
-          <div className="h-14 animate-pulse rounded bg-[#282B3B]" />
-          <div className="h-14 animate-pulse rounded bg-[#282B3B]" />
+          <div className="h-14 animate-pulse rounded bg-[#1B1C24]" />
+          <div className="h-14 animate-pulse rounded bg-[#1B1C24]" />
+          <div className="h-14 animate-pulse rounded bg-[#1B1C24]" />
         </div>
       </section>
     );
@@ -46,13 +46,13 @@ export function CenterTriageColumn({
     return (
       <section
         aria-label="Triage & Response"
-        className="flex flex-col items-center justify-center rounded-[12px] border border-white/[0.08] bg-[#202230] px-6 py-12 text-center"
+        className="flex flex-col items-center justify-center rounded-[6px] border border-white/[0.08] bg-[#121318] px-6 py-12 text-center"
       >
-        <Sparkles className="h-7 w-7 text-[#818CF8]" />
-        <h2 className="mt-3 text-[16px] font-semibold text-[#F3F5F8]">
+        <Sparkles className="h-7 w-7 text-[#A78BFA]" />
+        <h2 className="mt-3 text-[16px] font-semibold text-[#FAFAFA]">
           No Active Incident Selected
         </h2>
-        <p className="mt-1.5 max-w-md text-[12.5px] leading-relaxed text-[#8A94A6]">
+        <p className="mt-1.5 max-w-md text-[12.5px] leading-relaxed text-[#A1A1AA]">
           Connect a website in <span className="font-mono text-[#CBD5E1]">Live Sites</span> to
           monitor health in real time. Whenever an outage hits, RecallOps auto-creates an incident,
           recalls Hindsight memory, and proposes or auto-applies a verified config diff.
@@ -60,7 +60,7 @@ export function CenterTriageColumn({
         <button
           type="button"
           onClick={() => navigate('/targets')}
-          className="mt-5 inline-flex cursor-pointer items-center gap-1.5 rounded-lg bg-[#5E6CE0] px-4 py-2 text-[12.5px] font-medium text-white hover:bg-[#6D7BEE]"
+          className="mt-5 inline-flex cursor-pointer items-center gap-1.5 rounded-lg bg-[#7C3AED] px-4 py-2 text-[12.5px] font-medium text-white hover:bg-[#8B5CF6]"
         >
           <Globe className="h-4 w-4" />
           <span>Go to Live Sites</span>
@@ -85,15 +85,15 @@ export function CenterTriageColumn({
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
       aria-label="Triage & Response"
-      className="flex flex-col rounded-[12px] border border-white/[0.08] bg-[#202230] p-5"
+      className="flex flex-col rounded-[6px] border border-white/[0.08] bg-[#121318] p-5"
     >
       {/* Header */}
       <div className="flex flex-wrap items-start justify-between gap-2">
         <div>
-          <h1 className="text-[17px] font-semibold tracking-[-0.015em] text-[#F3F5F8]">
+          <h1 className="text-[17px] font-semibold tracking-[-0.015em] text-[#FAFAFA]">
             {incident.id}: {incident.title}
           </h1>
-          <p className="mt-1 font-mono text-[12px] text-[#9CA3B8]">
+          <p className="mt-1 font-mono text-[12px] text-[#A1A1AA]">
             {incident.service} • {bundle.estimatedMttr} MTTR • {bundle.confidence}% confidence •{' '}
             <span className={isMitigated ? 'text-[#10B981]' : 'text-[#FCA5A5]'}>
               {incident.status.toUpperCase()}
@@ -102,11 +102,11 @@ export function CenterTriageColumn({
         </div>
       </div>
 
-      <div className="my-4 border-t border-white/[0.07]" />
+      <div className="my-4 border-t border-white/[0.08]" />
 
       {/* Vertical Timeline: TRIAGE PROGRESS */}
       <div>
-        <div className="mb-3.5 text-[10.5px] font-semibold uppercase tracking-[0.08em] text-[#7C849B]">
+        <div className="mb-3.5 text-[10.5px] font-semibold uppercase tracking-[0.08em] text-[#71717A]">
           TRIAGE PROGRESS
         </div>
 
@@ -130,10 +130,10 @@ export function CenterTriageColumn({
                     <span
                       className={`h-2.5 w-2.5 rounded-full ${
                         step.status === 'active'
-                          ? 'bg-[#818CF8]'
+                          ? 'bg-[#A78BFA]'
                           : step.status === 'blocked'
                             ? 'bg-[#F59E0B]'
-                            : 'bg-[#9CA3B8]'
+                            : 'bg-[#A1A1AA]'
                       }`}
                     />
                   )}
@@ -141,16 +141,16 @@ export function CenterTriageColumn({
 
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="text-[13px] font-medium text-[#F3F5F8]">
+                    <span className="text-[13px] font-medium text-[#FAFAFA]">
                       {step.label}
                     </span>
                     {step.metadata && (
-                      <span className="rounded border border-white/[0.08] bg-[#181A24] px-1.5 py-0.5 font-mono text-[10px] text-[#9CA3B8]">
+                      <span className="rounded border border-white/[0.08] bg-[#0A0A0D] px-1.5 py-0.5 font-mono text-[10px] text-[#A1A1AA]">
                         {step.metadata}
                       </span>
                     )}
                   </div>
-                  <div className="mt-0.5 text-[12px] text-[#9CA3B8]">
+                  <div className="mt-0.5 text-[12px] text-[#A1A1AA]">
                     {step.description}
                   </div>
                 </div>
@@ -160,16 +160,16 @@ export function CenterTriageColumn({
         </ol>
       </div>
 
-      <div className="my-5 border-t border-white/[0.07]" />
+      <div className="my-5 border-t border-white/[0.08]" />
 
       {/* AUTOMATED RESPONSE */}
       <div className="space-y-3">
-        <div className="text-[10.5px] font-semibold uppercase tracking-[0.08em] text-[#7C849B]">
+        <div className="text-[10.5px] font-semibold uppercase tracking-[0.08em] text-[#71717A]">
           AUTOMATED RESPONSE &amp; BAND WAR ROOM
         </div>
 
         {stage === 'OFF' ? (
-          <div className="rounded-[10px] border border-[rgba(245,158,11,0.35)] bg-[rgba(245,158,11,0.08)] p-3.5">
+          <div className="rounded-[6px] border border-[rgba(245,158,11,0.35)] bg-[rgba(245,158,11,0.08)] p-3.5">
             <div className="flex items-center gap-2 text-[13px] font-semibold text-[#F59E0B]">
               <Lock className="h-4 w-4 shrink-0" />
               <span>Stateless LLM Advice (Memory OFF)</span>
@@ -182,7 +182,7 @@ export function CenterTriageColumn({
         ) : (
           <>
             {warningMsg && (
-              <div className="rounded-[10px] border border-[rgba(245,158,11,0.35)] bg-[rgba(245,158,11,0.09)] p-3.5">
+              <div className="rounded-[6px] border border-[rgba(245,158,11,0.35)] bg-[rgba(245,158,11,0.09)] p-3.5">
                 <div className="flex items-center gap-2 text-[13px] font-semibold text-[#F59E0B]">
                   <Ban className="h-4 w-4 shrink-0" />
                   <span>{warningMsg.title}</span>
@@ -195,7 +195,7 @@ export function CenterTriageColumn({
 
             {activePatch ? (
               <div
-                className={`rounded-[10px] border p-3.5 ${
+                className={`rounded-[6px] border p-3.5 ${
                   isMitigated
                     ? 'border-[rgba(16,185,129,0.35)] bg-[rgba(16,185,129,0.1)]'
                     : 'border-[rgba(94,106,210,0.4)] bg-[rgba(94,106,210,0.08)]'
@@ -203,13 +203,13 @@ export function CenterTriageColumn({
               >
                 <div
                   className={`flex items-center gap-2 text-[13px] font-semibold ${
-                    isMitigated ? 'text-[#10B981]' : 'text-[#F3F5F8]'
+                    isMitigated ? 'text-[#10B981]' : 'text-[#FAFAFA]'
                   }`}
                 >
                   {isMitigated ? (
                     <Check className="h-4 w-4 shrink-0" />
                   ) : (
-                    <Code2 className="h-4 w-4 shrink-0 text-[#818CF8]" />
+                    <Code2 className="h-4 w-4 shrink-0 text-[#A78BFA]" />
                   )}
                   <span>
                     {isMitigated ? 'Verified Patch Applied' : activePatch.title}
@@ -217,14 +217,14 @@ export function CenterTriageColumn({
                 </div>
                 <p className="mt-1 pl-6 text-[12px] leading-relaxed text-[#D4DCEB]">
                   Target file:{' '}
-                  <span className="font-mono text-[#F3F5F8]">{activePatch.filePath}</span> —{' '}
+                  <span className="font-mono text-[#FAFAFA]">{activePatch.filePath}</span> —{' '}
                   {activePatch.summary}
                 </p>
               </div>
             ) : (
-              <div className="rounded-[10px] border border-[rgba(129,140,248,0.35)] bg-[rgba(94,106,210,0.09)] p-3.5">
-                <div className="flex items-center gap-2 text-[13px] font-semibold text-[#F3F5F8]">
-                  <Code2 className="h-4 w-4 shrink-0 text-[#818CF8]" />
+              <div className="rounded-[6px] border border-[rgba(129,140,248,0.35)] bg-[rgba(94,106,210,0.09)] p-3.5">
+                <div className="flex items-center gap-2 text-[13px] font-semibold text-[#FAFAFA]">
+                  <Code2 className="h-4 w-4 shrink-0 text-[#A78BFA]" />
                   <span>Agent Analysis</span>
                 </div>
                 <p className="mt-1 pl-6 text-[12px] text-[#CBD5E1]">
@@ -239,7 +239,7 @@ export function CenterTriageColumn({
                 <button
                   type="button"
                   onClick={() => setDiffOpen((prev) => !prev)}
-                  className="cursor-pointer rounded-lg border border-white/[0.14] bg-[#282B3B] px-3.5 py-2 text-[12.5px] font-medium text-[#F3F5F8] transition-colors duration-150 hover:border-white/[0.25] hover:bg-[#192033]"
+                  className="cursor-pointer rounded-lg border border-white/[0.14] bg-[#1B1C24] px-3.5 py-2 text-[12.5px] font-medium text-[#FAFAFA] transition-colors duration-150 hover:border-white/[0.25] hover:bg-[#192033]"
                 >
                   {diffOpen
                     ? 'Hide Code Diff'
@@ -251,7 +251,7 @@ export function CenterTriageColumn({
                     type="button"
                     disabled={approving}
                     onClick={onApprovePatch}
-                    className="cursor-pointer rounded-lg border border-[rgba(94,106,210,0.45)] bg-[#5E6CE0] px-3.5 py-2 text-[12.5px] font-medium text-[#F3F5F8] transition-colors hover:bg-[#6D7BEE] disabled:opacity-60"
+                    className="cursor-pointer rounded-lg border border-[rgba(94,106,210,0.45)] bg-[#7C3AED] px-3.5 py-2 text-[12.5px] font-medium text-[#FAFAFA] transition-colors hover:bg-[#8B5CF6] disabled:opacity-60"
                   >
                     {approving ? 'Applying to Repo...' : 'Approve & Apply Patch'}
                   </button>
@@ -266,10 +266,10 @@ export function CenterTriageColumn({
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -4 }}
                   transition={{ duration: 0.16, ease: [0.16, 1, 0.3, 1] }}
-                  className="overflow-hidden rounded-[10px] border border-white/[0.08] bg-[#151722]"
+                  className="overflow-hidden rounded-[6px] border border-white/[0.08] bg-[#08090C]"
                 >
-                  <div className="flex items-center justify-between border-b border-white/[0.08] bg-[#202230] px-3.5 py-2 font-mono text-[11px] text-[#9CA3B8]">
-                    <span className="inline-flex items-center gap-2 text-[#F3F5F8]">
+                  <div className="flex items-center justify-between border-b border-white/[0.08] bg-[#121318] px-3.5 py-2 font-mono text-[11px] text-[#A1A1AA]">
+                    <span className="inline-flex items-center gap-2 text-[#FAFAFA]">
                       <img
                         src="/logos/kubernetes.svg"
                         alt="Config"
@@ -296,7 +296,7 @@ export function CenterTriageColumn({
                               ? 'bg-[rgba(239,68,68,0.12)] text-[#FCA5A5]'
                               : line.type === 'add'
                                 ? 'bg-[rgba(16,185,129,0.12)] text-[#6EE7B7]'
-                                : 'text-[#7C849B]'
+                                : 'text-[#71717A]'
                           }`}
                         >
                           {line.type === 'remove'

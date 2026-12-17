@@ -131,10 +131,10 @@ export function CommandPalette() {
             role="dialog"
             aria-modal="true"
             aria-label="Command Palette"
-            className="w-full max-w-lg overflow-hidden rounded-xl border border-[rgba(255,255,255,0.12)] bg-[#202230] shadow-2xl"
+            className="w-full max-w-lg overflow-hidden rounded-xl border border-[rgba(255,255,255,0.12)] bg-[#121318] shadow-2xl"
           >
             <div className="flex items-center gap-2.5 border-b border-[rgba(255,255,255,0.065)] px-3.5 py-2.5">
-              <Search className="h-4 w-4 text-[#9CA3B8]" />
+              <Search className="h-4 w-4 text-[#A1A1AA]" />
               <input
                 autoFocus
                 type="text"
@@ -144,16 +144,16 @@ export function CommandPalette() {
                   setSelectedIndex(0);
                 }}
                 placeholder="Jump to War Room, Live Sites, Live Logs, Memory Bank..."
-                className="flex-1 bg-transparent text-[13px] text-[#F3F5F8] placeholder-[#9CA3B8] focus:outline-none"
+                className="flex-1 bg-transparent text-[13px] text-[#FAFAFA] placeholder-[#A1A1AA] focus:outline-none"
               />
-              <kbd className="rounded border border-[rgba(255,255,255,0.08)] bg-[#181A24] px-1.5 py-0.5 font-mono text-[10px] text-[#9CA3B8]">
+              <kbd className="rounded border border-[rgba(255,255,255,0.08)] bg-[#0A0A0D] px-1.5 py-0.5 font-mono text-[10px] text-[#A1A1AA]">
                 ESC
               </kbd>
             </div>
 
             <div className="max-h-80 overflow-y-auto p-1.5">
               {filtered.length === 0 ? (
-                <div className="px-3 py-6 text-center text-[12.5px] text-[#9CA3B8]">
+                <div className="px-3 py-6 text-center text-[12.5px] text-[#A1A1AA]">
                   No matching commands for &ldquo;{query}&rdquo;.
                 </div>
               ) : (
@@ -178,8 +178,8 @@ export function CommandPalette() {
                       }}
                       className={`flex w-full cursor-pointer items-center justify-between rounded-md px-3 py-2 text-left text-[12.5px] transition-colors duration-100 ${
                         selected
-                          ? 'bg-[#282B3B] text-[#F3F5F8]'
-                          : 'text-[#E2E6EE] hover:bg-[#282B3B]'
+                          ? 'bg-[#1B1C24] text-[#FAFAFA]'
+                          : 'text-[#E2E6EE] hover:bg-[#1B1C24]'
                       }`}
                     >
                       <span className="flex min-w-0 items-center gap-2.5">
@@ -188,17 +188,17 @@ export function CommandPalette() {
                             item.group === 'Actions'
                               ? 'text-[#EF4444]'
                               : item.group === 'Navigation'
-                                ? 'text-[#818CF8]'
+                                ? 'text-[#A78BFA]'
                                 : 'text-[#10B981]'
                           }`}
                         />
                         <span className="truncate">{item.label}</span>
                       </span>
                       <span className="ml-3 flex shrink-0 items-center gap-2">
-                        <span className="rounded border border-[rgba(255,255,255,0.065)] bg-[#181A24] px-1.5 py-0.5 font-mono text-[10px] text-[#9CA3B8]">
+                        <span className="rounded border border-[rgba(255,255,255,0.065)] bg-[#0A0A0D] px-1.5 py-0.5 font-mono text-[10px] text-[#A1A1AA]">
                           {item.hint}
                         </span>
-                        <ArrowRight className="h-3 w-3 text-[#9CA3B8]" />
+                        <ArrowRight className="h-3 w-3 text-[#A1A1AA]" />
                       </span>
                     </button>
                   );
@@ -206,12 +206,12 @@ export function CommandPalette() {
               )}
             </div>
 
-            <div className="flex items-center justify-between border-t border-[rgba(255,255,255,0.065)] bg-[#181A24] px-3.5 py-2 text-[11px] text-[#9CA3B8]">
+            <div className="flex items-center justify-between border-t border-[rgba(255,255,255,0.065)] bg-[#0A0A0D] px-3.5 py-2 text-[11px] text-[#A1A1AA]">
               <span className="flex items-center gap-1.5">
                 <Command className="h-3 w-3" />
                 <span>↑↓ Navigate · ↵ Run · Esc Close</span>
               </span>
-              <span className="font-mono text-[#9CA3B8]">infra-prod</span>
+              <span className="font-mono text-[#A1A1AA]">infra-prod</span>
             </div>
           </motion.div>
         </motion.div>

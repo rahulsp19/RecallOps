@@ -41,14 +41,14 @@ export function TopControlBar() {
   const isHealthy = serviceHealth === 'Healthy';
 
   return (
-    <header className="flex h-[50px] shrink-0 items-center justify-between gap-2.5 border-b border-white/[0.065] bg-[#181A24] px-4">
+    <header className="flex h-[50px] shrink-0 items-center justify-between gap-2.5 border-b border-white/[0.08] bg-[#0A0A0D] px-4">
       {/* Left: Simple Page Title + Status */}
       <div className="flex min-w-0 flex-1 items-center gap-1.5 text-[13px]">
-        <span className="truncate font-semibold text-[#F3F5F8]">
+        <span className="truncate font-semibold text-[#FAFAFA]">
           {activeSection.label}
         </span>
-        <ChevronRight className="h-3.5 w-3.5 shrink-0 text-[#7C849B]" />
-        <span className="truncate text-[12.5px] text-[#9CA3B8]">
+        <ChevronRight className="h-3.5 w-3.5 shrink-0 text-[#71717A]" />
+        <span className="truncate text-[12.5px] text-[#A1A1AA]">
           {activeSection.subtitle}
         </span>
         <span
@@ -70,7 +70,7 @@ export function TopControlBar() {
       <div className="flex shrink-0 items-center gap-2">
         <div className="relative flex w-[200px] items-center sm:w-[240px]">
           <Search
-            className="pointer-events-none absolute left-2.5 h-3.5 w-3.5 text-[#7C849B]"
+            className="pointer-events-none absolute left-2.5 h-3.5 w-3.5 text-[#71717A]"
             strokeWidth={1.75}
           />
           <input
@@ -80,13 +80,13 @@ export function TopControlBar() {
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search logs, incidents..."
             aria-label="Search logs, incidents, or memories"
-            className="h-7 w-full rounded-[6px] border border-white/[0.08] bg-[#202230] pr-8 pl-8 text-[12px] text-[#F3F5F8] placeholder-[#7C849B] transition-colors hover:border-white/[0.15] focus:border-[rgba(94,108,224,0.55)] focus:outline-none"
+            className="h-7 w-full rounded-[6px] border border-white/[0.08] bg-[#121318] pr-8 pl-8 text-[12px] text-[#FAFAFA] placeholder-[#71717A] transition-colors hover:border-white/[0.15] focus:border-[rgba(139,92,246,0.55)] focus:outline-none"
           />
           <button
             type="button"
             onClick={() => setCommandPaletteOpen(true)}
             title="Command Palette (⌘K)"
-            className="absolute right-1 cursor-pointer rounded border border-white/[0.08] bg-[#181A24] px-1 py-0.5 font-mono text-[9.5px] leading-none text-[#9CA3B8] hover:text-[#F3F5F8]"
+            className="absolute right-1 cursor-pointer rounded border border-white/[0.08] bg-[#0A0A0D] px-1 py-0.5 font-mono text-[9.5px] leading-none text-[#A1A1AA] hover:text-[#FAFAFA]"
           >
             ⌘K
           </button>

@@ -92,7 +92,7 @@ export function Integrations() {
     <div className="mx-auto max-w-[1060px] space-y-6 pt-2">
       {/* Page 9 Title + Clean Underline Tabs */}
       <div>
-        <h1 className="text-[22px] font-semibold tracking-[-0.02em] text-[#F3F5F8]">
+        <h1 className="text-[22px] font-semibold tracking-[-0.02em] text-[#FAFAFA]">
           Integrations
         </h1>
 
@@ -102,8 +102,8 @@ export function Integrations() {
             onClick={() => setActiveTab('mcp')}
             className={`relative cursor-pointer pb-2.5 text-[12.5px] font-medium transition-colors ${
               activeTab === 'mcp'
-                ? 'text-[#F3F5F8]'
-                : 'text-[#9CA3B8] hover:text-[#F3F5F8]'
+                ? 'text-[#FAFAFA]'
+                : 'text-[#A1A1AA] hover:text-[#FAFAFA]'
             }`}
           >
             MCP
@@ -111,7 +111,7 @@ export function Integrations() {
               <motion.span
                 layoutId="integrations-tab-underline"
                 transition={{ duration: 0.16, ease: [0.2, 0, 0, 1] }}
-                className="absolute right-0 bottom-0 left-0 h-[2px] rounded-t bg-[#5E6CE0]"
+                className="absolute right-0 bottom-0 left-0 h-[2px] rounded-t bg-[#7C3AED]"
               />
             )}
           </button>
@@ -121,8 +121,8 @@ export function Integrations() {
             onClick={() => setActiveTab('sql')}
             className={`relative cursor-pointer pb-2.5 text-[12.5px] font-medium transition-colors ${
               activeTab === 'sql'
-                ? 'text-[#F3F5F8]'
-                : 'text-[#9CA3B8] hover:text-[#F3F5F8]'
+                ? 'text-[#FAFAFA]'
+                : 'text-[#A1A1AA] hover:text-[#FAFAFA]'
             }`}
           >
             Webhook &amp; Bank API
@@ -130,7 +130,7 @@ export function Integrations() {
               <motion.span
                 layoutId="integrations-tab-underline"
                 transition={{ duration: 0.16, ease: [0.2, 0, 0, 1] }}
-                className="absolute right-0 bottom-0 left-0 h-[2px] rounded-t bg-[#5E6CE0]"
+                className="absolute right-0 bottom-0 left-0 h-[2px] rounded-t bg-[#7C3AED]"
               />
             )}
           </button>
@@ -140,11 +140,11 @@ export function Integrations() {
       {activeTab === 'mcp' ? (
         <>
           {/* Page 9 Hero Card: Dark Preview Thumbnail Left + Description Right */}
-          <div className="flex flex-col items-center gap-7 rounded-[10px] border border-white/[0.08] bg-[#202230] p-6 md:flex-row">
+          <div className="flex flex-col items-center gap-7 rounded-[6px] border border-white/[0.08] bg-[#121318] p-6 md:flex-row">
             {/* Left Mini Mockup Preview matching Page 9 */}
-            <div className="relative flex h-[176px] w-full shrink-0 flex-col justify-between overflow-hidden rounded-[8px] border border-white/[0.07] bg-[#151722] p-4 md:w-[320px]">
+            <div className="relative flex h-[176px] w-full shrink-0 flex-col justify-between overflow-hidden rounded-[4px] border border-white/[0.08] bg-[#08090C] p-4 md:w-[320px]">
               <div className="flex items-center justify-between">
-                <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-[#F3F5F8]">
+                <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-[#FAFAFA]">
                   <img
                     src="/logos/recallops.svg"
                     alt="RecallOps"
@@ -152,7 +152,7 @@ export function Integrations() {
                   />
                   RecallOps MCP
                 </span>
-                <span className="inline-flex items-center gap-1 font-mono text-[9.5px] text-[#9CA3B8]">
+                <span className="inline-flex items-center gap-1 font-mono text-[9.5px] text-[#A1A1AA]">
                   <img
                     src="/logos/hindsight.ico"
                     alt="Hindsight"
@@ -163,21 +163,21 @@ export function Integrations() {
               </div>
 
               <div className="my-2 space-y-1.5">
-                <div className="text-[14px] font-semibold leading-snug text-[#F3F5F8]">
+                <div className="text-[14px] font-semibold leading-snug text-[#FAFAFA]">
                   Runbook immunity,
                   <br />
-                  <span className="text-[#9CA3B8]">one prompt away</span>
+                  <span className="text-[#A1A1AA]">one prompt away</span>
                 </div>
               </div>
 
               <div className="flex items-center justify-between">
-                <span className="font-mono text-[10px] text-[#818CF8]">
+                <span className="font-mono text-[10px] text-[#A78BFA]">
                   localhost:8888/mcp/infra-prod/
                 </span>
                 <button
                   type="button"
                   onClick={() => navigate('/war-room')}
-                  className="inline-flex cursor-pointer items-center gap-1 rounded-full border border-white/[0.15] bg-[#282B3B] px-2.5 py-1 text-[10.5px] font-medium text-[#F3F5F8] transition-colors hover:bg-[#33374B]"
+                  className="inline-flex cursor-pointer items-center gap-1 rounded-full border border-white/[0.15] bg-[#1B1C24] px-2.5 py-1 text-[10.5px] font-medium text-[#FAFAFA] transition-colors hover:bg-[#33374B]"
                 >
                   <Play className="h-2.5 w-2.5 fill-current" />
                   <span>Open War Room</span>
@@ -187,10 +187,10 @@ export function Integrations() {
 
             {/* Right Description & CTA matching Page 9 */}
             <div className="min-w-0 flex-1 space-y-3">
-              <h2 className="text-[15px] font-semibold text-[#F3F5F8]">
+              <h2 className="text-[15px] font-semibold text-[#FAFAFA]">
                 RecallOps MCP + Band AI Desktop
               </h2>
-              <p className="text-[13px] leading-relaxed text-[#9CA3B8]">
+              <p className="text-[13px] leading-relaxed text-[#A1A1AA]">
                 Connect Claude Code, OpenCode, or Band Desktop to Hindsight memory in one command. Query incidents, identify root cause, and enforce runbook immunity using natural language.
               </p>
               <div className="pt-1">
@@ -199,7 +199,7 @@ export function Integrations() {
                   onClick={() =>
                     handleCopy('hero-endpoint', 'http://localhost:8888/mcp/infra-prod/')
                   }
-                  className="inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-[6px] border border-white/[0.09] bg-[#282B3B] px-3 text-[12px] font-medium text-[#F3F5F8] transition-colors hover:bg-[#32364A]"
+                  className="inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-[6px] border border-white/[0.09] bg-[#1B1C24] px-3 text-[12px] font-medium text-[#FAFAFA] transition-colors hover:bg-[#32364A]"
                 >
                   {copiedId === 'hero-endpoint' ? (
                     <>
@@ -208,7 +208,7 @@ export function Integrations() {
                     </>
                   ) : (
                     <>
-                      <ExternalLink className="h-3.5 w-3.5 text-[#9CA3B8]" />
+                      <ExternalLink className="h-3.5 w-3.5 text-[#A1A1AA]" />
                       <span>Copy MCP endpoint</span>
                     </>
                   )}
@@ -219,9 +219,9 @@ export function Integrations() {
 
           {/* Page 9 2x2 Grid of MCP Integration Cards */}
           {visibleCards.length === 0 ? (
-            <div className="rounded-[10px] border border-dashed border-white/[0.1] bg-[#202230] p-8 text-center">
-              <Bot className="mx-auto h-6 w-6 text-[#9CA3B8]" />
-              <div className="mt-2 text-[13px] font-medium text-[#F3F5F8]">
+            <div className="rounded-[6px] border border-dashed border-white/[0.1] bg-[#121318] p-8 text-center">
+              <Bot className="mx-auto h-6 w-6 text-[#A1A1AA]" />
+              <div className="mt-2 text-[13px] font-medium text-[#FAFAFA]">
                 No integrations match &ldquo;{searchQuery.trim()}&rdquo;
               </div>
             </div>
@@ -241,16 +241,16 @@ export function Integrations() {
                       delay: idx * 0.03,
                       ease: [0.16, 1, 0.3, 1],
                     }}
-                    className={`flex flex-col justify-between overflow-hidden rounded-[10px] border bg-[#202230] transition-colors duration-150 ${
+                    className={`flex flex-col justify-between overflow-hidden rounded-[6px] border bg-[#121318] transition-colors duration-150 ${
                       isHighlighted
-                        ? 'border-[rgba(94,108,224,0.5)]'
+                        ? 'border-[rgba(139,92,246,0.5)]'
                         : 'border-white/[0.08] hover:border-white/[0.13]'
                     }`}
                   >
                     {/* Card Upper Body matching Page 9 */}
                     <div className="flex items-start justify-between gap-3 p-4">
                       <div className="flex min-w-0 items-center gap-3">
-                        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[8px] border border-white/[0.08] bg-[#181A24] p-1.5">
+                        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[4px] border border-white/[0.08] bg-[#0A0A0D] p-1.5">
                           <img
                             src={card.logoSrc}
                             alt={card.logoAlt}
@@ -258,10 +258,10 @@ export function Integrations() {
                           />
                         </div>
                         <div className="min-w-0">
-                          <h3 className="text-[13.5px] font-semibold text-[#F3F5F8]">
+                          <h3 className="text-[13.5px] font-semibold text-[#FAFAFA]">
                             {card.name}
                           </h3>
-                          <p className="truncate text-[12px] text-[#9CA3B8]">
+                          <p className="truncate text-[12px] text-[#A1A1AA]">
                             {card.subtitle}
                           </p>
                         </div>
@@ -273,7 +273,7 @@ export function Integrations() {
                         className={`inline-flex h-8 shrink-0 cursor-pointer items-center gap-1.5 rounded-[6px] border px-3 text-[12px] font-medium transition-colors duration-150 ${
                           isCopied
                             ? 'border-[#10B981]/40 bg-[#10B981]/15 text-[#10B981]'
-                            : 'border-white/[0.08] bg-[#282B3B] text-[#E5E7EB] hover:bg-[#32364A]'
+                            : 'border-white/[0.08] bg-[#1B1C24] text-[#E5E7EB] hover:bg-[#32364A]'
                         }`}
                       >
                         {isCopied ? (
@@ -283,7 +283,7 @@ export function Integrations() {
                           </>
                         ) : (
                           <>
-                            <Copy className="h-3.5 w-3.5 text-[#9CA3B8]" />
+                            <Copy className="h-3.5 w-3.5 text-[#A1A1AA]" />
                             <span>Copy command</span>
                           </>
                         )}
@@ -291,7 +291,7 @@ export function Integrations() {
                     </div>
 
                     {/* Full-bleed dark code footer matching Page 9 */}
-                    <div className="overflow-x-auto border-t border-white/[0.055] bg-[#151722] px-4 py-3 font-mono text-[11.5px] leading-relaxed text-[#C8CFDF]">
+                    <div className="overflow-x-auto border-t border-white/[0.055] bg-[#08090C] px-4 py-3 font-mono text-[11.5px] leading-relaxed text-[#C8CFDF]">
                       <div className="whitespace-nowrap">{card.command}</div>
                     </div>
                   </motion.div>
@@ -301,13 +301,13 @@ export function Integrations() {
           )}
         </>
       ) : (
-        <div className="overflow-hidden rounded-[10px] border border-white/[0.08] bg-[#202230]">
+        <div className="overflow-hidden rounded-[6px] border border-white/[0.08] bg-[#121318]">
           <div className="flex items-center justify-between p-4">
             <div>
-              <h3 className="text-[13.5px] font-semibold text-[#F3F5F8]">
+              <h3 className="text-[13.5px] font-semibold text-[#FAFAFA]">
                 Kubernetes Alertmanager Webhook &amp; Bank REST Endpoint
               </h3>
-              <p className="text-[12px] text-[#9CA3B8]">
+              <p className="text-[12px] text-[#A1A1AA]">
                 Forward SEV-1 webhooks into RecallOps Triage Agent (`sre_checkout_api`).
               </p>
             </div>
@@ -319,7 +319,7 @@ export function Integrations() {
                   'curl -X POST http://localhost:8000/api/webhook/alert -H "Content-Type: application/json" -d \'{"service":"checkout-api","severity":"SEV-1"}\'',
                 )
               }
-              className="inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-[6px] border border-white/[0.08] bg-[#282B3B] px-3 text-[12px] font-medium text-[#E5E7EB] hover:bg-[#32364A]"
+              className="inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-[6px] border border-white/[0.08] bg-[#1B1C24] px-3 text-[12px] font-medium text-[#E5E7EB] hover:bg-[#32364A]"
             >
               {copiedId === 'webhook-curl' ? (
                 <>
@@ -328,13 +328,13 @@ export function Integrations() {
                 </>
               ) : (
                 <>
-                  <Copy className="h-3.5 w-3.5 text-[#9CA3B8]" />
+                  <Copy className="h-3.5 w-3.5 text-[#A1A1AA]" />
                   <span>Copy command</span>
                 </>
               )}
             </button>
           </div>
-          <div className="overflow-x-auto border-t border-white/[0.055] bg-[#151722] px-4 py-3 font-mono text-[11.5px] text-[#C8CFDF]">
+          <div className="overflow-x-auto border-t border-white/[0.055] bg-[#08090C] px-4 py-3 font-mono text-[11.5px] text-[#C8CFDF]">
             curl -X POST http://localhost:8000/api/webhook/alert -H &quot;Content-Type: application/json&quot; -d &apos;&#123;&quot;service&quot;:&quot;checkout-api&quot;,&quot;severity&quot;:&quot;SEV-1&quot;&#125;&apos;
           </div>
         </div>

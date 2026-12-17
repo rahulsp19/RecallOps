@@ -84,12 +84,12 @@ export function Incidents() {
       {/* Better Stack Incidents Header */}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-[22px] font-semibold tracking-[-0.02em] text-[#F3F5F8]">
+          <h1 className="text-[22px] font-semibold tracking-[-0.02em] text-[#FAFAFA]">
             Incidents
           </h1>
-          <p className="mt-0.5 text-[12.5px] text-[#9CA3B8]">
+          <p className="mt-0.5 text-[12.5px] text-[#A1A1AA]">
             Full incident &amp; post-mortem ledger for{' '}
-            <span className="font-mono text-[#F3F5F8]">checkout-api</span>{' '}
+            <span className="font-mono text-[#FAFAFA]">checkout-api</span>{' '}
             (LogHub + Kubernetes Failure Stories dataset).
           </p>
         </div>
@@ -100,7 +100,7 @@ export function Incidents() {
             simulateSev1();
             navigate('/war-room');
           }}
-          className="inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-[6px] bg-[#5E6CE0] px-3 text-[12px] font-medium text-[#F3F5F8] transition-colors hover:bg-[#6D7BEE]"
+          className="inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-[6px] bg-[#7C3AED] px-3 text-[12px] font-medium text-[#FAFAFA] transition-colors hover:bg-[#8B5CF6]"
         >
           <Zap className="h-3.5 w-3.5" />
           <span>Trigger SEV-1 Alert</span>
@@ -108,7 +108,7 @@ export function Incidents() {
       </div>
 
       {/* Better Stack Filter Tabs */}
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/[0.065]">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/[0.08]">
         <div className="flex items-center gap-6">
           {(
             [
@@ -126,30 +126,30 @@ export function Incidents() {
                 onClick={() => setFilter(t.id)}
                 className={`relative cursor-pointer pb-2.5 text-[12.5px] font-medium transition-colors ${
                   active
-                    ? 'text-[#F3F5F8]'
-                    : 'text-[#7C849B] hover:text-[#F3F5F8]'
+                    ? 'text-[#FAFAFA]'
+                    : 'text-[#71717A] hover:text-[#FAFAFA]'
                 }`}
               >
                 {t.label}
                 {active && (
-                  <span className="absolute right-0 bottom-0 left-0 h-[2px] rounded-t bg-[#5E6CE0]" />
+                  <span className="absolute right-0 bottom-0 left-0 h-[2px] rounded-t bg-[#7C3AED]" />
                 )}
               </button>
             );
           })}
         </div>
 
-        <span className="pb-2 font-mono text-[11px] text-[#7C849B]">
+        <span className="pb-2 font-mono text-[11px] text-[#71717A]">
           {filtered.length} incidents shown
         </span>
       </div>
 
       {/* Better Stack Incidents Table Card */}
-      <div className="overflow-hidden rounded-[10px] border border-white/[0.065] bg-[#202230]">
+      <div className="overflow-hidden rounded-[6px] border border-white/[0.08] bg-[#121318]">
         <div className="overflow-x-auto">
           <table className="w-full border-collapse text-left">
             <thead>
-              <tr className="border-b border-white/[0.065] bg-[#1B1D29] text-[11px] font-medium text-[#7C849B]">
+              <tr className="border-b border-white/[0.08] bg-[#1B1D29] text-[11px] font-medium text-[#71717A]">
                 <th className="w-8 py-2.5 pl-3" aria-label="Expand" />
                 <th className="w-[100px] px-3 py-2.5">Incident</th>
                 <th className="px-3 py-2.5">Summary &amp; Signature</th>
@@ -162,13 +162,13 @@ export function Incidents() {
             <tbody className="divide-y divide-white/[0.05] text-[12.5px]">
               {loading ? (
                 <tr>
-                  <td colSpan={7} className="px-4 py-8 text-center text-[#7C849B]">
+                  <td colSpan={7} className="px-4 py-8 text-center text-[#71717A]">
                     Loading checkout-api incidents...
                   </td>
                 </tr>
               ) : filtered.length === 0 ? (
                 <tr>
-                  <td colSpan={7} className="px-4 py-8 text-center text-[#7C849B]">
+                  <td colSpan={7} className="px-4 py-8 text-center text-[#71717A]">
                     No incidents match this filter.
                   </td>
                 </tr>
@@ -189,9 +189,9 @@ export function Incidents() {
                         }
                         className="cursor-pointer transition-colors hover:bg-[#252838]"
                       >
-                        <td className="py-3 pl-3 text-[#7C849B]">
+                        <td className="py-3 pl-3 text-[#71717A]">
                           {isOpen ? (
-                            <ChevronDown className="h-3.5 w-3.5 text-[#818CF8]" />
+                            <ChevronDown className="h-3.5 w-3.5 text-[#A78BFA]" />
                           ) : (
                             <ChevronRight className="h-3.5 w-3.5" />
                           )}
@@ -206,26 +206,26 @@ export function Incidents() {
                                   ? '#EF4444'
                                   : isImmune
                                     ? '#10B981'
-                                    : '#8A94A6',
+                                    : '#A1A1AA',
                               }}
                             />
-                            <span className="font-mono text-[12px] font-semibold text-[#F3F5F8]">
+                            <span className="font-mono text-[12px] font-semibold text-[#FAFAFA]">
                               {inc.id}
                             </span>
                           </div>
                         </td>
 
                         <td className="max-w-0 px-3 py-3">
-                          <div className="truncate font-medium text-[#F3F5F8]">
+                          <div className="truncate font-medium text-[#FAFAFA]">
                             {inc.title}
                           </div>
-                          <div className="mt-0.5 truncate font-mono text-[11px] text-[#7C849B]">
+                          <div className="mt-0.5 truncate font-mono text-[11px] text-[#71717A]">
                             {inc.errorSignature}
                           </div>
                         </td>
 
                         <td className="px-3 py-3 whitespace-nowrap">
-                          <span className="inline-flex items-center gap-1.5 font-mono text-[11.5px] text-[#9CA3B8]">
+                          <span className="inline-flex items-center gap-1.5 font-mono text-[11.5px] text-[#A1A1AA]">
                             <img
                               src="/logos/kubernetes.svg"
                               alt="Kubernetes"
@@ -247,7 +247,7 @@ export function Incidents() {
                                 Immune
                               </span>
                             ) : (
-                              <span className="rounded border border-white/[0.08] bg-[#181A24] px-2 py-0.5 font-mono text-[10px] text-[#9CA3B8]">
+                              <span className="rounded border border-white/[0.08] bg-[#0A0A0D] px-2 py-0.5 font-mono text-[10px] text-[#A1A1AA]">
                                 Resolved
                               </span>
                             )}
@@ -259,7 +259,7 @@ export function Incidents() {
                           </div>
                         </td>
 
-                        <td className="px-3 py-3 text-right font-mono text-[12px] text-[#F3F5F8]">
+                        <td className="px-3 py-3 text-right font-mono text-[12px] text-[#FAFAFA]">
                           {inc.mttrMinutes === 0 ? '42s' : `${inc.mttrMinutes}m`}
                         </td>
 
@@ -270,7 +270,7 @@ export function Incidents() {
                               e.stopPropagation();
                               navigate('/war-room');
                             }}
-                            className="inline-flex cursor-pointer items-center gap-1 rounded-[5px] border border-white/[0.08] bg-[#282B3B] px-2.5 py-1 text-[11px] font-medium text-[#E5E7EB] hover:bg-[#32364A]"
+                            className="inline-flex cursor-pointer items-center gap-1 rounded-[5px] border border-white/[0.08] bg-[#1B1C24] px-2.5 py-1 text-[11px] font-medium text-[#E5E7EB] hover:bg-[#32364A]"
                           >
                             <span>War Room</span>
                             <ArrowRight className="h-3 w-3" />
@@ -279,41 +279,41 @@ export function Incidents() {
                       </tr>
 
                       {isOpen && (
-                        <tr className="bg-[#151722]">
+                        <tr className="bg-[#08090C]">
                           <td colSpan={7} className="px-6 py-4">
                             <div className="grid gap-4 md:grid-cols-2">
                               <div className="space-y-1.5">
-                                <div className="font-mono text-[10.5px] uppercase tracking-[0.06em] text-[#7C849B]">
+                                <div className="font-mono text-[10.5px] uppercase tracking-[0.06em] text-[#71717A]">
                                   Root Cause &amp; Resolver
                                 </div>
                                 <p className="text-[12.5px] leading-relaxed text-[#E2E6EE]">
                                   {inc.rootCause}
                                 </p>
-                                <div className="font-mono text-[11px] text-[#9CA3B8]">
+                                <div className="font-mono text-[11px] text-[#A1A1AA]">
                                   Resolver: {inc.resolver} · Deploy:{' '}
                                   {inc.deployRef ?? inc.deploySha}
                                 </div>
                               </div>
 
                               <div className="space-y-2">
-                                <div className="font-mono text-[10.5px] uppercase tracking-[0.06em] text-[#7C849B]">
+                                <div className="font-mono text-[10.5px] uppercase tracking-[0.06em] text-[#71717A]">
                                   Attempted Fixes &amp; Hindsight Outcomes
                                 </div>
                                 {inc.attemptedFixes.length === 0 ? (
-                                  <div className="text-[12px] text-[#9CA3B8]">
+                                  <div className="text-[12px] text-[#A1A1AA]">
                                     Active incident — triage in #sev1-war-room.
                                   </div>
                                 ) : (
                                   inc.attemptedFixes.map((fix) => (
                                     <div
                                       key={fix.id}
-                                      className={`rounded-[8px] border p-2.5 text-[12px] ${
+                                      className={`rounded-[4px] border p-2.5 text-[12px] ${
                                         fix.outcome === 'FAILED'
                                           ? 'border-[#EF4444]/30 bg-[#EF4444]/[0.07]'
                                           : 'border-[#10B981]/30 bg-[#10B981]/[0.07]'
                                       }`}
                                     >
-                                      <div className="flex items-center gap-1.5 font-medium text-[#F3F5F8]">
+                                      <div className="flex items-center gap-1.5 font-medium text-[#FAFAFA]">
                                         {fix.outcome === 'FAILED' ? (
                                           <Ban className="h-3.5 w-3.5 text-[#EF4444]" />
                                         ) : (
@@ -321,7 +321,7 @@ export function Incidents() {
                                         )}
                                         <span>{fix.action}</span>
                                       </div>
-                                      <p className="mt-1 text-[11.5px] text-[#9CA3B8]">
+                                      <p className="mt-1 text-[11.5px] text-[#A1A1AA]">
                                         {fix.impactSummary}
                                       </p>
                                     </div>

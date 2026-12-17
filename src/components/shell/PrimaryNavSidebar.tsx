@@ -99,7 +99,7 @@ export function PrimaryNavSidebar() {
   return (
     <aside
       aria-label="Primary RecallOps navigation"
-      className={`relative z-30 flex h-full shrink-0 flex-col justify-between border-r border-white/[0.065] bg-[#1D1F2B] transition-[width] duration-200 select-none ${
+      className={`relative z-30 flex h-full shrink-0 flex-col justify-between border-r border-white/[0.08] bg-[#0E0F13] transition-[width] duration-200 select-none ${
         collapsed ? 'w-[56px]' : 'w-[216px]'
       }`}
     >
@@ -116,7 +116,7 @@ export function PrimaryNavSidebar() {
               className="h-5 w-5 shrink-0 rounded-[4px]"
             />
             {!collapsed && (
-              <span className="truncate text-[14.5px] font-semibold tracking-[-0.015em] text-[#F3F5F8]">
+              <span className="truncate text-[14.5px] font-semibold tracking-[-0.015em] text-[#FAFAFA]">
                 RecallOps
               </span>
             )}
@@ -127,7 +127,7 @@ export function PrimaryNavSidebar() {
             onClick={() => setCollapsed((p) => !p)}
             title={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
             aria-label={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
-            className="flex h-6 w-6 shrink-0 cursor-pointer items-center justify-center rounded text-[#7C849B] transition-colors hover:bg-[#282B3B] hover:text-[#F3F5F8]"
+            className="flex h-6 w-6 shrink-0 cursor-pointer items-center justify-center rounded text-[#71717A] transition-colors hover:bg-[#1B1C24] hover:text-[#FAFAFA]"
           >
             {collapsed ? (
               <PanelLeftOpen className="h-3.5 w-3.5" />
@@ -145,15 +145,15 @@ export function PrimaryNavSidebar() {
                 key={to}
                 to={to}
                 title={label}
-                className={`flex items-center gap-2.5 rounded-[7px] px-2.5 py-2 text-[13px] transition-colors ${
+                className={`flex items-center gap-2.5 rounded-[4px] border px-2.5 py-2 text-[13px] transition-colors ${
                   active
-                    ? 'bg-[#282B3B] font-medium text-[#F3F5F8]'
-                    : 'text-[#9CA3B8] hover:bg-[#242736] hover:text-[#F3F5F8]'
+                    ? 'border-[#8B5CF6]/45 bg-[#3E1374]/60 font-medium text-[#FAFAFA]'
+                    : 'border-transparent text-[#A1A1AA] hover:bg-[#16171E] hover:text-[#FAFAFA]'
                 }`}
               >
                 <span
-                  className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-[5px] ${
-                    active ? 'bg-[#F3F5F8] text-[#181A24]' : 'text-[#7C849B]'
+                  className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-[4px] ${
+                    active ? 'text-[#C4B5FD]' : 'text-[#71717A]'
                   }`}
                 >
                   <Icon className="h-3.5 w-3.5" strokeWidth={1.9} />
@@ -166,19 +166,19 @@ export function PrimaryNavSidebar() {
       </div>
 
       {/* Bottom: Command Palette + Live Hindsight & API Status */}
-      <div className="space-y-2 border-t border-white/[0.06] p-2.5">
+      <div className="space-y-2 border-t border-white/[0.08] p-2.5">
         <button
           type="button"
           onClick={() => setCommandPaletteOpen(true)}
           title="Command palette (⌘K)"
-          className="flex w-full cursor-pointer items-center justify-between rounded-[6px] px-2 py-1.5 text-[12px] text-[#9CA3B8] transition-colors hover:bg-[#242736] hover:text-[#F3F5F8]"
+          className="flex w-full cursor-pointer items-center justify-between rounded-[6px] px-2 py-1.5 text-[12px] text-[#A1A1AA] transition-colors hover:bg-[#16171E] hover:text-[#FAFAFA]"
         >
           <span className="flex items-center gap-2">
-            <Command className="h-3.5 w-3.5 shrink-0 text-[#7C849B]" />
+            <Command className="h-3.5 w-3.5 shrink-0 text-[#71717A]" />
             {!collapsed && <span>Command palette</span>}
           </span>
           {!collapsed && (
-            <span className="rounded border border-white/[0.08] bg-[#181A24] px-1 py-0.5 font-mono text-[9.5px] text-[#9CA3B8]">
+            <span className="rounded border border-white/[0.08] bg-[#0A0A0D] px-1 py-0.5 font-mono text-[9.5px] text-[#A1A1AA]">
               ⌘K
             </span>
           )}
@@ -188,7 +188,7 @@ export function PrimaryNavSidebar() {
           <button
             type="button"
             onClick={() => navigate('/memory-bank')}
-            className="w-full cursor-pointer rounded-[8px] border border-white/[0.07] bg-[#181A24] p-2.5 text-left transition-colors hover:border-white/[0.15]"
+            className="w-full cursor-pointer rounded-[4px] border border-white/[0.08] bg-[#0A0A0D] p-2.5 text-left transition-colors hover:border-white/[0.15]"
           >
             <div className="flex items-center justify-between gap-1.5">
               <span className="inline-flex min-w-0 items-center gap-1.5">
@@ -197,7 +197,7 @@ export function PrimaryNavSidebar() {
                   alt="Hindsight"
                   className="h-3.5 w-3.5 shrink-0 rounded-xs object-contain"
                 />
-                <span className="truncate font-mono text-[10.5px] font-medium text-[#F3F5F8]">
+                <span className="truncate font-mono text-[10.5px] font-medium text-[#FAFAFA]">
                   {liveStats.bankId}
                 </span>
               </span>
@@ -207,12 +207,12 @@ export function PrimaryNavSidebar() {
               />
             </div>
 
-            <div className="mt-1.5 flex items-center justify-between font-mono text-[10px] text-[#9CA3B8]">
+            <div className="mt-1.5 flex items-center justify-between font-mono text-[10px] text-[#A1A1AA]">
               <span>{liveStats.retained} retained</span>
-              <span className="text-[#818CF8]">{liveStats.confidence}% conf</span>
+              <span className="text-[#A78BFA]">{liveStats.confidence}% conf</span>
             </div>
 
-            <div className="mt-1.5 h-1 w-full overflow-hidden rounded-full bg-[#242736]">
+            <div className="mt-1.5 h-1 w-full overflow-hidden rounded-full bg-[#16171E]">
               <div
                 className="h-full rounded-full transition-all duration-300"
                 style={{
@@ -222,7 +222,7 @@ export function PrimaryNavSidebar() {
               />
             </div>
 
-            <div className="mt-2 flex items-center justify-between border-t border-white/[0.05] pt-1.5 font-mono text-[9.5px] text-[#7C849B]">
+            <div className="mt-2 flex items-center justify-between border-t border-white/[0.05] pt-1.5 font-mono text-[9.5px] text-[#71717A]">
               <span>API</span>
               <span className="inline-flex items-center gap-1">
                 <span
@@ -230,13 +230,13 @@ export function PrimaryNavSidebar() {
                     apiStatus === 'online'
                       ? 'bg-[#10B981]'
                       : apiStatus === 'checking'
-                        ? 'bg-[#818CF8]'
+                        ? 'bg-[#A78BFA]'
                         : 'bg-[#EF4444]'
                   }`}
                 />
                 <span
                   className={
-                    apiStatus === 'online' ? 'text-[#10B981]' : 'text-[#9CA3B8]'
+                    apiStatus === 'online' ? 'text-[#10B981]' : 'text-[#A1A1AA]'
                   }
                 >
                   {apiStatus === 'online'

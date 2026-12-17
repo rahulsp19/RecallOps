@@ -60,12 +60,12 @@ export function LearningCurve() {
     <div className="space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-[22px] font-semibold tracking-[-0.02em] text-[#F3F5F8]">
+          <h1 className="text-[22px] font-semibold tracking-[-0.02em] text-[#FAFAFA]">
             Learning Curve · Live Hindsight Telemetry
           </h1>
-          <p className="mt-0.5 text-[12.5px] text-[#9CA3B8]">
+          <p className="mt-0.5 text-[12.5px] text-[#A1A1AA]">
             Real metrics computed from SQLite incidents, HTTP probes, and retained experiences in{' '}
-            <span className="font-mono text-[#F3F5F8]">{stats?.bankId ?? 'infra-prod'}</span>.
+            <span className="font-mono text-[#FAFAFA]">{stats?.bankId ?? 'infra-prod'}</span>.
           </p>
         </div>
 
@@ -79,53 +79,53 @@ export function LearningCurve() {
 
       {/* Live Totals Grid */}
       <div className="grid grid-cols-2 gap-3.5 md:grid-cols-4">
-        <div className="rounded-[10px] border border-white/[0.065] bg-[#202230] p-4">
-          <div className="text-[11px] uppercase tracking-[0.05em] text-[#8A94A6]">
+        <div className="rounded-[6px] border border-white/[0.08] bg-[#121318] p-4">
+          <div className="text-[11px] uppercase tracking-[0.05em] text-[#A1A1AA]">
             Total Incidents
           </div>
-          <div className="mt-2 font-mono text-[22px] font-semibold text-[#F3F5F8]">
+          <div className="mt-2 font-mono text-[22px] font-semibold text-[#FAFAFA]">
             {stats?.totalIncidents ?? 0}
           </div>
         </div>
-        <div className="rounded-[10px] border border-white/[0.065] bg-[#202230] p-4">
-          <div className="text-[11px] uppercase tracking-[0.05em] text-[#8A94A6]">
+        <div className="rounded-[6px] border border-white/[0.08] bg-[#121318] p-4">
+          <div className="text-[11px] uppercase tracking-[0.05em] text-[#A1A1AA]">
             Retained Experiences
           </div>
-          <div className="mt-2 font-mono text-[22px] font-semibold text-[#818CF8]">
+          <div className="mt-2 font-mono text-[22px] font-semibold text-[#A78BFA]">
             {stats?.retainedExperiences ?? 0}
           </div>
         </div>
-        <div className="rounded-[10px] border border-white/[0.065] bg-[#202230] p-4">
-          <div className="text-[11px] uppercase tracking-[0.05em] text-[#8A94A6]">
+        <div className="rounded-[6px] border border-white/[0.08] bg-[#121318] p-4">
+          <div className="text-[11px] uppercase tracking-[0.05em] text-[#A1A1AA]">
             Connected Services
           </div>
           <div className="mt-2 font-mono text-[22px] font-semibold text-[#10B981]">
             {stats?.connectedTargets ?? 0}
           </div>
         </div>
-        <div className="rounded-[10px] border border-white/[0.065] bg-[#202230] p-4">
-          <div className="text-[11px] uppercase tracking-[0.05em] text-[#8A94A6]">
+        <div className="rounded-[6px] border border-white/[0.08] bg-[#121318] p-4">
+          <div className="text-[11px] uppercase tracking-[0.05em] text-[#A1A1AA]">
             Live HTTP Probes
           </div>
-          <div className="mt-2 font-mono text-[22px] font-semibold text-[#F3F5F8]">
+          <div className="mt-2 font-mono text-[22px] font-semibold text-[#FAFAFA]">
             {stats?.totalProbes ?? 0}
           </div>
         </div>
       </div>
 
       {/* Stage Switcher Card */}
-      <div className="overflow-hidden rounded-[10px] border border-white/[0.065] bg-[#202230]">
-        <div className="flex items-center justify-between border-b border-white/[0.065] px-5 py-3.5">
-          <span className="text-[13.5px] font-semibold text-[#F3F5F8]">
+      <div className="overflow-hidden rounded-[6px] border border-white/[0.08] bg-[#121318]">
+        <div className="flex items-center justify-between border-b border-white/[0.08] px-5 py-3.5">
+          <span className="text-[13.5px] font-semibold text-[#FAFAFA]">
             Memory Mode Selector (Switch live workspace triage behavior)
           </span>
-          <span className="font-mono text-[11.5px] text-[#9CA3B8]">
-            Active: <span className="text-[#F3F5F8]">{stageMeta.label}</span>
+          <span className="font-mono text-[11.5px] text-[#A1A1AA]">
+            Active: <span className="text-[#FAFAFA]">{stageMeta.label}</span>
           </span>
         </div>
 
         <div className="grid grid-cols-1 gap-4 p-5 lg:grid-cols-[1fr_220px] lg:items-center">
-          <div className="divide-y divide-white/[0.06] rounded-[8px] border border-white/[0.065] bg-[#181A24]">
+          <div className="divide-y divide-white/[0.08] rounded-[4px] border border-white/[0.08] bg-[#0A0A0D]">
             {steps.map((item) => {
               const isSelected = stage === item.stage;
               return (
@@ -134,7 +134,7 @@ export function LearningCurve() {
                   type="button"
                   onClick={() => setStage(item.stage)}
                   className={`flex w-full cursor-pointer items-center justify-between gap-4 px-4 py-3.5 text-left transition-colors ${
-                    isSelected ? 'bg-[#252838]' : 'hover:bg-[#202230]'
+                    isSelected ? 'bg-[#252838]' : 'hover:bg-[#121318]'
                   }`}
                 >
                   <div className="flex min-w-0 items-start gap-3">
@@ -142,33 +142,33 @@ export function LearningCurve() {
                       {isSelected ? (
                         <CheckCircle2 className="h-4 w-4 text-[#10B981]" />
                       ) : (
-                        <CircleDashed className="h-4 w-4 text-[#7C849B]" />
+                        <CircleDashed className="h-4 w-4 text-[#71717A]" />
                       )}
                     </div>
                     <div className="min-w-0">
-                      <div className="text-[13px] font-semibold text-[#F3F5F8]">
+                      <div className="text-[13px] font-semibold text-[#FAFAFA]">
                         {item.title}
                       </div>
-                      <p className="mt-0.5 text-[12px] leading-relaxed text-[#9CA3B8]">
+                      <p className="mt-0.5 text-[12px] leading-relaxed text-[#A1A1AA]">
                         {item.desc}
                       </p>
                     </div>
                   </div>
 
                   <div className="flex shrink-0 items-center gap-2">
-                    <span className="rounded border border-white/[0.08] bg-[#202230] px-2 py-0.5 font-mono text-[11px] text-[#818CF8]">
+                    <span className="rounded border border-white/[0.08] bg-[#121318] px-2 py-0.5 font-mono text-[11px] text-[#A78BFA]">
                       {item.metric}
                     </span>
-                    <ChevronRight className="h-4 w-4 text-[#7C849B]" />
+                    <ChevronRight className="h-4 w-4 text-[#71717A]" />
                   </div>
                 </button>
               );
             })}
           </div>
 
-          <div className="flex flex-col items-center justify-center rounded-[8px] border border-white/[0.065] bg-[#181A24] p-4">
+          <div className="flex flex-col items-center justify-center rounded-[4px] border border-white/[0.08] bg-[#0A0A0D] p-4">
             <IsometricLayerGraphic />
-            <div className="mt-1 text-center font-mono text-[10.5px] text-[#9CA3B8]">
+            <div className="mt-1 text-center font-mono text-[10.5px] text-[#A1A1AA]">
               Probes → Hindsight → Patch
             </div>
           </div>
@@ -176,22 +176,22 @@ export function LearningCurve() {
       </div>
 
       {/* Real Resolved Incidents Table */}
-      <div className="rounded-[10px] border border-white/[0.065] bg-[#202230] p-5">
-        <div className="mb-3 text-[13.5px] font-semibold text-[#F3F5F8]">
+      <div className="rounded-[6px] border border-white/[0.08] bg-[#121318] p-5">
+        <div className="mb-3 text-[13.5px] font-semibold text-[#FAFAFA]">
           Recorded Mitigations &amp; Observed MTTR
         </div>
         {!stats || stats.recentResolved.length === 0 ? (
-          <div className="rounded-[8px] border border-dashed border-white/[0.1] bg-[#181A24] p-6 text-center text-[12.5px] text-[#7C849B]">
+          <div className="rounded-[4px] border border-dashed border-white/[0.1] bg-[#0A0A0D] p-6 text-center text-[12.5px] text-[#71717A]">
             No resolved incidents yet. Mitigate an active incident in War Room or heal a connected site to record real MTTR progression.
           </div>
         ) : (
-          <div className="divide-y divide-white/[0.05] rounded-[8px] border border-white/[0.06] bg-[#181A24]">
+          <div className="divide-y divide-white/[0.05] rounded-[4px] border border-white/[0.08] bg-[#0A0A0D]">
             {stats.recentResolved.map((r) => (
               <div key={r.id} className="flex flex-wrap items-center justify-between gap-2 px-4 py-3 text-[12px]">
                 <div className="flex items-center gap-3">
-                  <span className="font-mono font-semibold text-[#F3F5F8]">{r.id}</span>
-                  <span className="font-mono text-[#818CF8]">{r.service}</span>
-                  <span className="text-[#9CA3B8]">{r.winningFix ?? 'Patched cleanly'}</span>
+                  <span className="font-mono font-semibold text-[#FAFAFA]">{r.id}</span>
+                  <span className="font-mono text-[#A78BFA]">{r.service}</span>
+                  <span className="text-[#A1A1AA]">{r.winningFix ?? 'Patched cleanly'}</span>
                 </div>
                 <span className="font-mono text-[#10B981]">
                   {r.mttrMinutes}m MTTR · {r.confidence}% conf

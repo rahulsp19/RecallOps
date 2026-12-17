@@ -9,7 +9,7 @@ export function IsometricLayerGraphic() {
         <g opacity="0.72">
           <path
             d="M90 66L154 90L90 114L26 90L90 66Z"
-            fill="#202230"
+            fill="#121318"
             stroke="rgba(255,255,255,0.12)"
             strokeWidth="1"
           />
@@ -17,7 +17,7 @@ export function IsometricLayerGraphic() {
             x="90"
             y="93"
             textAnchor="middle"
-            fill="#9CA3B8"
+            fill="#A1A1AA"
             fontSize="7.5"
             fontFamily="JetBrains Mono, monospace"
           >
@@ -42,7 +42,7 @@ export function IsometricLayerGraphic() {
             x="90"
             y="65"
             textAnchor="middle"
-            fill="#F3F5F8"
+            fill="#FAFAFA"
             fontSize="7.5"
             fontWeight="500"
             fontFamily="JetBrains Mono, monospace"
@@ -63,7 +63,7 @@ export function IsometricLayerGraphic() {
             x="90"
             y="39"
             textAnchor="middle"
-            fill="#9CA3B8"
+            fill="#A1A1AA"
             fontSize="7.5"
             fontFamily="JetBrains Mono, monospace"
           >

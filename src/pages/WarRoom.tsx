@@ -97,28 +97,127 @@ export function WarRoom() {
     }
   };
 
+  const activeCount = incidents.filter(
+    (i) => i.status === 'open' || i.status === 'investigating',
+  ).length;
+  const mitigatedCount = incidents.filter(
+    (i) => i.status === 'mitigated' || i.status === 'resolved',
+  ).length;
+  const resolvedWithMttr = incidents.filter((i) => i.mttrMinutes > 0);
+  const avgMttrText =
+    bundle?.estimatedMttr ??
+    (resolvedWithMttr.length > 0
+      ? `${(
+          resolvedWithMttr.reduce((acc, i) => acc + i.mttrMinutes, 0) /
+          resolvedWithMttr.length
+        ).toFixed(1)}m`
+      : '—');
+  const confidencePct = bundle?.confidence ?? (stage === 'OFF' ? 0 : 95);
+
   return (
-    <div className="grid grid-cols-1 gap-4 min-[1180px]:grid-cols-[215px_1fr_290px] min-[1380px]:grid-cols-[245px_1fr_325px] min-[1180px]:items-start">
-      <IncidentQueueColumn
-        incidents={incidents}
-        selectedId={selectedId}
-        onSelect={setSelectedId}
-        loading={loadingQueue}
-      />
+    <div className="space-y-4">
+      {/* Render-style Unified Metrics Strip */}
+      <div className="grid grid-cols-2 divide-y divide-white/[0.08] rounded-[6px] border border-white/[0.08] bg-[#121318] lg:grid-cols-4 lg:divide-x lg:divide-y-0">
+        <div className="px-4 py-3">
+          <div className="flex items-center justify-between font-mono text-[10.5px] tracking-[0.06em] text-[#71717A] uppercase">
+            <span>Active Outages</span>
+            <span
+              className={`h-1.5 w-1.5 rounded-full ${
+                activeCount > 0 ? 'bg-[#EF4444]' : 'bg-[#10B981]'
+              }`}
+            />
+          </div>
+          <div className="mt-1.5 flex items-baseline justify-between gap-2">
+            <span
+              className={`font-mono text-[20px] font-semibold ${
+                activeCount > 0 ? 'text-[#EF4444]' : 'text-[#FAFAFA]'
+              }`}
+            >
+              {activeCount}
+            </span>
+            <span className="font-mono text-[10.5px] text-[#71717A]">
+              {incidents.length} total
+            </span>
+          </div>
+        </div>
 
-      <CenterTriageColumn
-        stage={stage}
-        bundle={bundle}
-        loading={loadingTriage}
-        patch={bundle?.patch ?? null}
-        approving={approving}
-        onApprovePatch={handleApprovePatch}
-      />
+        <div className="px-4 py-3">
+          <div className="flex items-center justify-between font-mono text-[10.5px] tracking-[0.06em] text-[#71717A] uppercase">
+            <span>Mitigated / Immune</span>
+            <span className="font-mono text-[10px] text-[#10B981]">LIVE</span>
+          </div>
+          <div className="mt-1.5 flex items-baseline justify-between gap-2">
+            <span className="font-mono text-[20px] font-semibold text-[#10B981]">
+              {mitigatedCount}
+            </span>
+            <span className="font-mono text-[10.5px] text-[#71717A]">
+              Hindsight protected
+            </span>
+          </div>
+        </div>
 
-      <HindsightInspectorColumn
-        stage={stage}
-        bundle={bundle}
-      />
+        <div className="px-4 py-3">
+          <div className="font-mono text-[10.5px] tracking-[0.06em] text-[#71717A] uppercase">
+            Mean Time to Resolve
+          </div>
+          <div className="mt-1.5 flex items-end justify-between gap-2">
+            <span className="font-mono text-[20px] font-semibold text-[#FAFAFA]">
+              {avgMttrText}
+            </span>
+            <svg viewBox="0 0 64 18" className="h-4 w-16 shrink-0">
+              <polyline
+                fill="none"
+                stroke="#8B5CF6"
+                strokeWidth="1.6"
+                points="2,14 14,12 26,15 38,8 50,5 62,3"
+              />
+            </svg>
+          </div>
+        </div>
+
+        <div className="px-4 py-3">
+          <div className="flex items-center justify-between font-mono text-[10.5px] tracking-[0.06em] text-[#71717A] uppercase">
+            <span>Hindsight Confidence</span>
+            <span className="font-mono text-[10px] text-[#A78BFA]">
+              {stage}
+            </span>
+          </div>
+          <div className="mt-1.5 flex items-center gap-2.5">
+            <span className="font-mono text-[20px] font-semibold text-[#FAFAFA]">
+              {confidencePct}%
+            </span>
+            <div className="h-1.5 flex-1 overflow-hidden rounded-[2px] bg-[#1B1C24]">
+              <div
+                className="h-full rounded-[2px] bg-[#8B5CF6] transition-all duration-300"
+                style={{ width: `${confidencePct}%` }}
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div className="grid grid-cols-1 gap-4 min-[1180px]:grid-cols-[225px_1fr_300px] min-[1380px]:grid-cols-[255px_1fr_330px] min-[1180px]:items-start">
+        <IncidentQueueColumn
+          incidents={incidents}
+          selectedId={selectedId}
+          onSelect={setSelectedId}
+          loading={loadingQueue}
+        />
+
+        <CenterTriageColumn
+          stage={stage}
+          bundle={bundle}
+          loading={loadingTriage}
+          patch={bundle?.patch ?? null}
+          approving={approving}
+          onApprovePatch={handleApprovePatch}
+        />
+
+        <HindsightInspectorColumn
+          stage={stage}
+          bundle={bundle}
+        />
+      </div>
     </div>
   );
 }
