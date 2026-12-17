@@ -1,0 +1,43 @@
+services:
+  # 1. RecallOps FastAPI Backend (Python Web Service)
+  - type: web
+    name: recallops-api
+    runtime: python
+    plan: free
+    buildCommand: pip install -r backend/requirements.txt
+    startCommand: uvicorn backend.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.11.11"
+      - key: HINDSIGHT_BANK_ID
+        value: "infra-prod"
+      - key: HINDSIGHT_API_URL
+        sync: false
+      - key: HINDSIGHT_API_KEY
+        sync: false
+      - key: GROQ_API_KEY
+        sync: false
+      - key: BAND_API_KEY
+        sync: false
+      - key: BAND_SIMULATION_FALLBACK
+        value: "true"
+      - key: FRONTEND_ORIGIN
+        value: "https://recallops-web.onrender.com"
+
+  # 2. RecallOps React + Vite Frontend (Static Site)
+  - type: static
+    name: recallops-web
+    runtime: static
+    buildCommand: npm ci && npm run build
+    staticPublishPath: ./dist
+    envVars:
+      - key: VITE_API_BASE_URL
+        fromService:
+          type: web
+          name: recallops-api
+          property: url
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html

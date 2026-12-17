@@ -54,6 +54,7 @@ app = FastAPI(
 app.add_middleware(
     CORSMiddleware,
     allow_origins=settings.cors_origins,
+    allow_origin_regex=r"https://.*\.onrender\.com",
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -77,13 +78,12 @@ async def _check_hindsight_reachability(
 
     probe_urls = [
         f"{base_url}/health",
-        f"{base_url}/v1/default/banks/{settings.HINDSIGHT_BANK_ID}",
     ]
 
     last_error: str | None = None
     for url in probe_urls:
         try:
-            resp = await client.get(url, headers=headers)
+            resp = await client.get(url, headers=headers, timeout=0.8)
             # Any HTTP response below 500 proves the Hindsight endpoint is reachable
             if resp.status_code < 500:
                 return {
