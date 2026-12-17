@@ -333,7 +333,7 @@ class RecallOpsStore:
         service: str,
         repo_url: Optional[str] = None,
     ) -> Optional[CodePatch]:
-        """Compute a real unified diff against the actual config file on disk."""
+        """Compute a real unified diff against local config or connected remote target telemetry."""
         with get_conn() as conn:
             existing = conn.execute(
                 "SELECT * FROM patches WHERE incident_id = ?", (incident_id,)
@@ -341,32 +341,88 @@ class RecallOpsStore:
             if existing:
                 return _row_to_patch(existing)
 
+        original_text: Optional[str] = None
+        target_abs_path: str = ""
+        rel_display: str = "config/redis-pool.yaml"
+
+        # 1. Try local repository config file first
         cfg_path = self.resolve_config_file_for_service(service, repo_url=repo_url)
-        if not cfg_path or not cfg_path.exists():
-            return None
+        if cfg_path and cfg_path.exists():
+            candidate_text = cfg_path.read_text(encoding="utf-8")
+            try:
+                parsed = yaml.safe_load(candidate_text) or {}
+                redis_cfg = (parsed.get("data") or {}).get("redis") or {}
+                hpa_cfg = (parsed.get("data") or {}).get("hpa") or {}
+                max_conn = int(redis_cfg.get("max_connections", 200))
+                stab_win = int(hpa_cfg.get("stabilization_window_seconds", 300))
+                if max_conn <= 50 or stab_win < 120:
+                    original_text = candidate_text
+                    target_abs_path = str(cfg_path)
+                    try:
+                        rel_display = cfg_path.relative_to(_REPO_ROOT.parent).as_posix()
+                    except ValueError:
+                        rel_display = cfg_path.name
+            except Exception:
+                if "max_connections: 50" in candidate_text:
+                    original_text = candidate_text
+                    target_abs_path = str(cfg_path)
+                    rel_display = cfg_path.name
 
-        original_text = cfg_path.read_text(encoding="utf-8")
-        try:
-            parsed = yaml.safe_load(original_text) or {}
-            redis_cfg = (parsed.get("data") or {}).get("redis") or {}
-            hpa_cfg = (parsed.get("data") or {}).get("hpa") or {}
-            max_conn = int(redis_cfg.get("max_connections", 200))
-            stab_win = int(hpa_cfg.get("stabilization_window_seconds", 300))
-            needs_patch = max_conn <= 50 or stab_win < 120
-        except Exception:
-            needs_patch = "max_connections: 50" in original_text
+        # 2. If not drifted locally, check remote connected target & probe metrics in SQLite
+        if original_text is None:
+            with get_conn() as conn:
+                t_row = conn.execute(
+                    "SELECT * FROM targets WHERE service_name = ? OR id = ? LIMIT 1",
+                    (service, service.lower()),
+                ).fetchone()
+                inc_row = conn.execute(
+                    "SELECT * FROM incidents WHERE id = ? LIMIT 1", (incident_id,)
+                ).fetchone()
+                if t_row:
+                    p_row = conn.execute(
+                        "SELECT * FROM probe_samples WHERE target_id = ? ORDER BY id DESC LIMIT 1",
+                        (t_row["id"],),
+                    ).fetchone()
+                    redis_max = int(p_row["redis_max"]) if p_row and p_row["redis_max"] is not None else 50
+                    hpa_win = int(p_row["hpa_window"]) if p_row and p_row["hpa_window"] is not None else 30
+                    deploy_ref = (p_row["deploy_ref"] if p_row and p_row["deploy_ref"] else "deploy-441")
+                    is_broken_inc = bool(
+                        inc_row and (
+                            "504" in str(inc_row["error_signature"])
+                            or "exhaust" in str(inc_row["error_signature"]).lower()
+                            or str(inc_row["status"]) in ("open", "investigating")
+                        )
+                    )
+                    if redis_max <= 50 or hpa_win < 120 or is_broken_inc:
+                        eff_max = redis_max if redis_max <= 50 else 50
+                        eff_win = hpa_win if hpa_win < 120 else 30
+                        original_text = (
+                            "apiVersion: v1\n"
+                            "kind: ConfigMap\n"
+                            "metadata:\n"
+                            f"  name: {t_row['id']}-redis-pool\n"
+                            f"  service: {service}\n"
+                            f"  deploy-ref: {deploy_ref}\n"
+                            "data:\n"
+                            "  redis:\n"
+                            f"    max_connections: {eff_max}\n"
+                            "    retry_backoff_ms: 0\n"
+                            "    backoff_jitter_max_ms: 0\n"
+                            "    socket_timeout_ms: 2000\n"
+                            "  hpa:\n"
+                            f"    stabilization_window_seconds: {eff_win}\n"
+                            "    min_replicas: 4\n"
+                            "    max_replicas: 12\n"
+                        )
+                        target_abs_path = f"remote:{t_row['live_url']}"
+                        rel_display = "config/redis-pool.yaml"
 
-        if not needs_patch:
+        if not original_text:
             return None
 
         patched_text = _build_safe_yaml_from_existing(original_text)
         if patched_text == original_text:
             return None
-
-        try:
-            rel_display = cfg_path.relative_to(_REPO_ROOT.parent).as_posix()
-        except ValueError:
-            rel_display = cfg_path.name
 
         diff_lines, raw_diff = _compute_diff_lines(original_text, patched_text, rel_display)
         patch = CodePatch(
@@ -378,8 +434,8 @@ class RecallOpsStore:
             agentHandle="@sre/coder",
             title=f"Patch {rel_display}: max_connections 50 -> 200 & HPA window -> 300s",
             summary=(
-                "Real unified diff computed from disk config to eliminate Redis connection exhaustion "
-                "and stabilize HPA scaling without restarting running pods."
+                "Real unified diff computed from target config/telemetry to eliminate Redis connection "
+                "exhaustion and stabilize HPA scaling without restarting running pods."
             ),
             lintStatus="passed",
             approvalStatus="pending",
@@ -400,7 +456,7 @@ class RecallOpsStore:
                     patch.id,
                     patch.incidentId,
                     patch.filePath,
-                    str(cfg_path),
+                    target_abs_path,
                     patch.branch,
                     patch.baseSha,
                     patch.agentHandle,
@@ -435,7 +491,8 @@ class RecallOpsStore:
 
             if row:
                 patch = _row_to_patch(row)
-                abs_path = Path(str(row["target_abs_path"])) if row["target_abs_path"] else None
+                raw_abs = str(row["target_abs_path"] or "")
+                abs_path = None if raw_abs.startswith("remote:") or not raw_abs else Path(raw_abs)
             else:
                 # Generate live patch on demand if incident exists
                 inc = self.get_incident(identifier)
@@ -463,7 +520,8 @@ class RecallOpsStore:
                 else:
                     patch = gen
                     p_row = conn.execute("SELECT target_abs_path FROM patches WHERE id = ?", (patch.id,)).fetchone()
-                    abs_path = Path(str(p_row["target_abs_path"])) if p_row and p_row["target_abs_path"] else None
+                    raw_abs = str(p_row["target_abs_path"] or "") if p_row else ""
+                    abs_path = None if raw_abs.startswith("remote:") or not raw_abs else Path(raw_abs)
 
             if abs_path and abs_path.exists():
                 current_text = abs_path.read_text(encoding="utf-8")

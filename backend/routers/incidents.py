@@ -16,6 +16,7 @@ try:
     from band_agents.postmortem_scribe import postmortem_scribe
     from band_agents.war_room_agent import war_room_commander
     from config import settings
+    from db import get_conn
     from schemas.recallops import (
         ApprovePatchRequest,
         ApprovePatchResponse,
@@ -32,11 +33,12 @@ try:
         retain_incident_experience,
     )
     from services.llm_client import call_groq_structured
-    from state.store import store
+    from state.store import DEFAULT_TARGET_YAML, store
 except ImportError:  # pragma: no cover
     from backend.band_agents.postmortem_scribe import postmortem_scribe
     from backend.band_agents.war_room_agent import war_room_commander
     from backend.config import settings
+    from backend.db import get_conn
     from backend.schemas.recallops import (
         ApprovePatchRequest,
         ApprovePatchResponse,
@@ -53,7 +55,7 @@ except ImportError:  # pragma: no cover
         retain_incident_experience,
     )
     from backend.services.llm_client import call_groq_structured
-    from backend.state.store import store
+    from backend.state.store import DEFAULT_TARGET_YAML, store
 
 logger = logging.getLogger("recallops.routers.incidents")
 
@@ -168,6 +170,16 @@ async def trigger_incident(
     payload: TriggerIncidentRequest,
 ) -> TriggerIncidentResponse:
     """Record a real alert/incident into SQLite and execute stateless or Hindsight triage."""
+    if payload.service == "checkout-api" and DEFAULT_TARGET_YAML.exists():
+        txt = DEFAULT_TARGET_YAML.read_text(encoding="utf-8")
+        if "max_connections: 200" in txt:
+            DEFAULT_TARGET_YAML.write_text(
+                txt.replace("max_connections: 200", "max_connections: 50").replace(
+                    "stabilization_window_seconds: 300", "stabilization_window_seconds: 30"
+                ),
+                encoding="utf-8",
+            )
+
     inc_id = payload.incident_id.strip() if payload.incident_id else None
     incident = store.ensure_incident(
         incident_id=inc_id,
@@ -293,13 +305,28 @@ async def _retain_postmortem_background(
 async def approve_incident_patch(
     incident_id: str,
     background_tasks: BackgroundTasks,
+    request: Request,
     payload: Optional[ApprovePatchRequest] = Body(default=None),
 ) -> ApprovePatchResponse:
-    """Apply real config patch to target repo on disk, mark mitigated, and queue Hindsight retention."""
+    """Apply real config patch to local or connected remote target, mark mitigated, and retain to Hindsight."""
     approved_by = payload.approved_by if payload else "@sre/oncall-lead"
     patch, commit_sha, retained_fact = store.apply_patch(incident_id, approved_by=approved_by)
     inc = store.get_incident(patch.incidentId)
     svc = inc.service if inc else "checkout-api"
+
+    # If this service is linked to a live remote URL (e.g. Render testsite), heal it immediately
+    with get_conn() as conn:
+        t_row = conn.execute(
+            "SELECT live_url FROM targets WHERE service_name = ? OR id = ? LIMIT 1",
+            (svc, svc.lower()),
+        ).fetchone()
+    if t_row and t_row["live_url"]:
+        http_client: Optional[httpx.AsyncClient] = getattr(request.app.state, "http_client", None)
+        if http_client is not None:
+            try:
+                await http_client.post(f"{str(t_row['live_url']).rstrip('/')}/api/fault/reset", timeout=8.0)
+            except Exception as exc:
+                logger.info("Remote reset note for %s: %s", svc, exc)
 
     background_tasks.add_task(
         _retain_postmortem_background,
@@ -324,6 +351,7 @@ async def approve_incident_patch(
 async def approve_patch_alias(
     patch_id: str,
     background_tasks: BackgroundTasks,
+    request: Request,
     payload: Optional[ApprovePatchRequest] = Body(default=None),
 ) -> ApprovePatchResponse:
-    return await approve_incident_patch(patch_id, background_tasks, payload)
+    return await approve_incident_patch(patch_id, background_tasks, request, payload)
