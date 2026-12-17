@@ -6,11 +6,7 @@ import {
   Zap,
 } from 'lucide-react';
 import { useLocation, useNavigate } from 'react-router-dom';
-import {
-  NAV_SECTIONS,
-  STAGE_CONFIGS,
-  STAGE_ORDER,
-} from '../../config/navigation';
+import { NAV_SECTIONS } from '../../config/navigation';
 import { useDemoState } from '../../context/DemoStateContext';
 
 export function TopControlBar() {
@@ -18,8 +14,6 @@ export function TopControlBar() {
   const navigate = useNavigate();
   const searchRef = useRef<HTMLInputElement>(null);
   const {
-    stage,
-    setStage,
     sidebarCollapsed,
     toggleSidebar,
     searchQuery,
@@ -123,40 +117,6 @@ export function TopControlBar() {
           >
             ⌘K
           </button>
-        </div>
-
-        {/* 3-Stage Learning Switcher */}
-        <div
-          role="tablist"
-          aria-label="Demo interaction stage"
-          className="flex shrink-0 items-center gap-0.5 rounded-[6px] border border-white/[0.08] bg-[#202230] p-0.5"
-        >
-          {STAGE_ORDER.map((id) => {
-            const cfg = STAGE_CONFIGS[id];
-            const active = stage === id;
-            return (
-              <button
-                key={id}
-                type="button"
-                role="tab"
-                title={cfg.label}
-                aria-selected={active}
-                onClick={() => setStage(id)}
-                className={`flex cursor-pointer items-center gap-1.5 rounded-[5px] px-2 py-1 text-[11px] font-medium whitespace-nowrap transition-colors ${
-                  active
-                    ? 'border border-white/[0.1] bg-[#282B3B] text-[#F3F5F8]'
-                    : 'border border-transparent text-[#9CA3B8] hover:text-[#F3F5F8]'
-                }`}
-              >
-                <span
-                  className="h-1.5 w-1.5 shrink-0 rounded-full"
-                  style={{ backgroundColor: cfg.dotColor }}
-                />
-                <span className="hidden min-[1400px]:inline">{cfg.label}</span>
-                <span className="min-[1400px]:hidden">{cfg.compactLabel}</span>
-              </button>
-            );
-          })}
         </div>
 
         <button
