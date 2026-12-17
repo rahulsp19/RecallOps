@@ -242,9 +242,9 @@ export function LiveTail() {
   };
 
   return (
-    <div className="flex min-h-[calc(100vh-50px)] flex-col bg-[#09090B]">
+    <div className="flex min-h-[calc(100vh-50px)] flex-col bg-[#0D0D0D]">
       {/* Page 6 Better Stack Top Query Toolbar */}
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#232329] bg-[#09090B] px-3 py-2">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#4D4D4D] bg-[#0D0D0D] px-3 py-2">
         <div className="flex min-w-0 flex-1 flex-wrap items-center gap-1.5">
           {/* Quick Presets Pills */}
           <div className="flex items-center gap-1">
@@ -255,10 +255,10 @@ export function LiveTail() {
                   key={preset.id}
                   type="button"
                   onClick={() => setQuery(preset.query)}
-                  className={`inline-flex h-7 cursor-pointer items-center gap-1 rounded-[3px] border px-2 text-[11.5px] font-medium transition-colors ${
+                  className={`inline-flex h-7 cursor-pointer items-center gap-1 rounded-[2px] border px-2 text-[11.5px] font-medium transition-colors ${
                     active
-                      ? 'border-[rgba(139,92,246,0.45)] bg-[#19191F] text-[#FAFAFA]'
-                      : 'border-[#232329] bg-[#19191F] text-[#A1A1AA] hover:text-[#FAFAFA]'
+                      ? 'border-[rgba(139,92,246,0.45)] bg-[#1A1A1A] text-[#FAFAFA]'
+                      : 'border-[#4D4D4D] bg-[#1A1A1A] text-[#A1A1AA] hover:text-[#FAFAFA]'
                   }`}
                 >
                   <span>{preset.label}</span>
@@ -268,7 +268,7 @@ export function LiveTail() {
           </div>
 
           {/* Active Stream Status Pill */}
-          <div className="hidden items-center gap-1.5 rounded-[3px] border border-[#232329] bg-[#19191F] px-2.5 py-1 text-[12px] text-[#FAFAFA] sm:inline-flex">
+          <div className="hidden items-center gap-1.5 rounded-[2px] border border-[#4D4D4D] bg-[#1A1A1A] px-2.5 py-1 text-[12px] text-[#FAFAFA] sm:inline-flex">
             <span className="h-1.5 w-1.5 rounded-full bg-[#10B981]" />
             <span className="font-mono text-[11px]">
               {filteredLogs[0]?.service ?? 'All Live Streams'}
@@ -283,7 +283,7 @@ export function LiveTail() {
               onChange={(e) => setQuery(e.target.value)}
               placeholder="service:checkout-api level:error"
               aria-label="Filter live tail logs"
-              className="h-7 w-full rounded-[3px] border border-[#232329] bg-[#09090B] px-2.5 font-mono text-[12px] text-[#FAFAFA] placeholder-[#A1A1AA] focus:border-[rgba(139,92,246,0.5)] focus:outline-none"
+              className="h-7 w-full rounded-[2px] border border-[#4D4D4D] bg-[#0D0D0D] px-2.5 font-mono text-[12px] text-[#FAFAFA] placeholder-[#A1A1AA] focus:border-[rgba(139,92,246,0.5)] focus:outline-none"
             />
           </div>
         </div>
@@ -294,7 +294,7 @@ export function LiveTail() {
             <button
               type="button"
               onClick={() => setRangeMenuOpen((p) => !p)}
-              className="inline-flex h-7 cursor-pointer items-center gap-1 rounded-[3px] border border-[#232329] bg-[#19191F] px-2.5 text-[11.5px] font-medium text-[#E5E7EB] hover:border-white/[0.14]"
+              className="inline-flex h-7 cursor-pointer items-center gap-1 rounded-[2px] border border-[#4D4D4D] bg-[#1A1A1A] px-2.5 text-[11.5px] font-medium text-[#E5E7EB] hover:border-white/[0.14]"
             >
               <span>
                 {TIME_RANGES.find((r) => r.id === timeRange)?.label}
@@ -307,7 +307,7 @@ export function LiveTail() {
                   className="fixed inset-0 z-30"
                   onClick={() => setRangeMenuOpen(false)}
                 />
-                <div className="absolute right-0 z-40 mt-1 w-36 rounded-[3px] border border-[#26262E] bg-[#111114] p-1 shadow-xl">
+                <div className="absolute right-0 z-40 mt-1 w-36 rounded-[2px] border border-[#26262E] bg-[#0D0D0D] p-1 shadow-xl">
                   {TIME_RANGES.map((r) => (
                     <button
                       key={r.id}
@@ -318,13 +318,13 @@ export function LiveTail() {
                       }}
                       className={`flex w-full cursor-pointer items-center justify-between rounded px-2.5 py-1.5 text-left text-[12px] ${
                         timeRange === r.id
-                          ? 'bg-[#19191F] text-[#FAFAFA]'
-                          : 'text-[#A1A1AA] hover:bg-[#19191F] hover:text-[#FAFAFA]'
+                          ? 'bg-[#1A1A1A] text-[#FAFAFA]'
+                          : 'text-[#A1A1AA] hover:bg-[#1A1A1A] hover:text-[#FAFAFA]'
                       }`}
                     >
                       <span>{r.label}</span>
                       {timeRange === r.id && (
-                        <Check className="h-3 w-3 text-[#A78BFA]" />
+                        <Check className="h-3 w-3 text-[#BD9EDD]" />
                       )}
                     </button>
                   ))}
@@ -337,10 +337,10 @@ export function LiveTail() {
             type="button"
             onClick={() => setIsStreaming((prev) => !prev)}
             title={isStreaming ? 'Pause live stream' : 'Resume live stream'}
-            className={`inline-flex h-7 cursor-pointer items-center gap-1.5 rounded-[3px] border px-2.5 text-[11.5px] font-medium transition-colors ${
+            className={`inline-flex h-7 cursor-pointer items-center gap-1.5 rounded-[2px] border px-2.5 text-[11.5px] font-medium transition-colors ${
               isStreaming
                 ? 'border-[#10B981]/35 bg-[#10B981]/12 text-[#6EE7B7]'
-                : 'border-[#232329] bg-[#19191F] text-[#A1A1AA] hover:text-[#FAFAFA]'
+                : 'border-[#4D4D4D] bg-[#1A1A1A] text-[#A1A1AA] hover:text-[#FAFAFA]'
             }`}
           >
             {isStreaming ? (
@@ -361,7 +361,7 @@ export function LiveTail() {
             type="button"
             onClick={() => setCommandPaletteOpen(true)}
             title="Command Palette (⌘K)"
-            className="flex h-7 w-7 cursor-pointer items-center justify-center rounded-[3px] border border-[#232329] bg-[#19191F] text-[#A1A1AA] hover:text-[#FAFAFA]"
+            className="flex h-7 w-7 cursor-pointer items-center justify-center rounded-[2px] border border-[#4D4D4D] bg-[#1A1A1A] text-[#A1A1AA] hover:text-[#FAFAFA]"
           >
             <Command className="h-3.5 w-3.5" />
           </button>
@@ -369,14 +369,14 @@ export function LiveTail() {
       </div>
 
       {/* Render-style 2-Column Network & Error Charts */}
-      <div className="border-b border-[#232329] bg-[#09090B] p-4">
+      <div className="border-b border-[#4D4D4D] bg-[#0D0D0D] p-4">
         <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
           <RenderChart
             sectionTitle="Log Metrics"
             title="Event & Request Throughput"
             subtitle={`${filteredLogs.length} rows`}
-            accentColor="#D8B4FE"
-            secondaryColor="#84CC16"
+            accentColor="#BD9EDD"
+            secondaryColor="#9BDB33"
             legendPrimary="Total Events"
             legendSecondary="200 OK"
             minMaxY={20}
@@ -398,7 +398,7 @@ export function LiveTail() {
             title="HTTP 504 & Pool Exhaustion"
             subtitle={isStreaming ? 'Live · 2.5s poll' : 'Paused'}
             accentColor="#F87171"
-            secondaryColor="#84CC16"
+            secondaryColor="#9BDB33"
             legendPrimary="5xx Errors"
             legendSecondary="Healthy"
             minMaxY={10}
@@ -419,10 +419,10 @@ export function LiveTail() {
       </div>
 
       {/* Page 6 Edge-to-Edge Monospace Log Table */}
-      <div className="flex-1 overflow-x-auto bg-[#09090B]">
+      <div className="flex-1 overflow-x-auto bg-[#0D0D0D]">
         <table className="w-full border-collapse text-left">
           <thead>
-            <tr className="border-b border-[#232329] text-[11.5px] font-medium text-[#A1A1AA]">
+            <tr className="border-b border-[#4D4D4D] text-[11.5px] font-medium text-[#A1A1AA]">
               <th className="w-6 py-2 pl-3 pr-1" aria-label="Expand" />
               <th className="w-[195px] px-2.5 py-2">Time</th>
               <th className="w-[140px] px-2.5 py-2">Source</th>
@@ -483,12 +483,12 @@ export function LiveTail() {
                         className={`group cursor-pointer transition-colors duration-100 ${
                           isErrorRow
                             ? 'bg-[#EF4444]/[0.035] hover:bg-[#222535]'
-                            : 'hover:bg-[#111114]'
+                            : 'hover:bg-[#0D0D0D]'
                         }`}
                       >
                         <td className="py-2 pl-3 pr-1 text-[#A1A1AA]">
                           {isExpanded ? (
-                            <ChevronDown className="h-3.5 w-3.5 text-[#A78BFA]" />
+                            <ChevronDown className="h-3.5 w-3.5 text-[#BD9EDD]" />
                           ) : (
                             <ChevronRight className="h-3.5 w-3.5 opacity-0 transition-opacity group-hover:opacity-100" />
                           )}
@@ -499,7 +499,7 @@ export function LiveTail() {
                         </td>
 
                         <td className="px-2.5 py-2 whitespace-nowrap text-[#A1A1AA]">
-                          <span className="mr-1.5 text-[#7C3AED]">\</span>
+                          <span className="mr-1.5 text-[#2A0052]">\</span>
                           <span className="text-[#A1A1AA]">{entry.service}</span>
                         </td>
 
@@ -525,9 +525,9 @@ export function LiveTail() {
                                 e.stopPropagation();
                                 setDrawerLog(entry);
                               }}
-                              className="inline-flex shrink-0 cursor-pointer items-center gap-1 rounded-[3px] border border-[rgba(139,92,246,0.45)] bg-[#19191F] px-2 py-0.5 font-sans text-[11px] font-medium text-[#FAFAFA] opacity-0 transition-opacity duration-120 group-hover:opacity-100 focus:opacity-100 hover:bg-[#32364A]"
+                              className="inline-flex shrink-0 cursor-pointer items-center gap-1 rounded-[2px] border border-[rgba(139,92,246,0.45)] bg-[#1A1A1A] px-2 py-0.5 font-sans text-[11px] font-medium text-[#FAFAFA] opacity-0 transition-opacity duration-120 group-hover:opacity-100 focus:opacity-100 hover:bg-[#32364A]"
                             >
-                              <Sparkles className="h-3 w-3 text-[#A78BFA]" />
+                              <Sparkles className="h-3 w-3 text-[#BD9EDD]" />
                               <span>Recall with AI</span>
                             </button>
                           </div>
@@ -539,9 +539,9 @@ export function LiveTail() {
                       </motion.tr>
 
                       {isExpanded && (
-                        <tr className="bg-[#08080A]">
+                        <tr className="bg-[#080808]">
                           <td colSpan={6} className="px-4 py-3">
-                            <div className="rounded-[3px] border border-[#232329] bg-[#09090B] p-3">
+                            <div className="rounded-[2px] border border-[#4D4D4D] bg-[#0D0D0D] p-3">
                               <div className="mb-2 flex items-center justify-between">
                                 <span className="font-mono text-[10.5px] uppercase tracking-[0.05em] text-[#A1A1AA]">
                                   Structured JSON Payload
@@ -553,9 +553,9 @@ export function LiveTail() {
                                       e.stopPropagation();
                                       setDrawerLog(entry);
                                     }}
-                                    className="inline-flex cursor-pointer items-center gap-1 rounded-[3px] border border-[rgba(139,92,246,0.45)] bg-[#7C3AED]/15 px-2 py-0.5 font-sans text-[11px] font-medium text-[#FAFAFA] hover:bg-[#7C3AED]/25"
+                                    className="inline-flex cursor-pointer items-center gap-1 rounded-[2px] border border-[rgba(139,92,246,0.45)] bg-[#2A0052]/15 px-2 py-0.5 font-sans text-[11px] font-medium text-[#FAFAFA] hover:bg-[#2A0052]/25"
                                   >
-                                    <Sparkles className="h-3 w-3 text-[#A78BFA]" />
+                                    <Sparkles className="h-3 w-3 text-[#BD9EDD]" />
                                     <span>Recall with AI</span>
                                   </button>
                                   <button
@@ -564,7 +564,7 @@ export function LiveTail() {
                                       e.stopPropagation();
                                       handleCopyJson(entry);
                                     }}
-                                    className="inline-flex cursor-pointer items-center gap-1 rounded-[3px] border border-[#232329] bg-[#19191F] px-2 py-0.5 font-sans text-[11px] text-[#E5E7EB] hover:bg-[#32364A]"
+                                    className="inline-flex cursor-pointer items-center gap-1 rounded-[2px] border border-[#4D4D4D] bg-[#1A1A1A] px-2 py-0.5 font-sans text-[11px] text-[#E5E7EB] hover:bg-[#32364A]"
                                   >
                                     {copiedId === entry.id ? (
                                       <>
@@ -614,7 +614,7 @@ export function LiveTail() {
         </table>
 
         {/* Better Stack Page 6 Footer */}
-        <div className="border-t border-[#1E1E24] py-3 text-center font-sans text-[11.5px] text-[#A1A1AA]">
+        <div className="border-t border-[#1D1D1D] py-3 text-center font-sans text-[11.5px] text-[#A1A1AA]">
           {isStreaming ? 'Waiting for new rows...' : 'Stream paused'}
         </div>
       </div>

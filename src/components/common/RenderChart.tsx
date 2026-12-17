@@ -37,8 +37,8 @@ export function RenderChart({
   sectionTitle,
   subtitle,
   unit = '',
-  accentColor = '#D8B4FE',
-  secondaryColor = '#84CC16',
+  accentColor = '#BD9EDD',
+  secondaryColor = '#9BDB33',
   legendPrimary,
   legendSecondary,
   points,
@@ -120,11 +120,11 @@ export function RenderChart({
       className={
         embedded
           ? ''
-          : 'rounded-[2px] border border-[#262629] bg-[#0D0D0F] p-4'
+          : 'rounded-[2px] border border-[#4D4D4D] bg-[#0D0D0D] p-5'
       }
     >
       {sectionTitle && (
-        <div className="mb-3 border-b border-[#1E1E22] pb-2.5 text-[15px] font-medium tracking-[-0.01em] text-[#FAFAFA]">
+        <div className="mb-3.5 border-b border-[#1D1D1D] pb-3 font-display text-[17px] font-medium tracking-[-0.02em] text-[#FAFAFA]">
           {sectionTitle}
         </div>
       )}
@@ -190,7 +190,7 @@ export function RenderChart({
                   y1={y}
                   x2={W - padR}
                   y2={y}
-                  stroke={idx === ticks.length - 1 ? '#2A2A30' : '#1E1E22'}
+                  stroke={idx === ticks.length - 1 ? '#3A3A3A' : '#1D1D1D'}
                   strokeWidth="1"
                 />
                 <text
@@ -339,7 +339,7 @@ export function RenderChart({
       )}
 
       {footerLabel && (
-        <div className="mt-2.5 flex items-center justify-between rounded-[2px] border border-[#232329] bg-[#121215] px-3 py-2 text-[12px]">
+        <div className="mt-3 flex items-center justify-between rounded-[2px] border border-[#2C2C2C] bg-[#121212] px-3.5 py-2.5 text-[12px] transition-colors duration-100 hover:border-[#4D4D4D]">
           <span className="flex items-center gap-1.5 text-[#E4E4E7]">
             <ChevronRight className="h-3.5 w-3.5 text-[#71717A]" />
             <span>{footerLabel}</span>

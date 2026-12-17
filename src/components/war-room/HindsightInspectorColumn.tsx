@@ -30,7 +30,7 @@ export function HindsightInspectorColumn({
   return (
     <aside
       aria-label="Causal Root Cause & Hindsight Citations"
-      className="flex flex-col rounded-[3px] border border-[#232329] bg-[#111114] p-5"
+      className="flex flex-col rounded-[2px] border border-[#4D4D4D] bg-[#0D0D0D] p-5"
     >
       {/* 1. CAUSAL ROOT CAUSE Stepped Flowchart */}
       <div>

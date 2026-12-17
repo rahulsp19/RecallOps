@@ -140,10 +140,10 @@ export function ConnectTarget() {
       className="mx-auto max-w-[1260px] space-y-5"
     >
       {/* Hero Banner */}
-      <div className="flex flex-wrap items-center justify-between gap-4 rounded-[3px] border border-[#232329] bg-[#111114] p-5">
+      <div className="flex flex-wrap items-center justify-between gap-4 rounded-[2px] border border-[#4D4D4D] bg-[#0D0D0D] p-5">
         <div className="space-y-1">
           <div className="flex items-center gap-2">
-            <Globe className="h-4 w-4 text-[#A78BFA]" />
+            <Globe className="h-4 w-4 text-[#BD9EDD]" />
             <h1 className="text-[16px] font-semibold tracking-[-0.015em] text-[#FAFAFA]">
               Connect Target Repository &amp; Live Website
             </h1>
@@ -162,7 +162,7 @@ export function ConnectTarget() {
               setRepoUrl(DEFAULT_TEST_REPO);
               setLiveUrl(DEFAULT_TEST_URL);
             }}
-            className="cursor-pointer rounded-[3px] border border-[#26262E] bg-[#09090B] px-3 py-1.5 text-[12px] font-medium text-[#CBD5E1] transition-colors hover:bg-[#19191F]"
+            className="cursor-pointer rounded-[2px] border border-[#26262E] bg-[#0D0D0D] px-3 py-1.5 text-[12px] font-medium text-[#CBD5E1] transition-colors hover:bg-[#1A1A1A]"
           >
             Fill Test Website Defaults
           </button>
@@ -170,7 +170,7 @@ export function ConnectTarget() {
             href={liveUrl}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-center gap-1.5 rounded-[3px] border border-[#7C3AED]/40 bg-[#7C3AED]/15 px-3 py-1.5 text-[12px] font-medium text-[#A5B4FC] transition-colors hover:bg-[#7C3AED]/25"
+            className="inline-flex items-center gap-1.5 rounded-[2px] border border-[#2A0052]/40 bg-[#2A0052]/15 px-3 py-1.5 text-[12px] font-medium text-[#A5B4FC] transition-colors hover:bg-[#2A0052]/25"
           >
             <span>Open Live Site</span>
             <ExternalLink className="h-3.5 w-3.5" />
@@ -181,7 +181,7 @@ export function ConnectTarget() {
       {/* Link Repo + Live Website Form */}
       <form
         onSubmit={handleConnect}
-        className="rounded-[3px] border border-[#232329] bg-[#111114] p-5"
+        className="rounded-[2px] border border-[#4D4D4D] bg-[#0D0D0D] p-5"
       >
         <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
           <div>
@@ -198,7 +198,7 @@ export function ConnectTarget() {
               value={serviceName}
               onChange={(e) => setServiceName(e.target.value)}
               placeholder="novacart-checkout"
-              className="w-full rounded-[3px] border border-[#26262E] bg-[#08080A] px-3 py-2 font-mono text-[12.5px] text-[#FAFAFA] outline-none focus:border-[#7C3AED]"
+              className="w-full rounded-[2px] border border-[#26262E] bg-[#080808] px-3 py-2 font-mono text-[12.5px] text-[#FAFAFA] outline-none focus:border-[#2A0052]"
             />
           </div>
 
@@ -207,7 +207,7 @@ export function ConnectTarget() {
               htmlFor="target-repo"
               className="mb-1.5 flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.05em] text-[#A1A1AA]"
             >
-              <FolderGit2 className="h-3.5 w-3.5 text-[#A78BFA]" />
+              <FolderGit2 className="h-3.5 w-3.5 text-[#BD9EDD]" />
               <span>Repo Path or Git URL</span>
             </label>
             <input
@@ -217,7 +217,7 @@ export function ConnectTarget() {
               value={repoUrl}
               onChange={(e) => setRepoUrl(e.target.value)}
               placeholder="https://github.com/org/repo or local folder path"
-              className="w-full rounded-[3px] border border-[#26262E] bg-[#08080A] px-3 py-2 font-mono text-[12.5px] text-[#FAFAFA] outline-none focus:border-[#7C3AED]"
+              className="w-full rounded-[2px] border border-[#26262E] bg-[#080808] px-3 py-2 font-mono text-[12.5px] text-[#FAFAFA] outline-none focus:border-[#2A0052]"
             />
           </div>
 
@@ -236,7 +236,7 @@ export function ConnectTarget() {
               value={liveUrl}
               onChange={(e) => setLiveUrl(e.target.value)}
               placeholder="http://localhost:9001"
-              className="w-full rounded-[3px] border border-[#26262E] bg-[#08080A] px-3 py-2 font-mono text-[12.5px] text-[#FAFAFA] outline-none focus:border-[#7C3AED]"
+              className="w-full rounded-[2px] border border-[#26262E] bg-[#080808] px-3 py-2 font-mono text-[12.5px] text-[#FAFAFA] outline-none focus:border-[#2A0052]"
             />
           </div>
         </div>
@@ -250,7 +250,7 @@ export function ConnectTarget() {
           <button
             type="submit"
             disabled={submitting}
-            className="inline-flex cursor-pointer items-center gap-2 rounded-[3px] bg-[#7C3AED] px-4 py-2 text-[12.5px] font-medium text-white transition-colors hover:bg-[#6E7AE2] disabled:opacity-50"
+            className="inline-flex cursor-pointer items-center gap-2 rounded-[2px] bg-[#2A0052] px-4 py-2 text-[12.5px] font-medium text-white transition-colors hover:bg-[#6E7AE2] disabled:opacity-50"
           >
             <Activity className="h-3.5 w-3.5" />
             <span>
@@ -260,7 +260,7 @@ export function ConnectTarget() {
         </div>
 
         {errorMsg && (
-          <div className="mt-3 rounded-[3px] border border-[#EF4444]/40 bg-[#EF4444]/10 px-3 py-2 font-mono text-[11.5px] text-[#FCA5A5]">
+          <div className="mt-3 rounded-[2px] border border-[#EF4444]/40 bg-[#EF4444]/10 px-3 py-2 font-mono text-[11.5px] text-[#FCA5A5]">
             {errorMsg}
           </div>
         )}
@@ -271,7 +271,7 @@ export function ConnectTarget() {
         <div className="space-y-4">
           {/* Degraded Alert Action Banner */}
           {snapshot.sev1Detected && (
-            <div className="flex flex-wrap items-center justify-between gap-3 rounded-[3px] border border-[#EF4444]/45 bg-[#EF4444]/10 px-4 py-3.5">
+            <div className="flex flex-wrap items-center justify-between gap-3 rounded-[2px] border border-[#EF4444]/45 bg-[#EF4444]/10 px-4 py-3.5">
               <div className="flex items-start gap-2.5">
                 <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-[#EF4444]" />
                 <div>
@@ -292,7 +292,7 @@ export function ConnectTarget() {
                     type="button"
                     onClick={handleHeal}
                     disabled={healing}
-                    className="inline-flex cursor-pointer items-center gap-1.5 rounded-[3px] bg-[#10B981] px-3 py-1.5 text-[12px] font-medium text-[#062217] transition-colors hover:bg-[#34D399]"
+                    className="inline-flex cursor-pointer items-center gap-1.5 rounded-[2px] bg-[#10B981] px-3 py-1.5 text-[12px] font-medium text-[#062217] transition-colors hover:bg-[#34D399]"
                   >
                     <Wrench className="h-3.5 w-3.5" />
                     <span>
@@ -305,9 +305,9 @@ export function ConnectTarget() {
                 <button
                   type="button"
                   onClick={handleEscalateToWarRoom}
-                  className="inline-flex cursor-pointer items-center gap-1.5 rounded-[3px] border border-white/15 bg-[#09090B] px-3 py-1.5 text-[12px] font-medium text-[#FAFAFA] transition-colors hover:bg-[#19191F]"
+                  className="inline-flex cursor-pointer items-center gap-1.5 rounded-[2px] border border-white/15 bg-[#0D0D0D] px-3 py-1.5 text-[12px] font-medium text-[#FAFAFA] transition-colors hover:bg-[#1A1A1A]"
                 >
-                  <Sparkles className="h-3.5 w-3.5 text-[#A78BFA]" />
+                  <Sparkles className="h-3.5 w-3.5 text-[#BD9EDD]" />
                   <span>Open in War Room</span>
                 </button>
               </div>
@@ -315,7 +315,7 @@ export function ConnectTarget() {
           )}
 
           {/* 4-Cell Render Metrics Grid */}
-          <div className="grid grid-cols-1 divide-y divide-[#232329] rounded-[3px] border border-[#232329] bg-[#111114] sm:grid-cols-2 lg:grid-cols-4 lg:divide-x lg:divide-y-0">
+          <div className="grid grid-cols-1 divide-y divide-[#4D4D4D] rounded-[2px] border border-[#4D4D4D] bg-[#0D0D0D] sm:grid-cols-2 lg:grid-cols-4 lg:divide-x lg:divide-y-0">
             <div className="p-4">
               <div className="flex items-center justify-between font-mono text-[10.5px] tracking-[0.06em] text-[#71717A] uppercase">
                 <span>Live HTTP Status</span>
@@ -382,8 +382,8 @@ export function ConnectTarget() {
 
           {/* Middle Row: Live Latency Histogram + Linked Repo Config */}
           <div className="grid grid-cols-1 gap-4 lg:grid-cols-[1.4fr_1fr]">
-            <div className="rounded-[2px] border border-[#262629] bg-[#0D0D0F] p-4">
-              <div className="mb-3 flex items-center justify-between gap-2 border-b border-[#1E1E22] pb-2.5">
+            <div className="rounded-[2px] border border-[#4D4D4D] bg-[#0D0D0D] p-4">
+              <div className="mb-3 flex items-center justify-between gap-2 border-b border-[#1D1D1D] pb-2.5">
                 <div>
                   <div className="text-[14.5px] font-medium text-[#FAFAFA]">
                     Network Metrics · {snapshot.liveUrl}
@@ -396,7 +396,7 @@ export function ConnectTarget() {
                   <button
                     type="button"
                     onClick={() => setAutoPoll((p) => !p)}
-                    className="inline-flex cursor-pointer items-center gap-1 rounded-[2px] border border-[#262629] bg-[#141417] px-2.5 py-1 text-[11.5px] text-[#CBD5E1] hover:bg-[#19191F]"
+                    className="inline-flex cursor-pointer items-center gap-1 rounded-[2px] border border-[#4D4D4D] bg-[#141417] px-2.5 py-1 text-[11.5px] text-[#CBD5E1] hover:bg-[#1A1A1A]"
                   >
                     {autoPoll ? (
                       <>
@@ -413,7 +413,7 @@ export function ConnectTarget() {
                   <button
                     type="button"
                     onClick={handleRefresh}
-                    className="inline-flex cursor-pointer items-center gap-1 rounded-[2px] border border-[#262629] bg-[#141417] px-2.5 py-1 text-[11.5px] text-[#CBD5E1] hover:bg-[#19191F]"
+                    className="inline-flex cursor-pointer items-center gap-1 rounded-[2px] border border-[#4D4D4D] bg-[#141417] px-2.5 py-1 text-[11.5px] text-[#CBD5E1] hover:bg-[#1A1A1A]"
                   >
                     <RefreshCw className="h-3 w-3" />
                     <span>Probe Now</span>
@@ -426,8 +426,8 @@ export function ConnectTarget() {
                 title="HTTP Probe Latency"
                 subtitle={`${snapshot.p95LatencyMs}ms p95`}
                 unit="ms"
-                accentColor="#D8B4FE"
-                secondaryColor="#84CC16"
+                accentColor="#BD9EDD"
+                secondaryColor="#9BDB33"
                 legendPrimary="Latency (ms)"
                 legendSecondary="Healthy Baseline"
                 minMaxY={200}
@@ -446,17 +446,17 @@ export function ConnectTarget() {
               />
             </div>
 
-            <div className="rounded-[3px] border border-[#232329] bg-[#111114] p-4">
+            <div className="rounded-[2px] border border-[#4D4D4D] bg-[#0D0D0D] p-4">
               <div className="flex items-center justify-between">
                 <span className="text-[13.5px] font-semibold text-[#FAFAFA]">
                   Linked Repository Inspection
                 </span>
-                <span className="inline-flex items-center gap-1 rounded border border-[#232329] bg-[#09090B] px-2 py-0.5 font-mono text-[10.5px] text-[#A78BFA]">
+                <span className="inline-flex items-center gap-1 rounded border border-[#4D4D4D] bg-[#0D0D0D] px-2 py-0.5 font-mono text-[10.5px] text-[#BD9EDD]">
                   <ShieldCheck className="h-3 w-3" />
                   {snapshot.repoMode}
                 </span>
               </div>
-              <div className="mt-3 space-y-2 rounded-[3px] border border-[#232329] bg-[#08080A] p-3 font-mono text-[11.5px] text-[#CBD5E1]">
+              <div className="mt-3 space-y-2 rounded-[2px] border border-[#4D4D4D] bg-[#080808] p-3 font-mono text-[11.5px] text-[#CBD5E1]">
                 <div className="truncate text-[#A1A1AA]">
                   repo: <span className="text-[#FAFAFA]">{snapshot.repoUrl}</span>
                 </div>
@@ -466,7 +466,7 @@ export function ConnectTarget() {
                     {snapshot.detectedConfigPath ?? 'None detected (HTTP probe only)'}
                   </span>
                 </div>
-                <div className="flex items-center justify-between pt-1 border-t border-[#1E1E24]">
+                <div className="flex items-center justify-between pt-1 border-t border-[#1D1D1D]">
                   <span>redis.max_connections</span>
                   <span
                     className={
@@ -489,7 +489,7 @@ export function ConnectTarget() {
           </div>
 
           {/* Recent Logs from Connected Site */}
-          <div className="rounded-[3px] border border-[#232329] bg-[#111114] p-4">
+          <div className="rounded-[2px] border border-[#4D4D4D] bg-[#0D0D0D] p-4">
             <div className="mb-2.5 flex items-center justify-between">
               <span className="text-[13.5px] font-semibold text-[#FAFAFA]">
                 Incoming Logs from {snapshot.serviceName}
@@ -497,12 +497,12 @@ export function ConnectTarget() {
               <button
                 type="button"
                 onClick={() => navigate('/live-tail')}
-                className="cursor-pointer font-mono text-[11px] text-[#A78BFA] hover:underline"
+                className="cursor-pointer font-mono text-[11px] text-[#BD9EDD] hover:underline"
               >
                 Inspect in Live Tail →
               </button>
             </div>
-            <div className="space-y-1.5 rounded-[3px] border border-[#232329] bg-[#08080A] p-3 font-mono text-[11.5px]">
+            <div className="space-y-1.5 rounded-[2px] border border-[#4D4D4D] bg-[#080808] p-3 font-mono text-[11.5px]">
               {snapshot.recentLogs.length === 0 ? (
                 <div className="text-[#71717A]">
                   No JSON /logs payload exposed by this URL — HTTP availability probes remain active.

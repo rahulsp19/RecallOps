@@ -5,44 +5,41 @@
   --font-display: "Roobert", "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: "IBM Plex Mono", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
-  --color-canvas: #09090B;
-  --color-sidebar: #0D0D10;
-  --color-card: #111114;
-  --color-elevated: #19191F;
-  --color-code: #08080A;
+  --color-canvas: #0D0D0D;
+  --color-sidebar: #141414;
+  --color-card: #0D0D0D;
+  --color-elevated: #141414;
+  --color-code: #080808;
 
-  --color-accent: #7C3AED;
-  --color-accent-hover: #8B5CF6;
-  --color-memory: #A78BFA;
+  --color-accent: #8A05FF;
+  --color-accent-surface: #2A0052;
+  --color-chart-violet: #BD9EDD;
+  --color-chart-lime: #9BDB33;
+  --color-badge-green: #006D4C;
 
   --color-text-primary: #FAFAFA;
   --color-text-secondary: #A1A1AA;
   --color-text-muted: #71717A;
-
-  --color-status-danger: #EF4444;
-  --color-status-warning: #F59E0B;
-  --color-status-success: #10B981;
 }
 
 :root {
   color-scheme: dark;
-  --bg-canvas: #09090B;
-  --bg-sidebar: #0D0D10;
-  --bg-card: #111114;
-  --bg-elevated: #19191F;
-  --bg-code: #08080A;
+  --bg-canvas: #0D0D0D;
+  --bg-sidebar: #141414;
+  --bg-card: #0D0D0D;
+  --bg-elevated: #141414;
+  --bg-code: #080808;
 
-  --border-subtle: rgba(255, 255, 255, 0.065);
-  --border-hover: rgba(255, 255, 255, 0.14);
-  --border-accent: rgba(139, 92, 246, 0.5);
+  --border-subtle: #4D4D4D;
+  --border-grid: #1D1D1D;
+  --border-hover: #6E6E6E;
 
-  --accent-primary: #7C3AED;
-  --accent-hover: #8B5CF6;
+  --accent-primary: #8A05FF;
+  --accent-surface: #2A0052;
 
-  --status-success: #10B981;
+  --status-success: #006D4C;
   --status-danger: #EF4444;
   --status-warning: #F59E0B;
-  --status-memory: #A78BFA;
 
   --text-primary: #FAFAFA;
   --text-secondary: #A1A1AA;
@@ -90,30 +87,10 @@
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.09);
-  border-radius: 9999px;
+  background: #2C2C2C;
+  border-radius: 2px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(255, 255, 255, 0.18);
-}
-
-@keyframes iso-float {
-  0%,
-  100% {
-    transform: translateY(0px);
-  }
-  50% {
-    transform: translateY(-3px);
-  }
-}
-
-.animate-iso-float {
-  animation: iso-float 4s ease-in-out infinite;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .animate-iso-float {
-    animation: none;
-  }
+  background: #4D4D4D;
 }
