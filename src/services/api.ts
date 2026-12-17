@@ -14,13 +14,38 @@ import type {
   TriggerIncidentResponse,
 } from '../types/recallops';
 
-const rawApiUrl = (import.meta.env.VITE_API_BASE_URL ?? 'http://localhost:8000')
-  .trim()
-  .replace(/\/+$/, '');
-export const API_BASE_URL =
-  rawApiUrl.startsWith('http://') || rawApiUrl.startsWith('https://')
-    ? rawApiUrl
-    : `https://${rawApiUrl}`;
+const RENDER_PROD_API = 'https://recallops-api-5j3k.onrender.com';
+
+function resolveApiBaseUrl(): string {
+  const envRaw = (import.meta.env.VITE_API_BASE_URL ?? '')
+    .trim()
+    .replace(/\/+$/, '');
+
+  const isRenderHost =
+    typeof window !== 'undefined' &&
+    window.location.hostname.endsWith('.onrender.com');
+
+  if (isRenderHost) {
+    if (
+      !envRaw ||
+      envRaw.includes('localhost') ||
+      envRaw.includes('127.0.0.1') ||
+      envRaw.includes('recallops-ir8z')
+    ) {
+      return RENDER_PROD_API;
+    }
+    return envRaw.startsWith('http://') || envRaw.startsWith('https://')
+      ? envRaw
+      : `https://${envRaw}`;
+  }
+
+  const localOrEnv = envRaw || 'http://localhost:8000';
+  return localOrEnv.startsWith('http://') || localOrEnv.startsWith('https://')
+    ? localOrEnv
+    : `https://${localOrEnv}`;
+}
+
+export const API_BASE_URL = resolveApiBaseUrl();
 
 export type ApiConnectionStatus = 'checking' | 'online' | 'offline';
 

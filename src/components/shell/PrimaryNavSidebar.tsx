@@ -14,7 +14,7 @@ import {
   TrendingUp,
 } from 'lucide-react';
 import { NavLink, useLocation, useNavigate } from 'react-router-dom';
-import { STAGE_CONFIGS, STAGE_ORDER } from '../../config/navigation';
+import { STAGE_CONFIGS } from '../../config/navigation';
 import { useDemoState } from '../../context/DemoStateContext';
 
 export function PrimaryNavSidebar() {
@@ -22,7 +22,6 @@ export function PrimaryNavSidebar() {
   const navigate = useNavigate();
   const {
     stage,
-    setStage,
     serviceHealth,
     simulatedIncident,
     setCommandPaletteOpen,
@@ -36,11 +35,6 @@ export function PrimaryNavSidebar() {
 
   const isPath = (prefix: string) =>
     location.pathname === prefix || location.pathname.startsWith(`${prefix}/`);
-
-  const nextStage = () => {
-    const idx = STAGE_ORDER.indexOf(stage);
-    setStage(STAGE_ORDER[(idx + 1) % STAGE_ORDER.length]);
-  };
 
   return (
     <aside
@@ -314,14 +308,12 @@ export function PrimaryNavSidebar() {
 
         <button
           type="button"
-          onClick={nextStage}
-          title="Cycle Demo Stage (OFF → Learning → Immunity)"
+          onClick={() => navigate('/targets')}
+          title="Connect Target Repo & Live Website"
           className="flex w-full cursor-pointer items-center gap-2.5 rounded-[6px] px-2 py-1.5 text-left text-[12.5px] text-[#9CA3B8] transition-colors hover:bg-[#242736] hover:text-[#F3F5F8]"
         >
           <Settings className="h-4 w-4 shrink-0 text-[#7C849B]" />
-          {!collapsed && (
-            <span className="truncate">Stage: {stageMeta.shortTag}</span>
-          )}
+          {!collapsed && <span className="truncate">Target Monitor</span>}
         </button>
 
         {/* Bottom Service/Team Footer */}

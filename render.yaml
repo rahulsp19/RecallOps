@@ -31,10 +31,7 @@ services:
     staticPublishPath: ./dist
     envVars:
       - key: VITE_API_BASE_URL
-        fromService:
-          type: web
-          name: recallops-api
-          property: host
+        value: "https://recallops-api-5j3k.onrender.com"
     routes:
       - type: rewrite
         source: /*
