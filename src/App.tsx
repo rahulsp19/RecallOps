@@ -1,81 +1,190 @@
 import { MotionConfig } from 'framer-motion';
+import type { ReactNode } from 'react';
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
+import { ALWAYS_DASHBOARD_KEY } from './components/landing/Toast';
 import { AppShell } from './components/shell/AppShell';
 import { DemoStateProvider } from './context/DemoStateContext';
+import { ConnectTarget } from './pages/ConnectTarget';
 import { Incidents } from './pages/Incidents';
 import { Integrations } from './pages/Integrations';
-import { ConnectTarget } from './pages/ConnectTarget';
+import { LandingPage } from './pages/LandingPage';
 import { LearningCurve } from './pages/LearningCurve';
 import { LiveTail } from './pages/LiveTail';
 import { MemoryBank } from './pages/MemoryBank';
 import { WarRoom } from './pages/WarRoom';
+
+function HomeRoute() {
+  try {
+    if (window.localStorage.getItem(ALWAYS_DASHBOARD_KEY) === 'true') {
+      return <Navigate to="/war-room" replace />;
+    }
+  } catch {
+    // Ignore storage errors
+  }
+  return <LandingPage />;
+}
+
+function DashboardLayout({ children }: { children: ReactNode }) {
+  return <AppShell>{children}</AppShell>;
+}
 
 export function App() {
   return (
     <MotionConfig reducedMotion="user">
       <DemoStateProvider>
         <BrowserRouter>
-          <AppShell>
-            <Routes>
-              <Route path="/" element={<Navigate to="/war-room" replace />} />
+          <Routes>
+            {/* Render-style RecallOps Marketing Landing Page */}
+            <Route path="/" element={<HomeRoute />} />
+            <Route path="/landing" element={<LandingPage />} />
 
-              {/* AI SRE War Room */}
-              <Route path="/war-room" element={<WarRoom />} />
-              <Route path="/war-room/:sub" element={<WarRoom />} />
+            {/* RecallOps Dashboard Console Routes */}
+            <Route
+              path="/war-room"
+              element={
+                <DashboardLayout>
+                  <WarRoom />
+                </DashboardLayout>
+              }
+            />
+            <Route
+              path="/war-room/:sub"
+              element={
+                <DashboardLayout>
+                  <WarRoom />
+                </DashboardLayout>
+              }
+            />
 
-              {/* Better Stack Incidents */}
-              <Route path="/incidents" element={<Incidents />} />
-              <Route path="/incidents/:sub" element={<Incidents />} />
+            <Route
+              path="/incidents"
+              element={
+                <DashboardLayout>
+                  <Incidents />
+                </DashboardLayout>
+              }
+            />
+            <Route
+              path="/incidents/:sub"
+              element={
+                <DashboardLayout>
+                  <Incidents />
+                </DashboardLayout>
+              }
+            />
 
-              {/* Telemetry / Live Tail */}
-              <Route path="/live-tail" element={<LiveTail />} />
-              <Route path="/live-tail/:sub" element={<LiveTail />} />
+            <Route
+              path="/live-tail"
+              element={
+                <DashboardLayout>
+                  <LiveTail />
+                </DashboardLayout>
+              }
+            />
+            <Route
+              path="/live-tail/:sub"
+              element={
+                <DashboardLayout>
+                  <LiveTail />
+                </DashboardLayout>
+              }
+            />
 
-              {/* Hindsight Memory Bank */}
-              <Route
-                path="/memory-bank"
-                element={<MemoryBank defaultTab="observations" />}
-              />
-              <Route
-                path="/memory-bank/incidents"
-                element={<MemoryBank defaultTab="facts" />}
-              />
-              <Route
-                path="/memory-bank/anti-patterns"
-                element={<MemoryBank defaultTab="directives" />}
-              />
-              <Route
-                path="/memory-bank/:sub"
-                element={<MemoryBank defaultTab="observations" />}
-              />
+            <Route
+              path="/memory-bank"
+              element={
+                <DashboardLayout>
+                  <MemoryBank defaultTab="observations" />
+                </DashboardLayout>
+              }
+            />
+            <Route
+              path="/memory-bank/incidents"
+              element={
+                <DashboardLayout>
+                  <MemoryBank defaultTab="facts" />
+                </DashboardLayout>
+              }
+            />
+            <Route
+              path="/memory-bank/anti-patterns"
+              element={
+                <DashboardLayout>
+                  <MemoryBank defaultTab="directives" />
+                </DashboardLayout>
+              }
+            />
+            <Route
+              path="/memory-bank/:sub"
+              element={
+                <DashboardLayout>
+                  <MemoryBank defaultTab="observations" />
+                </DashboardLayout>
+              }
+            />
 
-              {/* Living Runbooks */}
-              <Route
-                path="/runbooks"
-                element={<MemoryBank defaultTab="authority" />}
-              />
-              <Route
-                path="/runbooks/reflect"
-                element={<MemoryBank defaultTab="observations" />}
-              />
-              <Route
-                path="/runbooks/:sub"
-                element={<MemoryBank defaultTab="authority" />}
-              />
+            <Route
+              path="/runbooks"
+              element={
+                <DashboardLayout>
+                  <MemoryBank defaultTab="authority" />
+                </DashboardLayout>
+              }
+            />
+            <Route
+              path="/runbooks/reflect"
+              element={
+                <DashboardLayout>
+                  <MemoryBank defaultTab="observations" />
+                </DashboardLayout>
+              }
+            />
+            <Route
+              path="/runbooks/:sub"
+              element={
+                <DashboardLayout>
+                  <MemoryBank defaultTab="authority" />
+                </DashboardLayout>
+              }
+            />
 
-              {/* Learning Curve (Incident 1 -> 5 -> 20) */}
-              <Route path="/learning-curve" element={<LearningCurve />} />
+            <Route
+              path="/learning-curve"
+              element={
+                <DashboardLayout>
+                  <LearningCurve />
+                </DashboardLayout>
+              }
+            />
 
-              {/* Integrations & MCP */}
-              <Route path="/integrations" element={<Integrations />} />
-              <Route path="/integrations/:sub" element={<Integrations />} />
+            <Route
+              path="/integrations"
+              element={
+                <DashboardLayout>
+                  <Integrations />
+                </DashboardLayout>
+              }
+            />
+            <Route
+              path="/integrations/:sub"
+              element={
+                <DashboardLayout>
+                  <Integrations />
+                </DashboardLayout>
+              }
+            />
 
-              {/* Connect Repo & Live Target Monitor */}
-              <Route path="/targets" element={<ConnectTarget />} />
+            <Route
+              path="/targets"
+              element={
+                <DashboardLayout>
+                  <ConnectTarget />
+                </DashboardLayout>
+              }
+            />
 
-              <Route path="*" element={<Navigate to="/war-room" replace />} />
-            </Routes>
-          </AppShell>
+            <Route path="*" element={<Navigate to="/" replace />} />
+          </Routes>
         </BrowserRouter>
       </DemoStateProvider>
     </MotionConfig>
