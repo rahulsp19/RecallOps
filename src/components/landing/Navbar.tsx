@@ -1,10 +1,13 @@
 import { useEffect, useState } from 'react';
 import * as NavigationMenu from '@radix-ui/react-navigation-menu';
 import { ChevronDown, Menu, X } from 'lucide-react';
+import { FaGithub } from 'react-icons/fa';
 import { Link } from 'react-router-dom';
+import { useAuth } from '../../context/AuthContext';
 import { LANDING_NAV_DROPDOWNS } from '../../data/landingContent';
 
 export function Navbar() {
+  const { user } = useAuth();
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
 
@@ -91,16 +94,27 @@ export function Navbar() {
           </NavigationMenu.Root>
         </div>
 
-        {/* Right: Migrate + Dashboard CTA */}
-        <div className="hidden items-center gap-6 lg:flex">
+        {/* Right: Sign in / GitHub + Dashboard CTA */}
+        <div className="hidden items-center gap-5 lg:flex">
+          {user ? (
+            <Link
+              to="/war-room"
+              className="inline-flex items-center gap-2 rounded-[3px] border border-white/[0.12] bg-[#141416] px-3 py-1.5 font-mono text-[12.5px] text-[#e4e4e7] transition-colors hover:border-white/[0.25] hover:text-white"
+            >
+              <FaGithub className="h-3.5 w-3.5 text-white" />
+              <span>@{user.login}</span>
+            </Link>
+          ) : (
+            <Link
+              to="/login"
+              className="inline-flex items-center gap-2 text-[14.5px] font-normal text-[#e4e4e7] transition-colors hover:text-white"
+            >
+              <FaGithub className="h-4 w-4" />
+              <span>Sign in</span>
+            </Link>
+          )}
           <Link
-            to="/targets"
-            className="text-[14.5px] font-normal text-[#e4e4e7] transition-colors hover:text-white"
-          >
-            Migrate to RecallOps
-          </Link>
-          <Link
-            to="/war-room"
+            to={user ? '/war-room' : '/login'}
             className="inline-flex h-[40px] items-center justify-center rounded-[2px] bg-white px-5 text-[14.5px] font-medium text-[#0b0b0c] transition-colors hover:bg-[#e5e5e7]"
           >
             Dashboard
@@ -157,11 +171,11 @@ export function Navbar() {
                 Migrate to RecallOps
               </Link>
               <Link
-                to="/war-room"
+                to={user ? '/war-room' : '/login'}
                 onClick={() => setMobileOpen(false)}
                 className="inline-flex h-11 items-center justify-center rounded-[2px] bg-white px-5 text-[14px] font-medium text-[#0b0b0c]"
               >
-                Dashboard
+                {user ? `Dashboard (@${user.login})` : 'Sign in with GitHub'}
               </Link>
             </div>
           </div>

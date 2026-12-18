@@ -2,10 +2,12 @@ import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Check, ChevronRight, Copy } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { useAuth } from '../../context/AuthContext';
 import { HERO_COPY } from '../../data/landingContent';
 import { DashboardMock } from './DashboardMock';
 
 export function Hero() {
+  const { user } = useAuth();
   const [copied, setCopied] = useState(false);
 
   const handleCopyAgent = async () => {
@@ -52,7 +54,7 @@ export function Hero() {
 
           <div className="mt-8 flex flex-wrap items-center gap-3.5">
             <Link
-              to="/war-room"
+              to={user ? '/war-room' : '/login'}
               className="group inline-flex h-[48px] items-center gap-2 rounded-[2px] bg-white px-6 text-[15px] font-medium text-[#0b0b0c] transition-all duration-150 hover:bg-[#e7e7ea]"
             >
               <span>{HERO_COPY.primaryCta}</span>

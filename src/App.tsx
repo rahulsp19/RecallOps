@@ -3,6 +3,7 @@ import type { ReactNode } from 'react';
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { ALWAYS_DASHBOARD_KEY } from './components/landing/Toast';
 import { AppShell } from './components/shell/AppShell';
+import { AuthProvider } from './context/AuthContext';
 import { DemoStateProvider } from './context/DemoStateContext';
 import { ConnectTarget } from './pages/ConnectTarget';
 import { Incidents } from './pages/Incidents';
@@ -10,6 +11,7 @@ import { Integrations } from './pages/Integrations';
 import { LandingPage } from './pages/LandingPage';
 import { LearningCurve } from './pages/LearningCurve';
 import { LiveTail } from './pages/LiveTail';
+import { LoginPage } from './pages/LoginPage';
 import { MemoryBank } from './pages/MemoryBank';
 import { WarRoom } from './pages/WarRoom';
 
@@ -31,12 +33,14 @@ function DashboardLayout({ children }: { children: ReactNode }) {
 export function App() {
   return (
     <MotionConfig reducedMotion="user">
-      <DemoStateProvider>
-        <BrowserRouter>
-          <Routes>
-            {/* Render-style RecallOps Marketing Landing Page */}
-            <Route path="/" element={<HomeRoute />} />
-            <Route path="/landing" element={<LandingPage />} />
+      <AuthProvider>
+        <DemoStateProvider>
+          <BrowserRouter>
+            <Routes>
+              {/* Render-style RecallOps Marketing Landing Page & Demo GitHub OAuth */}
+              <Route path="/" element={<HomeRoute />} />
+              <Route path="/landing" element={<LandingPage />} />
+              <Route path="/login" element={<LoginPage />} />
 
             {/* RecallOps Dashboard Console Routes */}
             <Route
@@ -187,6 +191,7 @@ export function App() {
           </Routes>
         </BrowserRouter>
       </DemoStateProvider>
+      </AuthProvider>
     </MotionConfig>
   );
 }

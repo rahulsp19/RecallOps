@@ -1,11 +1,15 @@
 import { useEffect, useRef } from 'react';
-import { ChevronRight, Search } from 'lucide-react';
-import { useLocation } from 'react-router-dom';
+import { ChevronRight, LogOut, Search } from 'lucide-react';
+import { FaGithub } from 'react-icons/fa';
+import { useLocation, useNavigate } from 'react-router-dom';
+import { useAuth } from '../../context/AuthContext';
 import { NAV_SECTIONS } from '../../config/navigation';
 import { useDemoState } from '../../context/DemoStateContext';
 
 export function TopControlBar() {
   const location = useLocation();
+  const navigate = useNavigate();
+  const { user, signOut } = useAuth();
   const searchRef = useRef<HTMLInputElement>(null);
   const {
     searchQuery,
@@ -91,6 +95,36 @@ export function TopControlBar() {
             ⌘K
           </button>
         </div>
+
+        {user ? (
+          <div className="flex items-center gap-1.5 rounded-[3px] border border-[#232329] bg-[#111114] px-2.5 py-1">
+            <FaGithub className="h-3.5 w-3.5 text-[#FAFAFA]" />
+            <span className="font-mono text-[11px] text-[#FAFAFA]">
+              @{user.login}
+            </span>
+            <button
+              type="button"
+              onClick={() => {
+                signOut();
+                navigate('/login');
+              }}
+              title="Sign out"
+              aria-label="Sign out"
+              className="ml-1 cursor-pointer text-[#71717A] transition-colors hover:text-[#FAFAFA]"
+            >
+              <LogOut className="h-3 w-3" />
+            </button>
+          </div>
+        ) : (
+          <button
+            type="button"
+            onClick={() => navigate('/login')}
+            className="inline-flex h-7 cursor-pointer items-center gap-1.5 rounded-[3px] border border-[#232329] bg-[#111114] px-2.5 text-[11.5px] font-medium text-[#FAFAFA] transition-colors hover:border-white/[0.18]"
+          >
+            <FaGithub className="h-3.5 w-3.5" />
+            <span className="hidden sm:inline">Sign in</span>
+          </button>
+        )}
       </div>
     </header>
   );
