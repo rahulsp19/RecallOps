@@ -32,11 +32,11 @@ function readStoredUser(): DemoGithubUser | null {
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<DemoGithubUser | null>(readStoredUser);
 
-  const signInWithGithub = (handle = 'rahulsp19') => {
-    const cleanHandle = handle.trim().replace(/^@/, '') || 'rahulsp19';
+  const signInWithGithub = (handle = 'github-user') => {
+    const cleanHandle = handle.trim().replace(/^@/, '') || 'github-user';
     const nextUser: DemoGithubUser = {
       login: cleanHandle,
-      name: cleanHandle === 'rahulsp19' ? 'Rahul SP' : cleanHandle,
+      name: cleanHandle,
       email: `${cleanHandle}@users.noreply.github.com`,
       avatarUrl: `https://github.com/${encodeURIComponent(cleanHandle)}.png?size=80`,
       org: cleanHandle,

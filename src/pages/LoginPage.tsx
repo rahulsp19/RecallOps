@@ -108,24 +108,12 @@ export function LoginPage() {
               </p>
 
               <div className="mt-6">
-                <div className="flex items-center justify-between">
-                  <label
-                    htmlFor="github-username-input"
-                    className="font-mono text-[11px] tracking-[0.05em] text-[#b4b4bb] uppercase"
-                  >
-                    GitHub Username
-                  </label>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setHandle('rahulsp19');
-                      setErrorMsg('');
-                    }}
-                    className="cursor-pointer font-mono text-[11px] text-[#a99bff] hover:underline"
-                  >
-                    Use @rahulsp19
-                  </button>
-                </div>
+                <label
+                  htmlFor="github-username-input"
+                  className="block font-mono text-[11px] tracking-[0.05em] text-[#b4b4bb] uppercase"
+                >
+                  GitHub Username
+                </label>
 
                 <div className="relative mt-2 flex items-center">
                   <span className="pointer-events-none absolute left-3 font-mono text-[13px] text-[#6b6b73]">
