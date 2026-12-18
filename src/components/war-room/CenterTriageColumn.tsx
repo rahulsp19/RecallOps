@@ -46,7 +46,7 @@ export function CenterTriageColumn({
     return (
       <section
         aria-label="Triage & Response"
-        className="flex flex-col items-center justify-center rounded-[3px] border border-[#232329] bg-[#111114] px-6 py-12 text-center"
+        className="grid-bg card-grid flex flex-col items-center justify-center rounded-[3px] border border-dashed border-white/[0.12] bg-[#111113] px-6 py-12 text-center"
       >
         <Sparkles className="h-7 w-7 text-[#A78BFA]" />
         <h2 className="mt-3 text-[16px] font-semibold text-[#FAFAFA]">
@@ -85,7 +85,7 @@ export function CenterTriageColumn({
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
       aria-label="Triage & Response"
-      className="flex flex-col rounded-[3px] border border-[#232329] bg-[#111114] p-5"
+      className="flex flex-col rounded-[3px] border border-white/[0.08] bg-[#111113] p-5"
     >
       {/* Header */}
       <div className="flex flex-wrap items-start justify-between gap-2">

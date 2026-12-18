@@ -42,7 +42,9 @@ export function FeatureGrid() {
         </motion.h2>
 
         {/* Outer Hairline 2-Column Divided Grid (no gaps) */}
-        <div className="mt-14 grid grid-cols-1 divide-y divide-white/[0.08] border border-white/[0.08] lg:grid-cols-2 lg:divide-x lg:divide-y-0">
+        <div className="grid-bg grid-bg--major relative mt-14 grid grid-cols-1 divide-y divide-white/[0.08] border border-white/[0.08] lg:grid-cols-2 lg:divide-x lg:divide-y-0">
+          <div aria-hidden="true" className="grid-glow pointer-events-none absolute inset-0" />
+          <div aria-hidden="true" className="grid-grain" />
           {/* ROW 1 LEFT: Scroll-Faded Lavender Statement */}
           <div className="flex min-h-[520px] items-center border-b border-white/[0.08] p-8 sm:p-14 lg:min-h-[680px]">
             <ScrollFadeParagraph />
@@ -52,7 +54,7 @@ export function FeatureGrid() {
           <div className="relative flex min-h-[520px] flex-col justify-between overflow-hidden border-b border-white/[0.08] p-8 sm:p-14 lg:min-h-[680px]">
             <div
               aria-hidden="true"
-              className="landing-grid-bg pointer-events-none absolute inset-x-0 bottom-0 h-[360px] [mask-image:radial-gradient(ellipse_at_center,black_35%,transparent_80%)]"
+              className="grid-bg card-grid pointer-events-none absolute inset-x-0 bottom-0 h-[360px]"
             />
             <div className="relative z-10 max-w-[540px]">
               <h3 className="text-[30px] font-normal leading-[1.12] tracking-[-0.03em] text-white sm:text-[36px]">
@@ -72,7 +74,7 @@ export function FeatureGrid() {
             </div>
 
             <div className="relative z-10 mt-12 flex flex-wrap items-end gap-4">
-              <div className="w-[220px] rounded-[6px] border border-white/[0.1] bg-[#111113]/95 p-3.5">
+              <div className="grid-bg card-grid w-[220px] rounded-[6px] border border-white/[0.1] bg-[#111113]/95 p-3.5">
                 <div className="flex items-center justify-between text-[12px] text-[#b4b4bb]">
                   <span>PR #128</span>
                   <span className="text-[#9e9ea7]">Open preview →</span>
@@ -90,7 +92,7 @@ export function FeatureGrid() {
 
               <ArrowRight className="mb-10 hidden h-5 w-5 text-[#9e9ea7] sm:block" />
 
-              <div className="min-w-[235px] flex-1 overflow-hidden rounded-[6px] border border-white/[0.1] bg-[#111113]/95">
+              <div className="grid-bg card-grid min-w-[235px] flex-1 overflow-hidden rounded-[6px] border border-white/[0.1] bg-[#111113]/95">
                 <div className="border-b border-white/[0.08] px-4 py-2.5 font-mono text-[12px] text-[#e4e4e7]">
                   preview-env
                 </div>
@@ -123,6 +125,10 @@ export function FeatureGrid() {
 
           {/* ROW 2 LEFT: Load-Based Autoscaling Chart */}
           <div className="relative flex min-h-[520px] flex-col justify-between overflow-hidden border-b border-white/[0.08] p-8 sm:p-14 lg:min-h-[680px]">
+            <div
+              aria-hidden="true"
+              className="grid-bg card-grid pointer-events-none absolute inset-x-0 bottom-0 h-[280px]"
+            />
             <div className="relative z-10 max-w-[540px]">
               <h3 className="text-[30px] font-normal leading-[1.12] tracking-[-0.03em] text-white sm:text-[36px]">
                 Load-based autoscaling that handles 100x traffic bursts and beyond
@@ -191,7 +197,7 @@ export function FeatureGrid() {
             </div>
 
             <div className="relative mt-10 pb-6">
-              <div className="rounded-[6px] border border-white/[0.1] bg-[#111113] p-4">
+              <div className="grid-bg card-grid rounded-[6px] border border-white/[0.1] bg-[#111113] p-4">
                 <div className="flex items-center gap-3 pb-3">
                   <span className="inline-flex items-center gap-1.5 text-[13px] text-[#e4e4e7]">
                     All logs <ChevronDown className="h-3.5 w-3.5 text-[#9e9ea7]" />
@@ -225,7 +231,7 @@ export function FeatureGrid() {
               </div>
 
               {/* Overlapped Memory Multi-Line Card */}
-              <div className="mt-4 rounded-[6px] border border-white/[0.12] bg-[#161618]/95 p-4 shadow-2xl sm:absolute sm:right-2 sm:-bottom-4 sm:mt-0 sm:w-[235px]">
+              <div className="grid-bg card-grid mt-4 rounded-[6px] border border-white/[0.12] bg-[#161618]/95 p-4 shadow-2xl sm:absolute sm:right-2 sm:-bottom-4 sm:mt-0 sm:w-[235px]">
                 <div className="text-[13px] font-medium text-white">Memory</div>
                 <svg viewBox="0 0 200 100" className="mt-3 h-[92px] w-full">
                   <line
@@ -318,7 +324,7 @@ export function FeatureGrid() {
           <div className="relative flex min-h-[520px] flex-col justify-between overflow-hidden p-8 sm:p-14 lg:min-h-[680px]">
             <div
               aria-hidden="true"
-              className="landing-grid-bg pointer-events-none absolute inset-x-0 bottom-0 h-[360px] [mask-image:radial-gradient(ellipse_at_center,black_35%,transparent_80%)]"
+              className="grid-bg card-grid pointer-events-none absolute inset-x-0 bottom-0 h-[360px]"
             />
             <div className="relative z-10 max-w-[540px]">
               <h3 className="text-[30px] font-normal leading-[1.12] tracking-[-0.03em] text-white sm:text-[36px]">

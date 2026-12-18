@@ -242,9 +242,9 @@ export function LiveTail() {
   };
 
   return (
-    <div className="flex min-h-[calc(100vh-50px)] flex-col bg-[#09090B]">
+    <div className="flex min-h-[calc(100vh-50px)] flex-col bg-transparent">
       {/* Page 6 Better Stack Top Query Toolbar */}
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#232329] bg-[#09090B] px-3 py-2">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/[0.08] bg-[#0b0b0c]/80 px-3 py-2 backdrop-blur-xs">
         <div className="flex min-w-0 flex-1 flex-wrap items-center gap-1.5">
           {/* Quick Presets Pills */}
           <div className="flex items-center gap-1">
@@ -369,7 +369,7 @@ export function LiveTail() {
       </div>
 
       {/* Render-style 2-Column Network & Error Charts */}
-      <div className="border-b border-[#232329] bg-[#09090B] p-4">
+      <div className="border-b border-white/[0.08] bg-transparent p-4">
         <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
           <RenderChart
             sectionTitle="Log Metrics"
@@ -419,7 +419,7 @@ export function LiveTail() {
       </div>
 
       {/* Page 6 Edge-to-Edge Monospace Log Table */}
-      <div className="flex-1 overflow-x-auto bg-[#09090B]">
+      <div className="flex-1 overflow-x-auto bg-[#111113]/85">
         <table className="w-full border-collapse text-left">
           <thead>
             <tr className="border-b border-[#232329] text-[11.5px] font-medium text-[#A1A1AA]">

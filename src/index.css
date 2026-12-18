@@ -5,9 +5,9 @@
   --font-display: "Roobert", "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: "IBM Plex Mono", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
-  --color-canvas: #09090B;
+  --color-canvas: #0B0B0C;
   --color-sidebar: #0D0D10;
-  --color-card: #111114;
+  --color-card: #111113;
   --color-elevated: #19191F;
   --color-code: #08080A;
 
@@ -26,15 +26,22 @@
 
 :root {
   color-scheme: dark;
-  --bg-canvas: #09090B;
+  --bg-canvas: #0B0B0C;
   --bg-sidebar: #0D0D10;
-  --bg-card: #111114;
+  --bg-card: #111113;
   --bg-elevated: #19191F;
   --bg-code: #08080A;
 
-  --border-subtle: rgba(255, 255, 255, 0.065);
+  --border-subtle: rgba(255, 255, 255, 0.08);
   --border-hover: rgba(255, 255, 255, 0.14);
   --border-accent: rgba(139, 92, 246, 0.5);
+
+  --grid-size: 40px;
+  --grid-line: rgba(255, 255, 255, 0.05);
+  --grid-line-strong: rgba(255, 255, 255, 0.09);
+  --grid-mask: radial-gradient(ellipse 70% 60% at 50% 40%, #000 30%, transparent 100%);
+  --grid-mask-strong: radial-gradient(ellipse 60% 50% at 50% 35%, #000 20%, transparent 100%);
+  --grid-glow-color: rgba(91, 60, 240, 0.25);
 
   --accent-primary: #7C3AED;
   --accent-hover: #8B5CF6;
@@ -116,6 +123,99 @@
   .animate-iso-float {
     animation: none;
   }
+  .grid-bg::before,
+  .grid-bg--major::after {
+    animation: none !important;
+  }
+}
+
+@keyframes grid-drift {
+  0% {
+    background-position: center 0px;
+  }
+  100% {
+    background-position: center var(--grid-size);
+  }
+}
+
+/* Reusable Render-style graph paper grid layer */
+.grid-bg {
+  position: relative;
+  isolation: isolate;
+}
+.grid-bg::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: var(--grid-size) var(--grid-size);
+  background-position: center top;
+  -webkit-mask-image: var(--grid-mask);
+          mask-image: var(--grid-mask);
+  animation: grid-drift 60s linear infinite;
+}
+
+/* Every 5th line brighter (200px when --grid-size is 40px) */
+.grid-bg--major::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, var(--grid-line-strong) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line-strong) 1px, transparent 1px);
+  background-size: calc(var(--grid-size) * 5) calc(var(--grid-size) * 5);
+  background-position: center top;
+  -webkit-mask-image: var(--grid-mask-strong);
+          mask-image: var(--grid-mask-strong);
+  animation: grid-drift 60s linear infinite;
+}
+
+/* Soft bottom purple radial glow */
+.grid-glow {
+  position: relative;
+  isolation: isolate;
+}
+.grid-glow::before {
+  content: "";
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 60%;
+  z-index: -2;
+  background: radial-gradient(ellipse 60% 100% at 50% 100%, var(--grid-glow-color), transparent 70%);
+  pointer-events: none;
+}
+
+/* Subtle SVG grain overlay */
+.grid-grain {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  background-size: 220px 220px;
+  mix-blend-mode: overlay;
+  opacity: 0.07;
+}
+
+/* 24px empty-state / mock card grid variant */
+.card-grid {
+  --grid-size: 24px;
+  --grid-line: rgba(255, 255, 255, 0.04);
+  --grid-mask: radial-gradient(ellipse 88% 82% at 50% 45%, #000 35%, transparent 100%);
+}
+.card-grid.grid-bg::before {
+  z-index: 0;
+  animation: none;
+}
+.card-grid.grid-bg > * {
+  position: relative;
+  z-index: 1;
 }
 
 html {

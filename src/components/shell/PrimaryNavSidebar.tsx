@@ -99,7 +99,7 @@ export function PrimaryNavSidebar() {
   return (
     <aside
       aria-label="Primary RecallOps navigation"
-      className={`relative z-30 flex h-full shrink-0 flex-col justify-between border-r border-[#232329] bg-[#0D0D10] transition-[width] duration-200 select-none ${
+      className={`relative z-30 flex h-full shrink-0 flex-col justify-between border-r border-white/[0.08] bg-[#0D0D10] transition-[width] duration-200 select-none ${
         collapsed ? 'w-[56px]' : 'w-[216px]'
       }`}
     >

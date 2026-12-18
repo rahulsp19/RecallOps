@@ -118,7 +118,7 @@ export function WarRoom() {
   return (
     <div className="space-y-4">
       {/* Render-style Unified Metrics Strip */}
-      <div className="grid grid-cols-2 divide-y divide-[#232329] rounded-[3px] border border-[#232329] bg-[#111114] lg:grid-cols-4 lg:divide-x lg:divide-y-0">
+      <div className="grid grid-cols-2 divide-y divide-white/[0.08] rounded-[3px] border border-white/[0.08] bg-[#111113] lg:grid-cols-4 lg:divide-x lg:divide-y-0">
         <div className="px-4 py-3">
           <div className="flex items-center justify-between font-mono text-[10.5px] tracking-[0.06em] text-[#71717A] uppercase">
             <span>Active Outages</span>

@@ -120,7 +120,7 @@ export function RenderChart({
       className={
         embedded
           ? ''
-          : 'rounded-[2px] border border-[#262629] bg-[#0D0D0F] p-4'
+          : 'rounded-[2px] border border-white/[0.08] bg-[#111113] p-4'
       }
     >
       {sectionTitle && (

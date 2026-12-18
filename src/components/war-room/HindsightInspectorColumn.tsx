@@ -30,7 +30,7 @@ export function HindsightInspectorColumn({
   return (
     <aside
       aria-label="Causal Root Cause & Hindsight Citations"
-      className="flex flex-col rounded-[3px] border border-[#232329] bg-[#111114] p-5"
+      className="flex flex-col rounded-[3px] border border-white/[0.08] bg-[#111113] p-5"
     >
       {/* 1. CAUSAL ROOT CAUSE Stepped Flowchart */}
       <div>
@@ -39,7 +39,7 @@ export function HindsightInspectorColumn({
         </div>
 
         {!bundle || chain.length === 0 ? (
-          <div className="rounded-[3px] border border-dashed border-[#2E2E37] bg-[#09090B] p-4 text-[12px] text-[#71717A]">
+          <div className="grid-bg card-grid rounded-[3px] border border-dashed border-[#2E2E37] bg-[#111113] p-4 text-[12px] text-[#71717A]">
             {isStateless
               ? 'Causal graph unavailable when Hindsight Memory is OFF.'
               : 'Select or trigger an incident to compute the causal failure chain.'}
@@ -121,12 +121,12 @@ export function HindsightInspectorColumn({
         </div>
 
         {isStateless ? (
-          <div className="flex items-start gap-2 rounded-[3px] border border-dashed border-white/[0.12] bg-[#09090B] p-3 text-[12px] text-[#A1A1AA]">
+          <div className="grid-bg card-grid flex items-start gap-2 rounded-[3px] border border-dashed border-white/[0.12] bg-[#111113] p-3 text-[12px] text-[#A1A1AA]">
             <Info className="mt-0.5 h-4 w-4 shrink-0 text-[#71717A]" />
             <span>Memory OFF — zero prior experiences retrieved.</span>
           </div>
         ) : citations.length === 0 ? (
-          <div className="rounded-[3px] border border-dashed border-[#2E2E37] bg-[#09090B] p-3 text-[12px] text-[#71717A]">
+          <div className="grid-bg card-grid rounded-[3px] border border-dashed border-[#2E2E37] bg-[#111113] p-3 text-[12px] text-[#71717A]">
             No retained post-mortems yet. Approving a patch retains your first Experience automatically.
           </div>
         ) : (

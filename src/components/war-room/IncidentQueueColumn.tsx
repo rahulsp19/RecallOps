@@ -38,7 +38,7 @@ export function IncidentQueueColumn({
   return (
     <section
       aria-label="Incident Queue"
-      className="flex flex-col rounded-[2px] border border-[#262629] bg-[#0D0D0F]"
+      className="flex flex-col rounded-[2px] border border-white/[0.08] bg-[#111113]"
     >
       {/* Header matching Render Event Timeline */}
       <div className="flex items-center justify-between gap-2 border-b border-[#1E1E22] px-4 py-3">
@@ -58,22 +58,24 @@ export function IncidentQueueColumn({
             <div className="h-12 animate-pulse rounded-[2px] bg-[#161619]/70" />
           </div>
         ) : items.length === 0 ? (
-          <div className="space-y-3 p-4 text-center">
-            <div className="text-[12.5px] font-medium text-[#FAFAFA]">
-              {q ? `No incidents match "${searchQuery.trim()}".` : 'All monitored systems healthy'}
-            </div>
-            <p className="text-[11.5px] text-[#71717A]">
-              Link a live website or send a real alert webhook to populate the event timeline.
-            </p>
-            <div className="pt-1">
-              <button
-                type="button"
-                onClick={() => navigate('/targets')}
-                className="inline-flex w-full cursor-pointer items-center justify-center gap-1.5 rounded-[2px] border border-[#8B5CF6]/40 bg-[#7C3AED] px-3 py-1.5 text-[11.5px] font-medium text-white hover:bg-[#8B5CF6]"
-              >
-                <Globe className="h-3.5 w-3.5" />
-                <span>Connect Live Site</span>
-              </button>
+          <div className="p-3">
+            <div className="grid-bg card-grid space-y-3 rounded-[3px] border border-dashed border-white/[0.12] bg-[#111113] p-4 text-center">
+              <div className="text-[12.5px] font-medium text-[#FAFAFA]">
+                {q ? `No incidents match "${searchQuery.trim()}".` : 'All monitored systems healthy'}
+              </div>
+              <p className="text-[11.5px] text-[#71717A]">
+                Link a live website or send a real alert webhook to populate the event timeline.
+              </p>
+              <div className="pt-1">
+                <button
+                  type="button"
+                  onClick={() => navigate('/targets')}
+                  className="inline-flex w-full cursor-pointer items-center justify-center gap-1.5 rounded-[2px] border border-[#8B5CF6]/40 bg-[#7C3AED] px-3 py-1.5 text-[11.5px] font-medium text-white hover:bg-[#8B5CF6]"
+                >
+                  <Globe className="h-3.5 w-3.5" />
+                  <span>Connect Live Site</span>
+                </button>
+              </div>
             </div>
           </div>
         ) : (

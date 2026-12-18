@@ -21,12 +21,9 @@ export function Hero() {
   };
 
   return (
-    <section className="relative overflow-hidden pt-14 pb-0 sm:pt-20">
-      {/* Faint Coordinate Grid Backing matching Screenshot 1 */}
-      <div
-        aria-hidden="true"
-        className="landing-grid-bg pointer-events-none absolute inset-x-0 top-0 h-[520px] [mask-image:radial-gradient(ellipse_at_center,black_35%,transparent_80%)]"
-      />
+    <section className="grid-bg grid-bg--major relative overflow-hidden pt-14 pb-0 sm:pt-20">
+      <div aria-hidden="true" className="grid-glow pointer-events-none absolute inset-0" />
+      <div aria-hidden="true" className="grid-grain" />
 
       <div className="relative mx-auto max-w-[1720px] px-4 sm:px-6 lg:px-[90px]">
         <motion.div
